@@ -1,69 +1,69 @@
-# Multi-Element Patterns
+# Padrões para vários elementos
 
-## Stagger Recipes
+## Receitas de escalonamento
 
-### List Items
-- Slide up 20px + fade (200ms, ease-out); stagger 40-60ms; total <400ms for 8 items
+### Itens de lista
+- Deslizamento de 20px para cima + aparecimento gradual (200ms, ease-out), intervalos de 40-60ms, total <400ms para 8 itens
 
-| Personality | Duration | Stagger | Easing |
+| Personalidade | Duração | Intervalo | Curva |
 |------------|---------|---------|--------|
-| Playful | 250ms | 60ms | ease-out-back |
+| Lúdica | 250ms | 60ms | ease-out-back |
 | Premium | 350ms | 80ms | (0.4, 0, 0.2, 1) |
-| Corporate | 200ms | 50ms | (0.2, 0, 0, 1) |
-| Energetic | 150ms | 30ms | ease-out-expo |
+| Corporativa | 200ms | 50ms | (0.2, 0, 0, 1) |
+| Enérgica | 150ms | 30ms | ease-out-expo |
 
-### Grid Cards
-- Scale from 95% + fade (250ms, ease-out); stagger 50-80ms reading order; +20ms per new row
-- Shadow 50ms after card. Alt patterns: center-out, column-first, random
+### Cartões em grade
+- Escala a partir de 95% + aparecimento gradual (250ms, ease-out), intervalos de 50-80ms na ordem de leitura, +20ms por nova linha
+- A sombra chega 50ms após o cartão. Outros padrões incluem partir do centro, priorizar colunas ou usar ordem aleatória
 
-### Navigation Items
-- Slide from side + fade (180ms, ease-out); stagger 30-50ms; total <300ms
+### Itens de navegação
+- Deslizamento lateral + aparecimento gradual (180ms, ease-out), intervalos de 30-50ms, total <300ms
 
-### Dashboard Widgets
+### Widgets de painel
 ```
-0ms   — Skeletons visible
-100ms — Hero metric (250ms, ease-out)
-200ms — Widgets begin (200ms each, 60ms stagger)
-350ms — Hero complete, chart draws (300ms)
-500ms — All landed
-650ms — Ambient pulse begins
+0ms   — Estruturas provisórias visíveis
+100ms — Métrica principal (250ms, ease-out)
+200ms — Início dos widgets (200ms cada, intervalos de 60ms)
+350ms — Métrica principal concluída, traçado do gráfico (300ms)
+500ms — Todos em posição
+650ms — Início da pulsação ambiente
 ```
 
-## Coordinated Sequences
+## Sequências coordenadas
 
-### Modal with Content
-0ms: backdrop dims (200ms) → 50ms: modal scales 95%→100% (300ms) → 200ms: title → 280ms: body → 350ms: buttons → 400ms: close button. Content in reading order.
+### Modal com conteúdo
+0ms — fundo escurece (200ms) → 50ms — escala do modal 95%→100% (300ms) → 200ms — título → 280ms — corpo → 350ms — botões → 400ms — botão de fechar. Conteúdo em ordem de leitura.
 
-### Tab Switch
-0ms: indicator slides (250ms, ease-in-out) + old fades (150ms) → 100ms: new content from tab direction (200ms) → 150ms: elements stagger (40ms)
+### Troca de aba
+0ms — indicador desliza (250ms, ease-in-out) + conteúdo anterior desaparece gradualmente (150ms) → 100ms — novo conteúdo vem da direção da aba (200ms) → 150ms — elementos entram em sequência (40ms)
 
-### Accordion
-Expand: arrow rotates (150ms) + height expands (250ms) + content fades at 50ms (200ms); siblings shift (200ms). Collapse: reverse, ease-in.
+### Acordeão
+Ao expandir, a seta gira (150ms), a altura aumenta (250ms) e o conteúdo começa a aparecer aos 50ms (200ms). Os elementos irmãos se deslocam (200ms). Ao recolher, inverta a sequência com ease-in.
 
-### Page Transition
-Current slides left+fades (300ms, ease-in) → new from right (400ms, ease-out, 100ms delay) → hero scales in → content staggers (50ms). Optional shared element morph (400ms).
+### Transição de página
+A página atual desliza para a esquerda e desaparece gradualmente (300ms, ease-in) → a nova vem da direita (400ms, ease-out, atraso de 100ms) → o protagonista entra aumentando de escala → o conteúdo entra em sequência (50ms). Opcionalmente, transforme a forma do elemento compartilhado (400ms).
 
-### Drag and Drop
-Drag: lift (scale 1.03, 150ms); others shift (200ms). Drop: settle (scale 1.0, 200ms); gaps close.
+### Arrastar e soltar
+Ao arrastar, eleve o elemento (escala 1.03, 150ms) e desloque os demais (200ms). Ao soltar, acomode-o (escala 1.0, 200ms) e feche as lacunas.
 
-## Choreography Rules
+## Regras de coreografia
 
-### Timing Overlap
-0%=methodical | 25%=brisk (standard) | 50%=fluid | 75%=rapid (energetic)
+### Sobreposição temporal
+0%=metódica | 25%=ágil (padrão) | 50%=fluida | 75%=rápida (enérgica)
 
-### Group Rules
-- Same easing family; different durations/delays fine
-- Exception: secondary/ambient can differ
+### Regras de grupo
+- Use a mesma família de curvas. Durações e atrasos podem variar
+- Como exceção, as camadas secundária e ambiente podem usar outras curvas
 
-### Shared Origin
-Motion from trigger point; closer=first; farther=more delay
+### Origem comum
+O movimento parte do ponto de acionamento. Mais perto=primeiro. Mais longe=maior atraso
 
-### Counter-Motion
+### Contramovimento
 
-| Hero Does | Counter-Motion |
+| Ação do protagonista | Contramovimento |
 |-----------|---------------|
-| Slides right | Background left (20-30%) |
-| Scales up | Shadow spreads |
-| Lifts up | Shadow drops+softens |
-| Rotates CW | Ambient CCW |
-| Expands | Siblings compress |
+| Desliza para a direita | Fundo para a esquerda (20-30%) |
+| Aumenta de escala | A sombra se espalha |
+| Sobe | A sombra desce e suaviza |
+| Gira no sentido horário | Ambiente no sentido anti-horário |
+| Expande-se | Os elementos irmãos se comprimem |

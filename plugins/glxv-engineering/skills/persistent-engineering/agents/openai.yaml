@@ -1,4 +1,4 @@
 interface:
   display_name: "Execução prolongada"
   short_description: "Retome tarefas longas e verifique quando parar"
-  default_prompt: "Use $persistent-engineering — Retome este lote de conversões, processe só os trechos pendentes e pare quando todos decodificarem."
+  default_prompt: "Use $persistent-engineering para retomar este lote de conversões, processar apenas os trechos pendentes e parar quando todos forem decodificados com sucesso."

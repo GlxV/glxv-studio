@@ -2,9 +2,9 @@
 
 ## Contrato de saída
 
-Use GLB autocontido para entrega em arquivo único ou glTF separado para inspecionar JSON e atualizar texturas individualmente. Em Blender, confira os parâmetros disponíveis no executável com `bpy.ops.export_scene.gltf.get_rna_type().properties.keys()`. Evite replicar opções entre versões sem essa checagem.
+Use GLB autocontido para entrega em arquivo único ou glTF separado para inspecionar JSON e atualizar texturas individualmente. No Blender, confira os parâmetros disponíveis no executável com `bpy.ops.export_scene.gltf.get_rna_type().properties.keys()`. Evite replicar opções entre versões sem essa checagem.
 
-Selecione explicitamente as partes do modelo. Inclua armature, ancestrais e animações necessárias. O exportador costuma cuidar da conversão de eixos. Teste uma referência assimétrica antes de girar a cena manualmente. Compare dimensões mundiais e pivô. Confirme o modo de interpolação, a unidade de tempo e a pose inicial no destino.
+Selecione explicitamente as partes do modelo. Inclua o esqueleto (armature), os objetos ancestrais e animações necessárias. O exportador costuma cuidar da conversão de eixos. Teste uma referência assimétrica antes de girar a cena manualmente. Compare dimensões em coordenadas de mundo e pivô. Confirme o modo de interpolação, a unidade de tempo e a pose inicial no destino.
 
 Prefira saídas reconhecidas do Principled BSDF. Converta redes específicas do renderizador em texturas UV quando a aparência precisar sobreviver. Em mapas de dados, confira espaço de cor, canais de oclusão/rugosidade/metal e orientação da normal tangente. Inspecione costuras UV, transparência e faces vistas por trás. Composição, HDRI e luzes de área podem não acompanhar a exportação.
 

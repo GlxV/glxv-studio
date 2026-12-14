@@ -1,10 +1,10 @@
 {
   "name": "glxv-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "GLXV Studio"
   },
-  "description": "Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.",
+  "description": "Fluxos de engenharia para depuração, revisão de código, análise de desempenho e validação em execução com Java, Minecraft, Windows e Unreal Engine.",
   "skills": "./skills/",
   "keywords": [
     "glxv",
@@ -15,8 +15,8 @@
   "interface": {
     "displayName": "GLXV Engineering",
     "developerName": "GLXV Studio",
-    "shortDescription": "Debug, profile and test software in its target runtime",
-    "longDescription": "Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.",
+    "shortDescription": "Depure, meça e teste software no ambiente de destino",
+    "longDescription": "Fluxos de engenharia para depuração, revisão de código, análise de desempenho e validação em execução com Java, Minecraft, Windows e Unreal Engine.",
     "category": "Developer Tools",
     "capabilities": [
       "Read",
@@ -26,8 +26,8 @@
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/mark.svg",
     "defaultPrompt": [
-      "Reproduce this intermittent failure and test the fix.",
-      "Compare frame times and identify sources of benchmark noise."
+      "Reproduza esta falha intermitente e teste a correção.",
+      "Compare os tempos de quadro e identifique fontes de ruído no benchmark."
     ]
   },
   "license": "MIT",

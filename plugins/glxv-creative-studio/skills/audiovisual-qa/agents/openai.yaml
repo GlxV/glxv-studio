@@ -1,4 +1,4 @@
 interface:
   display_name: "Inspeção audiovisual"
-  short_description: "Localize falhas de vídeo e áudio por timestamp"
-  default_prompt: "Use $audiovisual-qa — Investigue um congelamento no meio da animação e áudio que termina antes do vídeo."
+  short_description: "Localize falhas de vídeo e áudio por marca de tempo"
+  default_prompt: "Use $audiovisual-qa para investigar um congelamento no meio da animação e áudio que termina antes do vídeo."

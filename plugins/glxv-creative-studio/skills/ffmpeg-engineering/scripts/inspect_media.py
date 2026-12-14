@@ -2,6 +2,9 @@
 import argparse,collections,json,math,subprocess,sys
 from pathlib import Path
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 def inspect(file,pts=False):
     src=str(Path(file).resolve(strict=True))
     probe=['ffprobe','-v','error']
@@ -28,7 +31,7 @@ def inspect(file,pts=False):
     return result
 
 if __name__=='__main__':
-    a=argparse.ArgumentParser(description=__doc__);a.add_argument('file');a.add_argument('--pts',action='store_true')
+    a=argparse.ArgumentParser(description=("Inspecione fluxos locais, decodifique áudio e vídeo por completo e, se quiser, confira a cadência de apresentação." if _PT else __doc__));a.add_argument('file');a.add_argument('--pts',action='store_true')
     args=a.parse_args()
     try:print(json.dumps(inspect(args.file,args.pts),indent=2))
     except (OSError,ValueError,subprocess.SubprocessError) as e: print(str(e),file=sys.stderr);sys.exit(2)

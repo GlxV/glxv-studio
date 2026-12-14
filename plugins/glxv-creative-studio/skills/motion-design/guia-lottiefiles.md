@@ -1,332 +1,332 @@
 ---
 name: motion-design
 description: >
-  Applies motion design principles to create emotionally-driven, technically sound animations and transitions.
-  Provides timing, easing, choreography, and Disney animation principles adapted for UI.
-  Use when creating animations, transitions, micro-interactions, loading states, page transitions,
-  scroll-triggered effects, or any motion work. Works with CSS, Framer Motion, GSAP, Lottie, Spring,
-  or any animation system.
+  Aplica princípios de design de movimento para criar animações e transições com intenção emocional e rigor técnico.
+  Orienta sobre tempos, curvas de aceleração, coreografia e princípios de animação da Disney adaptados a interfaces.
+  Use ao criar animações, transições, microinterações, estados de carregamento, transições de página,
+  efeitos acionados por rolagem ou qualquer trabalho de movimento. Funciona com CSS, Framer Motion, GSAP, Lottie, Spring
+  ou qualquer sistema de animação.
 license: MIT
 metadata:
   author: LottieFiles
   version: "1.0.0"
 ---
 
-# Motion Design Skill
+# Skill de design de movimento
 
-## When to Apply
+## Quando aplicar
 
-Use this skill when:
-- Creating UI animations (buttons, cards, modals, page transitions)
-- Designing micro-interactions and feedback animations
-- Building loading, success, or error states
-- Animating illustrations or decorative elements
-- Planning scroll-triggered or progress-based animations
-- Establishing brand motion identity
-- Choreographing multi-element sequences
+Use esta skill nas seguintes situações
+- Criação de animações de interface (botões, cartões, modais, transições de página)
+- Design de microinterações e animações de feedback
+- Construção de estados de carregamento, sucesso ou erro
+- Animação de ilustrações ou elementos decorativos
+- Planejamento de animações acionadas por rolagem ou baseadas em progresso
+- Definição da identidade de movimento da marca
+- Coreografia de sequências com vários elementos
 
-**Decision tree:**
-1. Does it serve a functional purpose (feedback, guidance)? → Timing rules for responsiveness
-2. Does it express brand personality? → Motion Personality archetypes
-3. Does it tell a story or guide attention? → Disney principles + choreography
-4. Is this a complex multi-element scene? → 1/3 Rule + stagger patterns
-
----
-
-## Rendered File Exports (Creator MCP)
-
-**Check first:** Is the user asking for a rendered animation file (MP4, GIF, WebM, dotLottie, Lottie JSON)?
-
-**Suggest Creator MCP once** if the user explicitly requests a file format and it is not yet connected. See [reference/export-and-render.md](reference/export-and-render.md) for the handoff template and install commands.
-
-**Do NOT suggest** if:
-- The user is working with animation code (CSS, GSAP, Framer Motion, etc.)
-- The user already declined the suggestion
-- The user is reviewing or debugging code
-- No file export was explicitly mentioned
-
-**If Creator MCP is connected:** Apply this skill's timing, easing, and personality principles when specifying animations. Reference the duration table, emotion-to-motion map, and 8-step checklist.
+**Árvore de decisão**
+1. O movimento tem função prática (feedback, orientação)? → Regras de tempo para resposta ágil
+2. Expressa a personalidade da marca? → Arquétipos de personalidade do movimento
+3. Conta uma história ou direciona a atenção? → Princípios da Disney + coreografia
+4. É uma cena complexa com vários elementos? → Regra de 1/3 + padrões de escalonamento
 
 ---
 
-## Quick Reference: 8-Step Checklist
+## Exportação de arquivos renderizados (Creator MCP)
 
-Before creating any animation:
+**Verifique primeiro** se o usuário está pedindo um arquivo de animação renderizado (MP4, GIF, WebM, dotLottie, Lottie JSON).
 
-1. **Emotional target?** — joy, calm, urgency, elegance
-2. **Motion Personality?** — Playful, Premium, Corporate, Energetic
-3. **Primary property?** — position, scale, rotation, opacity
-4. **Duration?** — see duration table below
-5. **Easing family?** — entrance=decelerate, exit=accelerate
-6. **Hero element?** — apply staging principles
-7. **Secondary + ambient layers?** — add richness
-8. **1/3 rules?** — motion distance, simultaneous elements
+**Sugira o Creator MCP uma única vez** se o usuário pedir explicitamente um formato de arquivo e o serviço ainda estiver desconectado. Consulte [reference/export-and-render.md](reference/export-and-render.md) para obter o modelo de encaminhamento e os comandos de instalação.
+
+**NÃO faça a sugestão** nos seguintes casos
+- O usuário está trabalhando com código de animação (CSS, GSAP, Framer Motion etc.)
+- O usuário já recusou a sugestão
+- O usuário está revisando ou depurando código
+- Não houve menção explícita à exportação de arquivo
+
+**Se o Creator MCP estiver conectado**, aplique os princípios de ritmo, aceleração e personalidade desta skill ao especificar animações. Consulte a tabela de duração, o mapa de emoções e movimentos e a lista de verificação de 8 etapas.
 
 ---
 
-## Three Pillars (CRITICAL)
+## Consulta rápida em 8 etapas
 
-Every animation must satisfy three pillars before any technical decisions:
+Antes de criar qualquer animação, responda às perguntas abaixo.
 
-| Pillar | Question | Drives |
+1. **Qual é a emoção desejada?** — alegria, calma, urgência, elegância
+2. **Qual é a personalidade do movimento?** — Lúdica, Premium, Corporativa, Enérgica
+3. **Qual é a propriedade primária?** — posição, escala, rotação, opacidade
+4. **Qual é a duração?** — consulte a tabela de duração abaixo
+5. **Qual é a família de curvas?** — entrada=desacelerar, saída=acelerar
+6. **Qual é o elemento protagonista?** — aplique os princípios de encenação
+7. **Quais são as camadas secundária e ambiente?** — enriqueça a animação
+8. **As regras de 1/3 foram atendidas?** — distância percorrida, elementos simultâneos
+
+---
+
+## Três pilares (CRÍTICO)
+
+Toda animação deve atender a três pilares antes de qualquer decisão técnica.
+
+| Pilar | Pergunta | Orienta |
 |--------|----------|--------|
-| **Emotional Intent** | What should the viewer FEEL? | Easing, timing, amplitude |
-| **Visual Narrative** | What's the micro-story? | Setup → Action → Resolution |
-| **Motion Craft** | How do we make it believable? | Physics, secondary motion, paths |
+| **Intenção emocional** | O que o espectador deve SENTIR? | Curva, ritmo, amplitude |
+| **Narrativa visual** | Qual é a micro-história? | Preparação → Ação → Resolução |
+| **Técnica de movimento** | Como tornar o movimento convincente? | Física, movimento secundário, trajetórias |
 
-**Three motion layers** (flat animation = missing layers):
-- **Primary**: Main action the viewer follows
-- **Secondary**: Supporting richness (shadows, icons shifting)
-- **Ambient**: Background life (gradients, subtle pulses)
+**Três camadas de movimento** (animação sem profundidade = faltam camadas)
+- **Primária** — Ação principal que o espectador acompanha
+- **Secundária** — Detalhes de apoio (sombras, deslocamento de ícones)
+- **Ambiente** — Vida no plano de fundo (gradientes, pulsações sutis)
 
-> Deep dive: [director/core-philosophy.md](director/core-philosophy.md)
+> Para aprofundar, consulte [director/core-philosophy.md](director/core-philosophy.md)
 
 ---
 
-## Motion Personality
+## Personalidade do movimento
 
-Select ONE archetype per project. Apply consistently.
+Escolha UM arquétipo por projeto e aplique-o com consistência.
 
-| Archetype | Duration | Easing | Overshoot | Keywords |
+| Arquétipo | Duração | Curva | Ultrapassagem do alvo | Palavras-chave |
 |-----------|----------|--------|-----------|----------|
-| **Playful** | 150-300ms | ease-out-back | 10-20% | fun, whimsical, bouncy, cute |
-| **Premium** | 350-600ms | cubic-bezier(0.4,0,0.2,1) | 0% | elegant, minimal, luxury, sophisticated |
-| **Corporate** | 200-400ms | cubic-bezier(0.2,0,0,1) | 0-3% | clean, professional, business, dashboard |
-| **Energetic** | 100-250ms | ease-out-expo | 15-30% | dynamic, energetic, bold, exciting |
+| **Lúdica** | 150-300ms | ease-out-back | 10-20% | divertido, fantasioso, saltitante, fofo |
+| **Premium** | 350-600ms | cubic-bezier(0.4,0,0.2,1) | 0% | elegante, minimalista, luxuoso, sofisticado |
+| **Corporativa** | 200-400ms | cubic-bezier(0.2,0,0,1) | 0-3% | limpo, profissional, empresarial, painel |
+| **Enérgica** | 100-250ms | ease-out-expo | 15-30% | dinâmico, enérgico, ousado, empolgante |
 
-**Default**: Corporate for UI, Playful for illustrations.
+**Padrão** — Corporativa para interfaces, Lúdica para ilustrações.
 
-**Brand Motion Identity** — define three constants:
-1. **Signature easing**: One curve for 80% of animations
-2. **Duration palette**: 3 durations (quick / standard / slow)
-3. **Entrance pattern**: One consistent entry style
+**Identidade de movimento da marca** — Defina três constantes.
+1. **Curva característica** — Uma curva para 80% das animações
+2. **Conjunto de durações** — 3 durações (rápida / padrão / lenta)
+3. **Padrão de entrada** — Um estilo de entrada consistente
 
-> Deep dive: [director/motion-personality.md](director/motion-personality.md)
+> Para aprofundar, consulte [director/motion-personality.md](director/motion-personality.md)
 
 ---
 
-## Property Selection
+## Seleção de propriedades
 
-| Effect Goal | Primary Property | Secondary Properties |
+| Objetivo do efeito | Propriedade primária | Propriedades secundárias |
 |-------------|------------------|---------------------|
-| Entrance/Exit | position | opacity, scale |
-| Emphasis/Attention | scale | rotation (subtle), opacity pulse |
-| State Change | opacity, color | scale (press feedback) |
-| Direction/Flow | position | rotation (follow path) |
-| Depth/3D Feel | scale + shadow | position (parallax) |
-| Loading/Progress | rotation (spinner) | scale, opacity pulse |
-| Success | scale (pop) | color, rotation (checkmark draw) |
-| Error/Alert | position (shake) | color, rotation (wobble) |
+| Entrada/Saída | posição | opacidade, escala |
+| Ênfase/Atenção | escala | rotação (sutil), pulso de opacidade |
+| Mudança de estado | opacidade, cor | escala (feedback ao pressionar) |
+| Direção/Fluxo | posição | rotação (acompanha a trajetória) |
+| Profundidade/Sensação 3D | escala + sombra | posição (paralaxe) |
+| Carregamento/Progresso | rotação (indicador giratório) | escala, pulso de opacidade |
+| Sucesso | escala (aumento rápido) | cor, rotação (traçado da marca de seleção) |
+| Erro/Alerta | posição (tremor) | cor, rotação (oscilação) |
 
-**Simplicity threshold**: Use the minimum properties needed. One = direct. Two = polished. Three+ = potentially overwhelming.
+**Limite de simplicidade** — Use o mínimo de propriedades necessário. Uma = efeito direto. Duas = acabamento refinado. Três ou mais = risco de sobrecarga.
 
-> Deep dive: [reference/property-selection.md](reference/property-selection.md)
+> Para aprofundar, consulte [reference/property-selection.md](reference/property-selection.md)
 
 ---
 
-## Duration Table
+## Tabela de duração
 
-| Element Type | Duration | Rationale |
+| Tipo de elemento | Duração | Justificativa |
 |-------------|----------|-----------|
-| Tooltip / micro-feedback | 80-120ms | Must feel instant |
-| Button press / toggle | 120-180ms | Responsive feedback |
-| Icon transition | 150-250ms | Clear state change |
-| Card enter / exit | 200-350ms | Spatial awareness |
-| Modal / dialog | 300-400ms | Focus shift |
-| Page transition | 400-600ms | Context switch |
-| Dramatic reveal | 600-1200ms | Theatrical build |
+| Dica de ferramenta / microfeedback | 80-120ms | Deve parecer instantâneo |
+| Pressão de botão / alternância | 120-180ms | Feedback ágil |
+| Transição de ícone | 150-250ms | Mudança clara de estado |
+| Entrada / saída de cartão | 200-350ms | Percepção espacial |
+| Modal / caixa de diálogo | 300-400ms | Mudança de foco |
+| Transição de página | 400-600ms | Mudança de contexto |
+| Revelação dramática | 600-1200ms | Construção teatral |
 
-**Distance scales duration**: 100px = base. 200px = 1.3x. 400px = 1.6x.
+**Ajuste a duração à distância** — 100px = base. 200px = 1.3x. 400px = 1.6x.
 
-**Enter > Exit**: Entrances 30-50% longer than exits. Users care about what appears.
+**Entrada > Saída** — Entradas 30-50% mais longas que as saídas. Os usuários se interessam pelo que aparece.
 
-**Interactive feedback**:
-- Hover: <100ms
-- Press: <150ms
-- Release/settle: 200-300ms
-- Error shake: 300-400ms (2-3 oscillations)
+**Feedback interativo**
+- Passar o ponteiro — <100ms
+- Pressionar — <150ms
+- Soltar/acomodar — 200-300ms
+- Tremor de erro — 300-400ms (2-3 oscilações)
 
-> Deep dive: [reference/timing-easing-tables.md](reference/timing-easing-tables.md)
+> Para aprofundar, consulte [reference/timing-easing-tables.md](reference/timing-easing-tables.md)
 
 ---
 
-## Easing Selection
+## Seleção de curvas de aceleração
 
-**Directional rules**:
-- **Entrance** → decelerate (fast start, gentle landing): ease-out family
-- **Exit** → accelerate (gentle start, fast departure): ease-in family
-- **On-screen** → smooth both ends: ease-in-out family
-- **Looping ambient** → seamless: sine-based ease-in-out
+**Regras por direção**
+- **Entrada** → desacelerar (início rápido, chegada suave) com a família ease-out
+- **Saída** → acelerar (início suave, partida rápida) com a família ease-in
+- **Na tela** → suavizar as duas extremidades com a família ease-in-out
+- **Ciclo ambiente** → manter a continuidade com ease-in-out senoidal
 
-**Industry standards**:
+**Padrões do setor**
 
-| Standard | Cubic Bezier | Use For |
+| Padrão | Bézier cúbica | Uso |
 |----------|-------------|---------|
-| Material Design 3 | (0.2, 0, 0, 1) | Default on-screen |
-| MD3 Emphasized | (0.05, 0.7, 0.1, 1) | Entrances, attention |
-| MD3 Accelerate | (0.3, 0, 1, 1) | Exits, dismissals |
-| Apple HIG | (0.25, 0.1, 0.25, 1) | Standard iOS |
-| Snappy UI | (0.2, 0, 0, 1) | Fast, decisive |
-| Gentle float | (0.4, 0, 0.2, 1) | Ambient, background |
-| Bounce settle | (0.175, 0.885, 0.32, 1.275) | Overshoot, playful |
+| Material Design 3 | (0.2, 0, 0, 1) | Padrão na tela |
+| MD3 Emphasized | (0.05, 0.7, 0.1, 1) | Entradas, atenção |
+| MD3 Accelerate | (0.3, 0, 1, 1) | Saídas, dispensas |
+| Apple HIG | (0.25, 0.1, 0.25, 1) | Padrão do iOS |
+| Interface ágil | (0.2, 0, 0, 1) | Rápido, decidido |
+| Flutuação suave | (0.4, 0, 0.2, 1) | Ambiente, fundo |
+| Acomodação com salto | (0.175, 0.885, 0.32, 1.275) | Ultrapassagem do alvo, efeito lúdico |
 
-**Material-based easing**:
+**Curvas por material**
 
-| Material | Duration Scale | Overshoot |
+| Material | Fator de duração | Ultrapassagem do alvo |
 |----------|---------------|-----------|
-| Rigid (metal, stone) | 1.2x | 0% |
-| Elastic (rubber, gel) | 0.8x | 15-25% |
-| Fluid (water, paint) | 1.5x | 5% |
-| Paper (cards, sheets) | 1.0x | 3-5% |
-| Gas (smoke, fog) | 2.0x | 0% |
-| Glass (brittle) | 0.9x | 0% |
+| Rígido (metal, pedra) | 1.2x | 0% |
+| Elástico (borracha, gel) | 0.8x | 15-25% |
+| Fluido (água, tinta) | 1.5x | 5% |
+| Papel (cartões, folhas) | 1.0x | 3-5% |
+| Gás (fumaça, neblina) | 2.0x | 0% |
+| Vidro (quebradiço) | 0.9x | 0% |
 
-> Deep dive: [reference/timing-easing-tables.md](reference/timing-easing-tables.md)
-
----
-
-## Common Patterns
-
-### Button Press (Playful)
-1. **Anticipation**: Scale to 0.97 (50ms, ease-out)
-2. **Squash**: Scale to [1.04, 0.96] (100ms, ease-in)
-3. **Follow through**: Overshoots to 1.02, settles to 1.0 (spring, 200ms)
-4. **Secondary**: Shadow shrinks during press, icon shifts down 2px
-5. **Total**: ~150ms press + 200ms settle
-
-### Card Entrance (Premium)
-1. **Start**: 20px below target, opacity 0
-2. **Path**: Slight curve (10px X offset at midpoint)
-3. **Easing**: ease-out-cubic deceleration
-4. **Follow through**: Shadow arrives 50ms after card
-5. **Secondary**: Content fades in 100ms after card lands
-6. **Staging**: Other cards dim to 80%
-
-### Success State (Playful)
-1. **Primary**: Scale pop with ease-out-back
-2. **Secondary**: Checkmark draws in
-3. **Ambient**: Subtle particle burst
-4. **Color**: Green fill
-5. **Total**: 300-400ms
-
-### Error Shake (Corporate)
-1. **Primary**: Position oscillates 2-3 times, ±10-15px horizontal
-2. **Easing**: ease-in-out for sharp stops
-3. **Color**: Red tint
-4. **Total**: 300-400ms
-5. **No overshoot**: Errors feel firm
-
-> More patterns: [patterns/entrance-exit.md](patterns/entrance-exit.md) | [patterns/state-feedback.md](patterns/state-feedback.md)
+> Para aprofundar, consulte [reference/timing-easing-tables.md](reference/timing-easing-tables.md)
 
 ---
 
-## Choreography Essentials
+## Padrões comuns
 
-**Coordinated entry**:
-- Lead with the hero — primary element enters first or most prominently
-- Spatial consistency — all elements enter from same direction
-- Counter-motion — hero moves right → ambient moves left at 20-30% speed
+### Pressão de botão (Lúdica)
+1. **Antecipação** — Reduza a escala para 0.97 (50ms, ease-out)
+2. **Compressão** — Ajuste a escala para [1.04, 0.96] (100ms, ease-in)
+3. **Continuidade** — Ultrapasse o alvo até 1.02 e acomode em 1.0 (mola, 200ms)
+4. **Ação secundária** — A sombra diminui durante a pressão e o ícone desce 2px
+5. **Total** — ~150ms de pressão + 200ms de acomodação
 
-**1/3 Rule (distance)**: No motion travels more than 1/3 of screen without a keyframe change.
+### Entrada de cartão (Premium)
+1. **Início** — 20px abaixo do alvo, opacidade 0
+2. **Trajetória** — Curva leve (deslocamento de 10px em X no ponto médio)
+3. **Curva** — Desaceleração ease-out-cubic
+4. **Continuidade** — A sombra chega 50ms após o cartão
+5. **Ação secundária** — O conteúdo aparece gradualmente 100ms após a chegada do cartão
+6. **Encenação** — Os demais cartões escurecem até 80%
 
-**1/3 Rule (elements)**: With 3+ elements, no more than 1/3 in active motion simultaneously.
+### Estado de sucesso (Lúdica)
+1. **Primária** — Aumento rápido de escala com ease-out-back
+2. **Secundária** — Traçado da marca de seleção
+3. **Ambiente** — Explosão sutil de partículas
+4. **Cor** — Preenchimento verde
+5. **Total** — 300-400ms
 
-**Stagger budgets**:
+### Tremor de erro (Corporativa)
+1. **Primária** — A posição oscila 2-3 vezes, ±10-15px na horizontal
+2. **Curva** — ease-in-out para paradas precisas
+3. **Cor** — Tom vermelho
+4. **Total** — 300-400ms
+5. **Sem ultrapassar o alvo** — Erros transmitem firmeza
 
-| Pattern | Delay | Total Budget | Use Case |
+> Mais padrões em [patterns/entrance-exit.md](patterns/entrance-exit.md) | [patterns/state-feedback.md](patterns/state-feedback.md)
+
+---
+
+## Fundamentos de coreografia
+
+**Entrada coordenada**
+- Comece pelo protagonista — o elemento primário entra primeiro ou com maior destaque
+- Coerência espacial — todos os elementos entram pela mesma direção
+- Contramovimento — protagonista vai para a direita → ambiente vai para a esquerda a 20-30% da velocidade
+
+**Regra de 1/3 (distância)** — Nenhum movimento percorre mais de 1/3 da tela sem mudança de quadro-chave.
+
+**Regra de 1/3 (elementos)** — Com 3+ elementos, no máximo 1/3 em movimento ativo simultaneamente.
+
+**Limites de escalonamento**
+
+| Padrão | Atraso | Limite total | Aplicação |
 |---------|-------|-------------|----------|
-| Micro cascade | 20-40ms | <200ms | List items, grid cells |
-| Standard | 50-100ms | <400ms | Cards, panels, nav |
-| Dramatic | 100-200ms | <600ms | Hero sections |
-| Wave | 30-60ms | <500ms | Data visualizations |
+| Microcascata | 20-40ms | <200ms | Itens de lista, células de grade |
+| Padrão | 50-100ms | <400ms | Cartões, painéis, navegação |
+| Dramático | 100-200ms | <600ms | Seções de destaque |
+| Onda | 30-60ms | <500ms | Visualizações de dados |
 
-**Critical**: Total stagger must stay under 500ms.
+**Crítico** — O atraso acumulado do escalonamento deve ficar abaixo de 500ms.
 
-> Deep dive: [director/choreography.md](director/choreography.md)
+> Para aprofundar, consulte [director/choreography.md](director/choreography.md)
 
 ---
 
-## Emotion-to-Motion Map
+## Mapa de emoções e movimentos
 
-| Emotion | Character | Path | Easing | Duration |
+| Emoção | Caráter | Trajetória | Curva | Duração |
 |---------|-----------|------|--------|----------|
-| Joy | Bouncy, arcs | Curved, upward | ease-out-back | 200-400ms |
-| Calm | Smooth, flowing | Gentle curves | sine ease-in-out | 500-1000ms |
-| Urgency | Sharp, fast | Straight lines | ease-out | 100-200ms |
-| Sadness | Slow, downward | Drooping curves | cubic ease-in-out | 600-1200ms |
-| Surprise | Sudden, expanding | Radial outward | ease-out-expo | 150-300ms |
-| Elegance | Slow, controlled | Long arcs | (0.4,0,0.2,1) | 400-700ms |
-| Playfulness | Bouncy, irregular | Arcs, squiggly | ease-out-back | 200-350ms |
+| Alegria | Saltitante, com arcos | Curva ascendente | ease-out-back | 200-400ms |
+| Calma | Suave, fluido | Curvas suaves | ease-in-out senoidal | 500-1000ms |
+| Urgência | Brusco, rápido | Linhas retas | ease-out | 100-200ms |
+| Tristeza | Lento, descendente | Curvas que pendem para baixo | ease-in-out cúbico | 600-1200ms |
+| Surpresa | Súbito, expansivo | Radial para fora | ease-out-expo | 150-300ms |
+| Elegância | Lento, controlado | Arcos longos | (0.4,0,0.2,1) | 400-700ms |
+| Ludicidade | Saltitante, irregular | Arcos, linhas sinuosas | ease-out-back | 200-350ms |
 
-**Path as language**: Angular = tense. Curved = friendly. Spiral = whimsical. Diagonal = purposeful. Vertical = growth/weight. Horizontal = progress.
+**Trajetória como linguagem** — Angular = tensão. Curva = simpatia. Espiral = fantasia. Diagonal = propósito. Vertical = crescimento/peso. Horizontal = progresso.
 
-> Deep dive: [director/emotion-mapping.md](director/emotion-mapping.md)
+> Para aprofundar, consulte [director/emotion-mapping.md](director/emotion-mapping.md)
 
 ---
 
-## Weight Classification
+## Classificação por peso
 
-| Weight | Examples | Duration | Overshoot | Easing |
+| Peso | Exemplos | Duração | Ultrapassagem do alvo | Curva |
 |--------|----------|----------|-----------|--------|
-| Heavy | Modals, overlays | 300-500ms | 0% | Gentle, high damping |
-| Medium | Cards, panels | 200-350ms | 3-5% | Moderate |
-| Light | Tooltips, badges, icons | 80-200ms | 5-15% | Responsive |
+| Pesado | Modais, sobreposições | 300-500ms | 0% | Suave, amortecimento alto |
+| Médio | Cartões, painéis | 200-350ms | 3-5% | Moderada |
+| Leve | Dicas de ferramenta, selos, ícones | 80-200ms | 5-15% | Ágil |
 
 ---
 
-## Quality Rules
+## Regras de qualidade
 
-### CRITICAL — never break
-1. **Never linear for spatial movement** — always use easing curves (linear only for spinners, progress bars)
-2. **Never opacity-only** for important state changes — combine with position or scale
-3. **Never exceed 1/3 screen** without intermediate keyframe
-4. **Always three motion layers** — primary + secondary + ambient
+### CRÍTICAS — nunca viole
+1. **Nunca use interpolação linear no deslocamento espacial** — sempre use curvas de aceleração (linear apenas para indicadores giratórios e barras de progresso)
+2. **Nunca use apenas opacidade** em mudanças de estado importantes — combine com posição ou escala
+3. **Nunca ultrapasse 1/3 da tela** sem um quadro-chave intermediário
+4. **Sempre use três camadas de movimento** — primária + secundária + ambiente
 
-### HIGH — strongly follow
-1. Match duration to element type (see tables)
-2. Use directional easing (ease-out entrance, ease-in exit)
-3. Apply Disney principles (especially anticipation, follow-through)
-4. Maintain consistent personality across scene
+### PRIORIDADE ALTA — siga com rigor
+1. Ajuste a duração ao tipo de elemento (consulte as tabelas)
+2. Use curvas por direção (ease-out na entrada, ease-in na saída)
+3. Aplique os princípios da Disney (especialmente antecipação e continuidade da ação)
+4. Mantenha a personalidade consistente em toda a cena
 
-> Full checklist: [reference/quality-checklist.md](reference/quality-checklist.md)
+> Lista completa em [reference/quality-checklist.md](reference/quality-checklist.md)
 
 ---
 
-## Troubleshooting Quick Reference
+## Consulta rápida para solução de problemas
 
-| Problem | Likely Cause | Fix |
+| Problema | Causa provável | Correção |
 |---------|-------------|-----|
-| Looks robotic | Linear easing or no arcs | Add easing curves + arc paths |
-| Feels too slow | Duration too long for element type | Check duration table, use ease-out |
-| Feels cheap/flat | Missing secondary + ambient | Add shadow motion + background life |
-| Too distracting | Too many elements moving | Apply 1/3 rule, reduce amplitude |
-| No personality | Generic easing everywhere | Apply personality archetype consistently |
+| Movimento robótico | Interpolação linear ou falta de arcos | Acrescente curvas de aceleração e trajetórias em arco |
+| Lentidão excessiva | Duração longa demais para o tipo de elemento | Consulte a tabela de duração e use ease-out |
+| Aparência amadora ou sem profundidade | Faltam as camadas secundária e ambiente | Anime sombras e dê vida ao fundo |
+| Distração excessiva | Muitos elementos em movimento | Aplique a regra de 1/3 e reduza a amplitude |
+| Falta de personalidade | Curvas genéricas em tudo | Aplique o arquétipo de personalidade de forma consistente |
 
-> Deep dive: [reference/troubleshooting.md](reference/troubleshooting.md)
+> Para aprofundar, consulte [reference/troubleshooting.md](reference/troubleshooting.md)
 
 ---
 
-## File Reference
+## Índice de arquivos
 
-**Philosophy** (director/):
-- [core-philosophy.md](director/core-philosophy.md) — Three Pillars deep dive
-- [decision-framework.md](director/decision-framework.md) — Full decision pipeline
-- [disney-principles.md](director/disney-principles.md) — 12 principles, UI-adapted
-- [motion-personality.md](director/motion-personality.md) — 4 archetypes + brand identity
-- [emotion-mapping.md](director/emotion-mapping.md) — Emotion → motion + color psychology
-- [choreography.md](director/choreography.md) — Multi-element coordination
-- [narrative-structure.md](director/narrative-structure.md) — Micro-story framework
-- [context-adaptation.md](director/context-adaptation.md) — Platform, a11y, performance
+**Filosofia** (director/)
+- [core-philosophy.md](director/core-philosophy.md) — Detalhamento dos três pilares
+- [decision-framework.md](director/decision-framework.md) — Processo completo de decisão
+- [disney-principles.md](director/disney-principles.md) — 12 princípios adaptados a interfaces
+- [motion-personality.md](director/motion-personality.md) — 4 arquétipos e identidade da marca
+- [emotion-mapping.md](director/emotion-mapping.md) — Emoção → movimento e psicologia das cores
+- [choreography.md](director/choreography.md) — Coordenação de vários elementos
+- [narrative-structure.md](director/narrative-structure.md) — Estrutura da micro-história
+- [context-adaptation.md](director/context-adaptation.md) — Plataforma, acessibilidade (a11y) e desempenho
 
-**Reference** (reference/):
-- [timing-easing-tables.md](reference/timing-easing-tables.md) — Duration + easing lookups
-- [property-selection.md](reference/property-selection.md) — Property communication guide
-- [troubleshooting.md](reference/troubleshooting.md) — Animation smells + fixes
-- [quality-checklist.md](reference/quality-checklist.md) — Evaluation criteria
-- [export-and-render.md](reference/export-and-render.md): Handoff to Creator MCP for file exports
+**Referências** (reference/)
+- [timing-easing-tables.md](reference/timing-easing-tables.md) — Consulta de durações e curvas
+- [property-selection.md](reference/property-selection.md) — Guia do que cada propriedade comunica
+- [troubleshooting.md](reference/troubleshooting.md) — Sinais de problemas na animação e correções
+- [quality-checklist.md](reference/quality-checklist.md) — Critérios de avaliação
+- [export-and-render.md](reference/export-and-render.md) — Encaminhamento ao Creator MCP para exportação de arquivos
 
-**Patterns** (patterns/):
-- [entrance-exit.md](patterns/entrance-exit.md) — Entrance/exit recipes
-- [state-feedback.md](patterns/state-feedback.md) — Success, error, loading, hover
-- [ambient-continuous.md](patterns/ambient-continuous.md) — Looping, breathing, parallax
-- [multi-element.md](patterns/multi-element.md) — Stagger + choreography recipes
+**Padrões** (patterns/)
+- [entrance-exit.md](patterns/entrance-exit.md) — Receitas de entrada e saída
+- [state-feedback.md](patterns/state-feedback.md) — Sucesso, erro, carregamento e passagem do ponteiro
+- [ambient-continuous.md](patterns/ambient-continuous.md) — Ciclos, respiração e paralaxe
+- [multi-element.md](patterns/multi-element.md) — Receitas de escalonamento e coreografia

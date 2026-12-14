@@ -1,62 +1,62 @@
-# Narrative Structure
+# Estrutura narrativa
 
-## Four-Act Structure
+## Estrutura em quatro atos
 
-### Act 1: Anticipation (10-20%)
-- Wind-up: small motion opposite to main direction
-- Gathering: elements pull together before dispersing
-- Dimming: context fades for focus; Tension: hold compressed ~50ms
-- Skip for <150ms interactions and hover states
+### Ato 1 — Antecipação (10-20%)
+- Preparação — pequeno movimento na direção oposta à principal
+- Agrupamento — os elementos se aproximam antes de se dispersar
+- Escurecimento — o entorno se apaga para direcionar o foco. Tensão — mantenha a compressão por ~50ms
+- Omita em interações de <150ms e ao passar o ponteiro
 
-### Act 2: Action (30-50%)
-Peak energy. The primary communicative motion.
-- Fast+direct (sharp easing) → alerts
-- Smooth+flowing (gentle easing, curves) → transitions
-- Explosive+expanding (expo, radial) → celebrations
-- Controlled+precise (linear-ish) → data charts
+### Ato 2 — Ação (30-50%)
+Pico de energia. É o movimento que transmite a mensagem principal.
+- Rápido e direto (curva acentuada) → alertas
+- Suave e fluido (aceleração suave, curvas) → transições
+- Explosivo e expansivo (exponencial, radial) → comemorações
+- Controlado e preciso (quase linear) → gráficos de dados
 
-### Act 3: Reaction (10-20%)
-- Shadows adjust: 50-100ms after primary
-- Siblings shift: 50-150ms after primary
-- Environment ripples: 100-200ms after primary
-- Counter-motion: simultaneous with action
-- Skip for simple toggles/checkboxes
+### Ato 3 — Reação (10-20%)
+- As sombras se ajustam 50-100ms após a ação principal
+- Os elementos irmãos se deslocam 50-150ms após a ação principal
+- O ambiente ondula 100-200ms após a ação principal
+- O contramovimento ocorre ao mesmo tempo que a ação
+- Omita em interruptores e caixas de seleção simples
 
-### Act 4: Resolution (20-30%)
-- Overshoot settle (spring/back-easing); opacity reaches final (ease-out)
-- 100-200ms breathing room before next motion
-- Even 50ms of settling transforms the feel
+### Ato 4 — Resolução (20-30%)
+- Após ultrapassar o alvo, o elemento se acomoda (curva de mola ou back) e a opacidade chega ao valor final (ease-out)
+- Deixe 100-200ms de respiro antes do próximo movimento
+- Até 50ms de acomodação transformam a sensação
 
-## Scaling to Duration
+## Ajuste à duração
 
-| Total | Anticipation | Action | Reaction | Resolution |
+| Total | Antecipação | Ação | Reação | Resolução |
 |-------|-------------|--------|----------|------------|
-| 100-200ms | skip | 60-70% | skip | 30-40% |
+| 100-200ms | omitir | 60-70% | omitir | 30-40% |
 | 200-400ms | 10-15% | 40-50% | 10-15% | 25-30% |
 | 400-800ms | 15-20% | 30-40% | 15-20% | 20-25% |
 | 800ms+ | 20% | 30-35% | 15-20% | 25-30% |
 
-## Multi-Beat Narratives
+## Narrativas em várias batidas
 
-Transitions: overlap (fluid) | sequential (clear) | simultaneous (parallel)
+Transições — sobrepostas (fluidas) | sequenciais (claras) | simultâneas (paralelas)
 
-Progressions:
-- **Build-Up**: low → rising → peak → settling
-- **Cycle**: depart → peak → return → repeat
-- **Impact**: sudden action → ripple → slow settle
+Progressões
+- **Crescendo** — intensidade baixa → aumento → pico → acomodação
+- **Ciclo** — partida → pico → retorno → repetição
+- **Impacto** — ação súbita → ondulação → acomodação lenta
 
-## By Personality
+## Por personalidade
 
-| Personality | Anticipation | Action | Resolution |
+| Personalidade | Antecipação | Ação | Resolução |
 |------------|-------------|--------|------------|
-| Playful | Exaggerated wind-up | Bouncy, overshoot | Wobble settle |
-| Premium | Subtle tension | Smooth, controlled | Elegant ease |
-| Corporate | Minimal/none | Direct, efficient | Clean stop |
-| Energetic | Quick gather | Explosive | Fast snap |
+| Lúdica | Preparação exagerada | Saltos, ultrapassagem do alvo | Acomodação com oscilação |
+| Premium | Tensão sutil | Suave, controlada | Suavização elegante |
+| Corporativa | Mínima/nenhuma | Direta, eficiente | Parada precisa |
+| Enérgica | Agrupamento rápido | Explosiva | Encaixe rápido |
 
-## Common Patterns
+## Padrões comuns
 
-- **Reveal**: tension (dim, scale 95%) → emerge (100%, full opacity) → surroundings adjust → settled
-- **Departure**: gather (scale 98%) → exit → close gap → layout settles
-- **Transformation**: destabilize (vibration) → morph → secondary appears → new state breathing
-- **Celebration**: compress (50-100ms) → burst (scale, particles) → settle → calm with positive state
+- **Revelação** — tensão (escurecimento, escala de 95%) → surgimento (100%, opacidade total) → ajuste do entorno → repouso
+- **Partida** — agrupamento (escala de 98%) → saída → fechamento do espaço → acomodação do layout
+- **Transformação** — desestabilização (vibração) → mudança de forma → aparecimento do elemento secundário → respiro no novo estado
+- **Comemoração** — compressão (50-100ms) → explosão (escala, partículas) → acomodação → calma com estado positivo

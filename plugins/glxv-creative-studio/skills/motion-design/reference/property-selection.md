@@ -1,95 +1,95 @@
-# Property Selection
+# Seleção de propriedades
 
-## Position
+## Posição
 
-| Direction | Meaning |
+| Direção | Significado |
 |-----------|---------|
-| Upward | Growth, improvement, aspiration |
-| Downward | Settling, completion, grounding |
-| Leftward | Regression, backward, departure |
-| Rightward | Progression, forward, arrival |
-| Toward center | Focus, convergence |
-| Away from center | Distribution, expansion |
+| Para cima | Crescimento, melhoria, aspiração |
+| Para baixo | Acomodação, conclusão, firmeza |
+| Para a esquerda | Regressão, retorno, partida |
+| Para a direita | Progressão, avanço, chegada |
+| Em direção ao centro | Foco, convergência |
+| Para longe do centro | Distribuição, expansão |
 
-## Scale
+## Escala
 
-| Direction | Meaning |
+| Direção | Significado |
 |-----------|---------|
-| Scale up | Importance, activation, proximity |
-| Scale down | Deprioritization, distance |
-| Pulse | Attention, heartbeat, life |
-| Breathing | Presence, waiting |
+| Aumento | Importância, ativação, proximidade |
+| Redução | Perda de prioridade, distância |
+| Pulsação | Atenção, batimento cardíaco, vida |
+| Respiração | Presença, espera |
 
-## Rotation
+## Rotação
 
-| Range | Meaning |
+| Faixa | Significado |
 |-------|---------|
-| Small (5-15°) | Subtle adjustment |
-| Medium (45-90°) | Transformation |
-| Full (360°) | Completion, processing |
-| Continuous | Ongoing activity |
+| Pequena (5-15°) | Ajuste sutil |
+| Média (45-90°) | Transformação |
+| Completa (360°) | Conclusão, processamento |
+| Contínua | Atividade em andamento |
 
-## Opacity
+## Opacidade
 
-| Direction | Meaning |
+| Direção | Significado |
 |-----------|---------|
-| Fade in | Arrival, enablement |
-| Fade out | Departure, disablement |
-| Partial | Secondary, disabled state |
+| Aparecimento gradual | Chegada, habilitação |
+| Desaparecimento gradual | Partida, desabilitação |
+| Parcial | Papel secundário, estado desativado |
 
-**Rule**: NEVER opacity alone for important state changes. Combine with position or scale.
+**Regra** — NUNCA use apenas opacidade em mudanças de estado importantes. Combine com posição ou escala.
 
-## Color
+## Cor
 
-| Transition | Meaning |
+| Transição | Significado |
 |-----------|---------|
-| To green | Success, go |
-| To red | Error, stop |
-| To blue | Trust, active |
-| To gray | Disabled, inactive |
-| Brightening | Activation, focus |
-| Dimming | Deactivation, background |
+| Para verde | Sucesso, prosseguir |
+| Para vermelho | Erro, parar |
+| Para azul | Confiança, ativo |
+| Para cinza | Desativado, inativo |
+| Clareamento | Ativação, foco |
+| Escurecimento | Desativação, segundo plano |
 
-## Combined Properties
+## Propriedades combinadas
 
-| Combination | Best For |
+| Combinação | Melhor aplicação |
 |-------------|----------|
-| Position + Opacity | Content appearing/disappearing |
-| Scale + Opacity | Cards, modals, notifications |
-| Position + Scale | Selected items, focused content |
-| Rotation + Scale | Celebrations, playful activation |
-| Position + Rotation | Organic transitions |
-| Color + Scale | State emphasis |
+| Posição + Opacidade | Aparecimento/desaparecimento de conteúdo |
+| Escala + Opacidade | Cartões, modais, notificações |
+| Posição + Escala | Itens selecionados, conteúdo em foco |
+| Rotação + Escala | Comemorações, ativação lúdica |
+| Posição + Rotação | Transições orgânicas |
+| Cor + Escala | Ênfase no estado |
 
-Primary property carries meaning; secondary adds polish. Two properties is the sweet spot.
+A propriedade primária transmite o significado e a secundária dá acabamento. O ideal é usar duas propriedades.
 
-## Property Selection by Goal
+## Seleção de propriedades por objetivo
 
-| Goal | Primary | Secondary | Avoid |
+| Objetivo | Primária | Secundária | Evite |
 |------|---------|-----------|-------|
-| Entrance | position | opacity | rotation |
-| Exit | position | opacity | scale up |
-| Button press | scale | color | position |
-| Hover | scale or color | opacity | position |
-| Success | scale | color + opacity | position |
-| Error | position (shake) | color | scale |
-| Loading | rotation | opacity | position |
-| Toggle | position | color | rotation |
-| Notification | position + scale | opacity | rotation |
-| Delete | scale + opacity | position | grow |
-| Selection | scale | color, opacity | rotation |
-| Progress | position or scale | color | opacity |
+| Entrada | posição | opacidade | rotação |
+| Saída | posição | opacidade | aumento de escala |
+| Pressão de botão | escala | cor | posição |
+| Passagem do ponteiro | escala ou cor | opacidade | posição |
+| Sucesso | escala | cor + opacidade | posição |
+| Erro | posição (tremor) | cor | escala |
+| Carregamento | rotação | opacidade | posição |
+| Alternância | posição | cor | rotação |
+| Notificação | posição + escala | opacidade | rotação |
+| Exclusão | escala + opacidade | posição | crescimento |
+| Seleção | escala | cor, opacidade | rotação |
+| Progresso | posição ou escala | cor | opacidade |
 
-## Performance
+## Desempenho
 
-| Property | Performance |
+| Propriedade | Desempenho |
 |----------|-------------|
-| transform (translate, scale, rotate) | Excellent — GPU-accelerated |
-| opacity | Excellent — GPU-accelerated |
-| color / background-color | Good — triggers paint |
-| clip-path | Good — GPU on modern browsers |
-| width / height | Poor — triggers layout |
-| margin / padding | Poor — triggers layout |
-| box-shadow | Poor — expensive paint |
+| transform (translate, scale, rotate) | Excelente — aceleração por GPU |
+| opacity | Excelente — aceleração por GPU |
+| color / background-color | Bom — aciona a pintura |
+| clip-path | Bom — usa GPU em navegadores modernos |
+| width / height | Ruim — provoca recálculo do layout |
+| margin / padding | Ruim — provoca recálculo do layout |
+| box-shadow | Ruim — pintura custosa |
 
-**Rule**: Prefer transform + opacity for all motion.
+**Regra** — Prefira transform + opacity em todos os movimentos.

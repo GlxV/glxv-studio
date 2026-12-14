@@ -1,67 +1,67 @@
-# Quality Checklist
+# Lista de verificação de qualidade
 
-## Visual Quality
-- [ ] Elements >40px for motion, >100px for detail
-- [ ] Readable at full speed without slow-motion
-- [ ] Clear primary, secondary, ambient layers
-- [ ] Counter-motion for balance where needed
-- [ ] Natural arcs (unless intentionally mechanical)
-- [ ] 1/3 rule (distance): no unbroken motion >1/3 container
-- [ ] 1/3 rule (density): max 1/3 elements active simultaneously
+## Qualidade visual
+- [ ] Elementos >40px para movimento e >100px para detalhes
+- [ ] Legível em velocidade normal, sem câmera lenta
+- [ ] Camadas primária, secundária e ambiente bem definidas
+- [ ] Contramovimento para equilibrar quando necessário
+- [ ] Arcos naturais (salvo movimento mecânico intencional)
+- [ ] Regra de 1/3 (distância) — nenhum movimento ininterrupto acima de 1/3 do contêiner
+- [ ] Regra de 1/3 (densidade) — no máximo 1/3 dos elementos ativos ao mesmo tempo
 
-## Technical Quality
-- [ ] No linear easing on spatial movement
-- [ ] Duration matches element type table
-- [ ] Ease-out entrances, ease-in exits
-- [ ] Duration proportional to distance
-- [ ] Entrance duration >= exit duration
-- [ ] Not opacity-only for important state changes
-- [ ] Stagger total <500ms
-- [ ] Follow-through: child elements offset 50-150ms
+## Qualidade técnica
+- [ ] Sem interpolação linear no deslocamento espacial
+- [ ] Duração de acordo com a tabela por tipo de elemento
+- [ ] Entradas com ease-out e saídas com ease-in
+- [ ] Duração proporcional à distância
+- [ ] Duração da entrada >= duração da saída
+- [ ] Mudanças de estado importantes usam mais que opacidade
+- [ ] Atraso acumulado do escalonamento <500ms
+- [ ] Continuidade com defasagem de 50-150ms nos elementos filhos
 
-## Emotional Quality
-- [ ] Target emotion identified before properties
-- [ ] Personality archetype matches brand
-- [ ] Setup → action → resolution structure
-- [ ] Intensity matches interaction importance
-- [ ] Consistent: same interaction = same motion
-- [ ] Appropriate on 100th viewing
+## Qualidade emocional
+- [ ] Emoção desejada identificada antes das propriedades
+- [ ] Arquétipo de personalidade alinhado à marca
+- [ ] Estrutura de preparação → ação → resolução
+- [ ] Intensidade proporcional à importância da interação
+- [ ] Consistência entre ocorrências da mesma interação e do mesmo movimento
+- [ ] Continua adequado na 100ª visualização
 
-## Performance Quality
-- [ ] Primary motion uses transform + opacity
-- [ ] <20 animated elements per viewport
-- [ ] No layout-triggering properties animated
-- [ ] Elements staggered, not simultaneous
-- [ ] Maintains 60fps (30fps acceptable for ambient)
+## Desempenho
+- [ ] Movimento principal usa transform + opacity
+- [ ] Menos de 20 elementos animados por área visível
+- [ ] Nenhuma propriedade que provoque recálculo de layout é animada
+- [ ] Elementos animados com início escalonado
+- [ ] Mantém 60fps (30fps aceitáveis para o movimento ambiente)
 
-## Accessibility Quality
-- [ ] prefers-reduced-motion alternative provided
-- [ ] No vestibular triggers without alternative
-- [ ] Same interaction = same animation
-- [ ] Critical info not motion-only
-- [ ] Animations >5s are pausable
+## Acessibilidade
+- [ ] Alternativa disponível para prefers-reduced-motion
+- [ ] Todo estímulo vestibular tem alternativa
+- [ ] Mesma interação = mesma animação
+- [ ] Informações críticas também são transmitidas por outros meios além do movimento
+- [ ] É possível pausar animações de mais de 5s
 
-## Severity Tiers
+## Níveis de gravidade
 
-### CRITICAL
-- Linear easing on spatial movement
-- Opacity-only for important states
-- Exceeds 1/3 screen rule
-- Missing primary layer
-- Stagger >500ms
-- Layout property animation causing jank
+### CRÍTICA
+- Interpolação linear no deslocamento espacial
+- Apenas opacidade para estados importantes
+- Violação da regra de 1/3 da tela
+- Ausência da camada primária
+- Atraso acumulado >500ms
+- Animação de propriedade de layout que causa travamentos
 
-### HIGH
-- Missing secondary layer
-- Duration mismatch with element type
-- Wrong directional easing
-- Inconsistent personality
-- No follow-through
-- Missing reduced-motion alternative
+### ALTA
+- Ausência da camada secundária
+- Duração incompatível com o tipo de elemento
+- Curva inadequada à direção
+- Personalidade inconsistente
+- Falta de continuidade da ação
+- Falta de alternativa com movimento reduzido
 
-### MEDIUM
-- Missing ambient layer
-- No anticipation phase
-- Overshoot mismatch
-- Could use better arcs
-- Missing counter-motion
+### MÉDIA
+- Ausência da camada ambiente
+- Ausência de fase de antecipação
+- Ultrapassagem do alvo inadequada
+- Arcos que poderiam ser melhores
+- Ausência de contramovimento

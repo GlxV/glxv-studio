@@ -2,7 +2,7 @@
 
 ## Diagnosticar um contato que escorrega
 
-Defina o intervalo em que a pata ou sola deveria permanecer fixa. Avalie o mesmo marco anatômico em coordenadas de mundo, incluindo constraints, parentes e movimento do objeto armature. Um exemplo de leitura para um osso cuja extremidade marca o contato é
+Defina o intervalo em que a pata ou sola deveria permanecer fixa. Avalie o mesmo marco anatômico em coordenadas de mundo, incluindo restrições, transformações dos objetos pai e movimento do objeto de armação (armature). Um exemplo de leitura para um osso cuja extremidade marca o contato é
 
 ```python
 def sample_contact(scene, rig, bone, frames):
@@ -21,9 +21,9 @@ Consuma o gerador até o fim ou feche-o. Se a superfície se move, transforme o 
 
 ## Criar o movimento
 
-Oriente os eixos e o roll em pose de repouso antes de distribuir pesos. Separe controles e ossos deformadores. Para uma perna, teste extensão quase total, flexão profunda e troca de apoio. Um alvo de polo fora do plano pretendido pode inverter o joelho. Inspecione pesos normalizados em ombros, quadris e outras dobras durante a ação.
+Oriente os eixos e a rotação longitudinal (roll) em pose de repouso antes de distribuir pesos. Separe controles e ossos deformadores. Para uma perna, teste extensão quase total, flexão profunda e troca de apoio. Um alvo de polo fora do plano pretendido pode inverter o joelho. Inspecione pesos normalizados em ombros, quadris e outras dobras durante a ação.
 
-Para animar por script, defina FPS e `fps_base`, use `frame_set` e grave os canais relevantes com `keyframe_insert`. Mantenha continuidade de sinal entre quaternions. Curvas com tangentes automáticas podem ultrapassar um limite mecânico. Em um ciclo, compare posição e velocidade na emenda e evite codificar duas vezes o mesmo instante.
+Para animar por script, defina FPS e `fps_base`, use `frame_set` e grave os canais relevantes com `keyframe_insert`. Mantenha continuidade de sinal entre quatérnios. Curvas com tangentes automáticas podem ultrapassar um limite mecânico. Em um ciclo, compare posição e velocidade na emenda e evite codificar duas vezes o mesmo instante.
 
 ## Simular sem perder o estado
 

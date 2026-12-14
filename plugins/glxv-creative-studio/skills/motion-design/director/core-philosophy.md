@@ -1,53 +1,53 @@
-# Core Philosophy
+# Filosofia central
 
-## Three Pillars
+## Três pilares
 
-### Pillar 1: Emotional Intent
-Define target emotion before choosing any property.
+### Pilar 1 — Intenção emocional
+Defina a emoção desejada antes de escolher qualquer propriedade.
 
-| Emotion | Character | Timing | Easing |
+| Emoção | Caráter | Tempo | Curva de aceleração |
 |---------|----------|--------|--------|
-| Trust | Smooth, predictable | 300-400ms | Gentle curves |
-| Delight | Bouncy, surprising | 200-300ms | Overshoot |
-| Urgency | Sharp, direct | 100-200ms | Snappy ease-out |
-| Calm | Slow, flowing | 500-1000ms | Sine curves |
-| Surprise | Sudden, explosive | 150-300ms | Exponential |
-| Confidence | Direct, decisive | 200-400ms | Strong ease-out |
+| Confiança | Suave, previsível | 300-400ms | Curvas suaves |
+| Encantamento | Saltitante, surpreendente | 200-300ms | Ultrapassagem do alvo |
+| Urgência | Brusco, direto | 100-200ms | ease-out rápido |
+| Calma | Lento, fluido | 500-1000ms | Curvas senoidais |
+| Surpresa | Súbito, explosivo | 150-300ms | Exponencial |
+| Segurança | Direto, decidido | 200-400ms | ease-out acentuado |
 
-### Pillar 2: Visual Narrative
+### Pilar 2 — Narrativa visual
 
-| Phase | Duration Share | Purpose |
+| Fase | Fração da duração | Objetivo |
 |-------|--------------|---------|
-| Setup | 20-30% | Establish context, prepare viewer |
-| Action | 30-40% | Primary motion, hero moment |
-| Resolution | 30-40% | Settle, breathe, confirm |
+| Preparação | 20-30% | Estabelecer o contexto e preparar o espectador |
+| Ação | 30-40% | Movimento principal e destaque do protagonista |
+| Resolução | 30-40% | Acomodar, dar respiro e confirmar |
 
-Even a 200ms tooltip fade has implicit setup→action→resolution.
+Até uma transição de opacidade de 200ms em uma dica de ferramenta contém a sequência implícita preparação→ação→resolução.
 
-### Pillar 3: Motion Craft
-- Easing curves match emotional intent
-- Duration proportional to element size and distance
-- Arcs for organic, straight for mechanical
-- Secondary motion (shadows, related elements)
-- Nothing starts and stops all at once
+### Pilar 3 — Técnica de movimento
+- Curvas de aceleração alinhadas à intenção emocional
+- Duração proporcional ao tamanho do elemento e à distância
+- Arcos para movimentos orgânicos e retas para movimentos mecânicos
+- Movimento secundário (sombras, elementos relacionados)
+- Evite que tudo comece e pare ao mesmo tempo
 
-## Three Motion Layers
+## Três camadas de movimento
 
-| Layer | Role | Amplitude |
+| Camada | Função | Amplitude |
 |-------|------|-----------|
-| Primary | Main action viewer follows | 100% |
-| Secondary | Supporting richness | 30-50% |
-| Ambient | Background life | 10-20% |
+| Primária | Ação principal que o espectador acompanha | 100% |
+| Secundária | Detalhes de apoio | 30-50% |
+| Ambiente | Vida no plano de fundo | 10-20% |
 
-- Secondary offset 50-100ms from primary, different easing
-- Ambient is continuous/slow, never demands attention
-- Primary-only animation feels flat; always add secondary + ambient
+- Desloque a camada secundária em 50-100ms em relação à primária e use outra curva
+- O movimento ambiente é contínuo e lento, sem nunca exigir atenção
+- Usar apenas a camada primária deixa a animação sem profundidade. Sempre acrescente as camadas secundária e ambiente
 
-## The 1/3 Screen Rule
-No motion travels >1/3 screen without intermediate keyframe. Break with direction changes, speed shifts, or arc adjustments.
+## Regra de 1/3 da tela
+Nenhum movimento deve percorrer mais de 1/3 da tela sem um quadro-chave intermediário. Divida o percurso com mudanças de direção, alterações de velocidade ou ajustes no arco.
 
-## The Attention Budget
-- One hero motion per scene moment
-- Max 2-3 elements in active motion simultaneously
-- Ambient doesn't count against budget
-- Stagger rather than synchronize
+## Limite de atenção
+- Um movimento protagonista por momento da cena
+- No máximo 2-3 elementos em movimento ativo ao mesmo tempo
+- O movimento ambiente fica fora da contagem
+- Prefira escalonar a sincronizar

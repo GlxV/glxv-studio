@@ -32,6 +32,6 @@ python -I "$skill/scripts/find_polluter.py" 'temp/estado.json' 'tests/**/test_*.
 $LASTEXITCODE
 ```
 
-A primeira chamada só lista. Antes da segunda, revise o executor e os testes. Use um executável confiável, de preferência por caminho absoluto. O argumento `{test}` ocupa uma posição inteira e recebe um caminho relativo à raiz. Ajuste o executor para aceitar um arquivo por chamada. O script não cria uma sandbox, não apaga o resíduo e não controla descendentes deixados pelo executor.
+A primeira chamada só lista. Antes da segunda, revise o executor e os testes. Use um executável confiável, de preferência por caminho absoluto. O argumento `{test}` ocupa uma posição inteira e recebe um caminho relativo à raiz. Ajuste o executor para aceitar um arquivo por chamada. O script não cria um ambiente isolado, não apaga o resíduo e não controla descendentes deixados pelo executor.
 
 O código 1 indica que o alvo surgiu, inclusive se o teste falhou. Confira também `returncode`. Zero com `clean` cobre apenas os processos selecionados. Zero com `preview` indica simulação. Código 2 indica falha de execução, tempo excedido, seleção vazia ou estado inicial inadequado. Um arquivo transitório, alteração em memória ou contaminação entre testes no mesmo processo exige instrumentar o executor. Confirme o suspeito em uma cópia nova, com e sem o teste.

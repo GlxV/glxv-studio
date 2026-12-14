@@ -9,6 +9,8 @@ import sys
 import bpy
 from mathutils import Vector
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
 
 def read_glb(path):
     with path.open("rb") as f:
@@ -32,7 +34,7 @@ def read_glb(path):
 
 
 def check():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=("Reimporte um glTF binário local e autocontido em outro processo do Blender." if _PT else __doc__))
     p.add_argument("model", type=Path)
     p.add_argument("--min-meshes",type=int,default=1)
     p.add_argument("--min-materials",type=int,default=0)

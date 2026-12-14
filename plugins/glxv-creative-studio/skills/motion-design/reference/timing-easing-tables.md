@@ -1,106 +1,106 @@
-# Timing & Easing Tables
+# Tabelas de tempos e curvas de aceleração
 
-## Duration by Element Type
+## Duração por tipo de elemento
 
-| Element | Duration |
+| Elemento | Duração |
 |---------|----------|
-| Tooltip / micro-feedback | 80-120ms |
-| Button / toggle | 120-180ms |
-| Icon transition | 150-250ms |
-| Card enter/exit | 200-350ms |
-| Modal / dialog | 300-400ms |
-| Page transition | 400-600ms |
-| Dramatic reveal | 600-1200ms |
-| Ambient | 2000-20000ms |
+| Dica de ferramenta / microfeedback | 80-120ms |
+| Botão / interruptor | 120-180ms |
+| Transição de ícone | 150-250ms |
+| Entrada/saída de cartão | 200-350ms |
+| Modal / caixa de diálogo | 300-400ms |
+| Transição de página | 400-600ms |
+| Revelação dramática | 600-1200ms |
+| Movimento ambiente | 2000-20000ms |
 
-## Distance-Duration Scaling
+## Ajuste da duração à distância
 
-50px=0.8x | 100px=1.0x | 200px=1.3x | 300px=1.5x | 400px=1.6x | Full screen=1.8-2.0x
+50px=0.8x | 100px=1.0x | 200px=1.3x | 300px=1.5x | 400px=1.6x | Tela cheia=1.8-2.0x
 
-## Enter vs. Exit
-Entrance = base (100%). Exit = 65-75% of entrance.
+## Entrada e saída
+Entrada = base (100%). Saída = 65-75% da entrada.
 
-## Interactive Feedback
+## Feedback interativo
 
-| Interaction | Max Latency |
+| Interação | Latência máxima |
 |------------|-------------|
-| Hover | <100ms |
-| Press/tap | <150ms |
-| Release/settle | 200-300ms |
-| Error shake | 300-400ms |
-| Long press | 500-800ms |
-| Drag start | <50ms |
+| Passar o ponteiro | <100ms |
+| Pressionar/tocar | <150ms |
+| Soltar/acomodar | 200-300ms |
+| Tremor de erro | 300-400ms |
+| Pressão prolongada | 500-800ms |
+| Início do arraste | <50ms |
 
-## Duration by Personality
+## Duração por personalidade
 
-| Personality | Quick | Standard | Slow |
+| Personalidade | Rápida | Padrão | Lenta |
 |------------|-------|----------|------|
-| Playful | 150ms | 250ms | 400ms |
+| Lúdica | 150ms | 250ms | 400ms |
 | Premium | 350ms | 500ms | 800ms |
-| Corporate | 200ms | 300ms | 450ms |
-| Energetic | 100ms | 180ms | 300ms |
+| Corporativa | 200ms | 300ms | 450ms |
+| Enérgica | 100ms | 180ms | 300ms |
 
-## Easing: Directional Rules
+## Regras de curva por direção
 
-Entrance=ease-out | Exit=ease-in | On-screen=ease-in-out | Looping=sine | Rotation/progress=linear
+Entrada=ease-out | Saída=ease-in | Na tela=ease-in-out | Ciclo=senoidal | Rotação/progresso=linear
 
-## Easing: Industry Standards
+## Curvas padrão do setor
 
-| Name | Cubic Bezier | Use |
+| Nome | Bézier cúbica | Uso |
 |------|-------------|-----|
-| MD3 Standard | (0.2, 0, 0, 1) | Default on-screen |
-| MD3 Emphasized | (0.05, 0.7, 0.1, 1) | Entrances |
-| MD3 Accelerate | (0.3, 0, 1, 1) | Exits |
-| MD3 Decelerate | (0, 0, 0, 1) | Entering |
-| Apple HIG | (0.25, 0.1, 0.25, 1) | iOS default |
-| Apple Spring | stiffness:300 damping:20 | Interactive |
-| Snappy UI | (0.2, 0, 0, 1) | Fast, decisive |
-| Gentle float | (0.4, 0, 0.2, 1) | Ambient |
-| Bounce settle | (0.175, 0.885, 0.32, 1.275) | Playful |
-| Elastic snap | (0.68, -0.55, 0.265, 1.55) | Dramatic |
+| MD3 Standard | (0.2, 0, 0, 1) | Padrão na tela |
+| MD3 Emphasized | (0.05, 0.7, 0.1, 1) | Entradas |
+| MD3 Accelerate | (0.3, 0, 1, 1) | Saídas |
+| MD3 Decelerate | (0, 0, 0, 1) | Ao entrar |
+| Apple HIG | (0.25, 0.1, 0.25, 1) | Padrão do iOS |
+| Apple Spring | stiffness:300 damping:20 | Interação |
+| Interface ágil | (0.2, 0, 0, 1) | Rápido, decidido |
+| Flutuação suave | (0.4, 0, 0.2, 1) | Ambiente |
+| Acomodação com salto | (0.175, 0.885, 0.32, 1.275) | Lúdico |
+| Encaixe elástico | (0.68, -0.55, 0.265, 1.55) | Dramático |
 
-## Material-Based Easing
+## Curvas por material
 
-| Material | Duration Scale | Overshoot |
+| Material | Fator de duração | Ultrapassagem do alvo |
 |----------|---------------|-----------|
-| Rigid (metal) | 1.2x | 0% |
-| Elastic (rubber) | 0.8x | 15-25% |
-| Fluid (water) | 1.5x | 5% |
-| Paper (cards) | 1.0x | 3-5% |
-| Gas (smoke) | 2.0x | 0% |
-| Glass | 0.9x | 0% |
+| Rígido (metal) | 1.2x | 0% |
+| Elástico (borracha) | 0.8x | 15-25% |
+| Fluido (água) | 1.5x | 5% |
+| Papel (cartões) | 1.0x | 3-5% |
+| Gás (fumaça) | 2.0x | 0% |
+| Vidro | 0.9x | 0% |
 
-## Spring Parameters
+## Parâmetros de mola
 
-| Feel | Stiffness | Damping |
+| Sensação | Rigidez | Amortecimento |
 |------|-----------|---------|
-| Very stiff | 400+ | 25-30 |
-| Standard | 250-350 | 18-24 |
-| Bouncy | 150-250 | 10-15 |
-| Very bouncy | 100-200 | 5-10 |
-| Gentle | 100-150 | 20-25 |
+| Muito rígida | 400+ | 25-30 |
+| Padrão | 250-350 | 18-24 |
+| Saltitante | 150-250 | 10-15 |
+| Muito saltitante | 100-200 | 5-10 |
+| Suave | 100-150 | 20-25 |
 
-Damping: <1.0=oscillates, 1.0=fastest no-oscillation, >1.0=slow settle.
+Amortecimento — <1.0=oscila, 1.0=acomodação mais rápida sem oscilação, >1.0=acomodação lenta.
 
-## Stagger Patterns
+## Padrões de escalonamento
 
-| Pattern | Delay | Budget |
+| Padrão | Atraso | Limite |
 |---------|------|--------|
-| Micro cascade | 20-40ms | <200ms |
-| Standard | 50-100ms | <400ms |
-| Dramatic | 100-200ms | <600ms |
-| Wave | 30-60ms | <500ms |
+| Microcascata | 20-40ms | <200ms |
+| Padrão | 50-100ms | <400ms |
+| Dramático | 100-200ms | <600ms |
+| Onda | 30-60ms | <500ms |
 
-Direction: top-to-bottom (lists) | L-to-R (horizontal) | center-out (hero) | random (organic) | reverse (exits)
+Direção — de cima para baixo (listas) | da esquerda para a direita (horizontal) | do centro para fora (protagonista) | aleatória (orgânico) | inversa (saídas)
 
-Total stagger MUST stay <500ms.
+O atraso acumulado do escalonamento DEVE ficar abaixo de 500ms.
 
-## Overshoot Budget
+## Limite de ultrapassagem do alvo
 
-| Context | Overshoot |
+| Contexto | Ultrapassagem do alvo |
 |---------|-----------|
-| Success | 5-10% |
-| Error | 0% |
+| Sucesso | 5-10% |
+| Erro | 0% |
 | Feedback | 2-5% |
-| Celebration | 15-25% |
+| Comemoração | 15-25% |
 | Premium | 0% |

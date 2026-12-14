@@ -1,5 +1,9 @@
-# GLXV Engineering changelog
+# GLXV Engineering
+
+## 1.1.0
+
+Instruções, referências, prompts e interfaces auxiliares localizados. Mais detalhes sobre seleção de skills, esforço, Unreal, Windows nativo e Minecraft.
 
 ## 1.0.0
 
-Initial public release with 26 skills. Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.
+Primeira versão. Fluxos de engenharia para depuração, revisão de código, análise de desempenho e validação em execução com Java, Minecraft, Windows e Unreal Engine.

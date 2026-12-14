@@ -1,71 +1,71 @@
-# Emotion-to-Motion Mapping
+# Correspondência entre emoção e movimento
 
-## Core Table
+## Tabela principal
 
-| Emotion | Character | Path | Easing | Duration |
+| Emoção | Caráter | Trajetória | Curva | Duração |
 |---------|----------|------|--------|----------|
-| Joy/Delight | Bouncy, arcs, overshoot | Curved, upward | ease-out-back | 200-400ms |
-| Calm/Serenity | Smooth, flowing | Gentle curves | sine ease-in-out | 500-1000ms |
-| Urgency/Alert | Sharp, fast, direct | Straight lines | ease-out | 100-200ms |
-| Sadness/Weight | Slow, downward | Drooping curves | cubic ease-in-out | 600-1200ms |
-| Surprise/Impact | Sudden, expanding | Radial outward | ease-out-expo | 150-300ms |
-| Elegance/Grace | Slow, controlled | Long smooth arcs | (0.4, 0, 0.2, 1) | 400-700ms |
-| Playfulness | Bouncy, irregular | Arcs, squiggly | ease-out-back | 200-350ms |
-| Confidence | Direct, decisive | Straight, horizontal | ease-out | 200-400ms |
-| Curiosity | Exploratory, varied | Mixed, circular | varied | 300-500ms |
-| Tenderness | Soft, gentle | Very subtle curves | soft ease-in-out | 600-1000ms |
+| Alegria/Encantamento | Saltitante, com arcos e ultrapassagem do alvo | Curva ascendente | ease-out-back | 200-400ms |
+| Calma/Serenidade | Suave, fluido | Curvas suaves | ease-in-out senoidal | 500-1000ms |
+| Urgência/Alerta | Brusco, rápido, direto | Linhas retas | ease-out | 100-200ms |
+| Tristeza/Peso | Lento, descendente | Curvas que pendem para baixo | ease-in-out cúbico | 600-1200ms |
+| Surpresa/Impacto | Súbito, expansivo | Radial para fora | ease-out-expo | 150-300ms |
+| Elegância/Graça | Lento, controlado | Arcos longos e suaves | (0.4, 0, 0.2, 1) | 400-700ms |
+| Ludicidade | Saltitante, irregular | Arcos, linhas sinuosas | ease-out-back | 200-350ms |
+| Segurança | Direto, decidido | Reta horizontal | ease-out | 200-400ms |
+| Curiosidade | Exploratório, variado | Mista, circular | Variada | 300-500ms |
+| Ternura | Delicado, suave | Curvas muito sutis | ease-in-out suave | 600-1000ms |
 
-## Path as Emotional Language
+## Trajetória como linguagem emocional
 
-| Path Type | Connotation |
+| Tipo de trajetória | Conotação |
 |-----------|------------|
-| Angular/sharp | Tense, urgent, mechanical |
-| Curved/smooth | Relaxed, friendly, organic |
-| Spiral | Playful, whimsical |
-| Straight diagonal | Dynamic, purposeful |
-| Vertical up | Growth, achievement |
-| Vertical down | Settling, gravity |
-| Horizontal | Journey, progress |
-| Radial outward | Explosion, release |
-| Radial inward | Focus, convergence |
+| Angular/aguda | Tensão, urgência, mecanicidade |
+| Curva/suave | Relaxamento, simpatia, organicidade |
+| Espiral | Diversão, fantasia |
+| Reta diagonal | Dinamismo, propósito |
+| Vertical ascendente | Crescimento, conquista |
+| Vertical descendente | Acomodação, gravidade |
+| Horizontal | Jornada, progresso |
+| Radial para fora | Explosão, liberação |
+| Radial para dentro | Foco, convergência |
 
-## Emotional Intensity
+## Intensidade emocional
 
-| Intensity | Characteristics | When |
+| Intensidade | Características | Quando usar |
 |-----------|----------------|------|
-| Low | Subtle opacity, tiny shifts | Ambient, routine |
-| Medium | Visible but not demanding | Most UI interactions |
-| High | Demands attention, large displacement | Errors, celebrations, onboarding |
+| Baixa | Variações sutis de opacidade, deslocamentos mínimos | Ambiente, rotina |
+| Média | Visível sem exigir atenção | Maioria das interações de interface |
+| Alta | Exige atenção, grande deslocamento | Erros, comemorações, apresentação inicial |
 
-## Color Psychology
+## Psicologia das cores
 
-| Color | Emotion | Animation Pairing |
+| Cor | Emoção | Animação correspondente |
 |-------|---------|------------------|
-| Blue | Trust, calm | Smooth, medium transitions |
-| Green | Success, growth | Upward, expansion, gentle overshoot |
-| Red | Alert, urgency | Sharp, fast, horizontal shakes |
-| Orange | Energy, warmth | Bouncy, diagonal paths |
-| Purple | Premium, mystery | Slow reveals, elegant easing |
-| Yellow | Optimism, caution | Quick pulses |
-| Teal | Modern, clarity | Clean, snappy transitions |
+| Azul | Confiança, calma | Transições suaves de duração média |
+| Verde | Sucesso, crescimento | Subida, expansão, leve ultrapassagem do alvo |
+| Vermelho | Alerta, urgência | Tremores horizontais bruscos e rápidos |
+| Laranja | Energia, calor | Trajetórias saltitantes e diagonais |
+| Roxo | Sofisticação, mistério | Revelações lentas, curvas elegantes |
+| Amarelo | Otimismo, cautela | Pulsações rápidas |
+| Verde-azulado | Modernidade, clareza | Transições limpas e ágeis |
 
-### Color Transition Rules
-- Success: transition TO green (don't start with it)
-- Error: flash red then settle (don't sustain)
-- Warning: pulse yellow/amber for urgency
-- Neutral: use opacity rather than color change
+### Regras para transições de cor
+- Sucesso — faça a transição PARA o verde, sem começar com ele
+- Erro — mostre um breve flash vermelho e volte ao repouso, sem manter o vermelho
+- Aviso — pulse em amarelo/âmbar para indicar urgência
+- Neutro — prefira variar a opacidade a mudar a cor
 
-## Context-Based Emotion Defaults
+## Emoções padrão por contexto
 
-| Context | Default Emotion |
+| Contexto | Emoção padrão |
 |---------|----------------|
-| Form success | Joy + Confidence |
-| Validation error | Mild urgency |
-| Page load | Calm + Confidence |
-| Navigation | Confidence |
-| Notification | Mild surprise |
-| Loading | Calm |
-| Onboarding | Curiosity + Delight |
-| Dashboard | Calm + Confidence |
-| Purchase complete | Joy + Confidence |
-| Delete/remove | Calm (respectful departure) |
+| Sucesso no formulário | Alegria + Segurança |
+| Erro de validação | Urgência leve |
+| Carregamento da página | Calma + Segurança |
+| Navegação | Segurança |
+| Notificação | Surpresa leve |
+| Carregamento | Calma |
+| Apresentação inicial | Curiosidade + Encantamento |
+| Painel | Calma + Segurança |
+| Compra concluída | Alegria + Segurança |
+| Exclusão/remoção | Calma (saída respeitosa) |

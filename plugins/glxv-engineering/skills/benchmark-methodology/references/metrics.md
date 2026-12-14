@@ -1,6 +1,6 @@
 # Contrato de medição
 
-O [resumidor](../scripts/measurements.py) lê CSV UTF-8, vírgula como separador, ponto decimal e cabeçalho único. Produz JSON ou código 2 se os dados forem inválidos. Use uma variante por arquivo. Compare os resultados por execução quando as amostras tiverem dependência temporal.
+O [script de resumo](../scripts/measurements.py) lê CSV UTF-8, vírgula como separador, ponto decimal e cabeçalho único. Produz JSON ou retorna o código 2 se os dados forem inválidos. Use uma variante por arquivo. Compare os resultados por execução quando as amostras tiverem dependência temporal.
 
 ## Lotes
 
@@ -12,10 +12,10 @@ a,measure,2,30,10
 b,measure,0,90,10
 ```
 
-`iteration` é único dentro da execução, inclusive no aquecimento. O programa recusa duplicatas, fases desconhecidas, aquecimento após a medição, execução sem medições, valores não finitos ou não positivos de tempo e lotes de tamanhos diferentes. Cada amostra é `elapsed_ns / operations`. As linhas `warmup` ficam fora da medição.
+`iteration` deve ser único em cada execução, inclusive no aquecimento. O programa recusa duplicatas, fases desconhecidas, aquecimento após a medição, execução sem medições, valores não finitos ou não positivos de tempo e lotes de tamanhos diferentes. Cada amostra é `elapsed_ns / operations`. As linhas `warmup` ficam fora da medição.
 
 - `batch_averages_ns_per_op` resume todas as médias de lote. A mediana do exemplo é 3 ns/op.
-- `run_medians_ns_per_op` dá 2 e 9. `median_of_medians` dá 5,5 ns/op porque cada execução recebe o mesmo peso. `balanced=false` aponta números de lotes distintos. Analise o motivo antes de combinar.
+- `run_medians_ns_per_op` dá 2 e 9. `median_of_medians` dá 5,5 ns/op porque cada execução recebe o mesmo peso. `balanced=false` indica quantidades diferentes de lotes. Analise o motivo antes de combinar.
 - MAD é a mediana dos desvios absolutos da mediana, sem fator de escala. Média, mediana e máximo respondem a perguntas diferentes. P95 e p99 usam posto `ceil(p × n)`, contado a partir de 1. Em amostras pequenas podem coincidir com o máximo.
 
 ## Frames

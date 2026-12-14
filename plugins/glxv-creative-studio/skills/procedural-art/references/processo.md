@@ -1,6 +1,6 @@
 # Camadas, tempo e validação
 
-## Reproduzir em Windows
+## Reproduzir no Windows
 
 Na pasta da skill, use Python com NumPy e PySide6 6.10 ou superior. A API [QPainterPath](https://doc.qt.io/qt-6/qpainterpath.html) ganhou `trimmed` e `setCachingEnabled` em 6.10. O exemplo usa QImage em memória, sem abrir janelas. Para vídeo, localize uma distribuição confiável de FFmpeg com libx264 e FFprobe.
 
@@ -42,6 +42,6 @@ Em `Book.frames`, linhas crescem segundo o comprimento percorrido, manchas entra
 
 O gerador compara o último quadro bruto com o redesenho das camadas permanentes na mesma resolução. O PNG recebe granulação de impressão separada. O SVG contém vetores e recortes, e o vídeo usa o desenho limpo para evitar cintilação.
 
-`check_replay.py` regenera o exemplo com a seed indicada, decodifica o MP4 como BGRA e compara os canais de cor numa grade móvel de 5 × 5, amostrando 1 pixel por célula em cada quadro. Testa resolução, formato, quantidade de quadros e desvio médio de cor. O limite padrão de 5 em 255 serve a este exemplo. Uma mudança de paleta, ordem ou seed exige atualizar a referência. O teste não mede qualidade artística nem detecta todo erro localizado.
+`check_replay.py` regenera o exemplo com a semente indicada, decodifica o MP4 como BGRA e compara os canais de cor numa grade móvel de 5 × 5, amostrando 1 pixel por célula em cada quadro. Testa resolução, formato, quantidade de quadros e desvio médio de cor. O limite padrão de 5 em 255 serve a este exemplo. Uma mudança de paleta, ordem ou semente exige atualizar a referência. O teste não mede qualidade artística nem detecta todo erro localizado.
 
-Se houver pausas, confira pesos, operações de preenchimento consecutivas e a pausa final prevista. Se a cor mudar no MP4, verifique matriz, faixa e conversão na leitura. Se houver imagem cortada ou bytes deslocados, confira [parâmetros do rawvideo](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) e a ordem dos canais. A implementação usa a disposição BGRA de `Format_RGB32` em Windows x64.
+Se houver pausas, confira pesos, operações de preenchimento consecutivas e a pausa final prevista. Se a cor mudar no MP4, verifique matriz, faixa e conversão na leitura. Se houver imagem cortada ou bytes deslocados, confira [parâmetros do rawvideo](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) e a ordem dos canais. A implementação usa a disposição BGRA de `Format_RGB32` no Windows x64.

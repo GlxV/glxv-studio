@@ -13,4 +13,4 @@ Se a prova falhar ou faltar, investigue o que for possível e restrinja o relato
 
 Separe suporte individual de interoperabilidade. Estabeleça uma linha de base por ambiente. Só teste a combinação cruzada quando fizer parte do contrato e registre os dois lados. Dois testes isolados aprovados deixam a interação em aberto.
 
-Para relatórios ambíguos, consulte [evidências, filtros e falsos verdes](references/evidencias.md).
+Para relatórios ambíguos, consulte [evidências, filtros e falsas aprovações](references/evidencias.md).

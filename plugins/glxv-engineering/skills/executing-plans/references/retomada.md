@@ -6,11 +6,11 @@ Um registro curto pode dizer “Lote 2, leitor compatível em `src/perfis.py`. V
 
 ## Exemplo com efeito parcial
 
-Após uma interrupção na geração de três pacotes, só dois arquivos aparecem no destino. Confira origem, versão, digest e leitura de cada pacote. Se o último arquivo for parcial, gere em local novo e valide antes de promover. Não repita a publicação para descobrir se ela ocorreu. Consulte o estado no destino autorizado ou deixe a fase externa pendente.
+Após uma interrupção na geração de três pacotes, só dois arquivos aparecem no destino. Confira origem, versão, resumo criptográfico e leitura de cada pacote. Se o último arquivo for parcial, gere em local novo e valide antes de promover. Não repita a publicação para descobrir se ela ocorreu. Consulte o estado no destino autorizado ou deixe a fase externa pendente.
 
 ## Quando revisar o plano
 
-- Uma ferramenta sumiu. Verifique o wrapper do projeto e uma alternativa local equivalente. Registre qualquer diferença de cobertura. Evite instalar globalmente por conveniência.
+- Uma ferramenta sumiu. Verifique o utilitário de execução do projeto e uma alternativa local equivalente. Registre qualquer diferença de cobertura. Evite instalar globalmente por conveniência.
 - A falha existia na base. Compare com o mesmo comando e ambiente. Separe o problema anterior da regressão atual.
 - A nova especificação conflita com a tarefa. Atualize a dependência e seu teste. Se a escolha altera o produto e não está definida, isole esse trecho e obtenha a decisão necessária.
 - O lote isolado passou, mas o integrado falhou. Reproduza no conjunto, teste a fronteira alterada e atualize o registro. Preserve o estado útil para diagnóstico.

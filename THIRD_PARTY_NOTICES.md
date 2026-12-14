@@ -1,21 +1,21 @@
-# Third-party notices
+# Avisos de terceiros
 
-GLXV Studio 1.0.0 includes the following MIT-licensed material. The original copyright and permission notices are included with the relevant plugin. The GLXV license applies to the original contributions.
+O GLXV Studio 1.1.0 inclui os materiais abaixo sob a licença MIT. Cada plugin preserva os avisos originais de direitos autorais e de permissão. A licença do GLXV cobre as contribuições autorais.
 
 ## GLXV Engineering
 
-**[Superpowers](https://github.com/obra/superpowers)** · Copyright (c) 2025 Jesse Vincent. [Full MIT text](plugins/glxv-engineering/licenses/Superpowers-MIT.txt) · [Detailed attribution](plugins/glxv-engineering/licenses/Superpowers-NOTICE.md).
+**[Superpowers](https://github.com/obra/superpowers)** · Copyright (c) 2025 Jesse Vincent. [Licença MIT integral](plugins/glxv-engineering/licenses/Superpowers-MIT.txt) · [Atribuição detalhada](plugins/glxv-engineering/licenses/Superpowers-NOTICE.md).
 
-Eleven workflows adapt local derivatives of [v5.0.7](https://github.com/obra/superpowers/tree/1f20bef3f59b85ad7b52718f822e37c4478a3ff5/skills) and the [6.3.0 Codex package](https://github.com/openai/plugins/tree/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/superpowers). They cover brainstorming, planning, execution, debugging, test-driven development, coordination, verification, both sides of review, worktrees and branch completion. Ideas from parallel dispatch, skill authoring and routing inform the adaptations. The coordination, visual comparison and test isolation helpers were reimplemented for this package.
+Onze fluxos adaptam variantes locais da [v5.0.7](https://github.com/obra/superpowers/tree/1f20bef3f59b85ad7b52718f822e37c4478a3ff5/skills) e do [pacote Codex 6.3.0](https://github.com/openai/plugins/tree/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/superpowers). Abrangem exploração de ideias, planejamento, execução, depuração, desenvolvimento guiado por testes, coordenação, verificação, os dois lados da revisão, worktrees e conclusão de branches. As adaptações aproveitam ideias de distribuição paralela, autoria de skills e roteamento. Reimplementamos os auxiliares de coordenação, comparação visual e isolamento de testes.
 
-**[MC Pilot 0.20.2](https://github.com/kzheart/mc-pilot/tree/v0.20.2)** · Copyright (c) 2025 MC Pilot Contributors. [Full MIT text](plugins/glxv-engineering/licenses/MC-Pilot-MIT.txt). The mc-pilot skill adapts the upstream instructions and command references. The CLI, game client and server software are separate.
+**[MC Pilot 0.20.2](https://github.com/kzheart/mc-pilot/tree/v0.20.2)** · Copyright (c) 2025 MC Pilot Contributors. [Licença MIT integral](plugins/glxv-engineering/licenses/MC-Pilot-MIT.txt). A skill mc-pilot adapta as instruções e referências de comandos originais. A CLI, o cliente do jogo e o servidor são separados.
 
 ## GLXV Creative Studio
 
-**[Motion Design Skill](https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb)** · Copyright (c) 2025 LottieFiles. [Full MIT text](plugins/glxv-creative-studio/licenses/LottieFiles-MIT.txt). Includes the original 1.0.0 guide and reference materials with a GLXV entry point. Hosted export services mentioned in the upstream guide are optional. No external service is configured by installation.
+**[Motion Design Skill](https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb)** · Copyright (c) 2025 LottieFiles. [Licença MIT integral](plugins/glxv-creative-studio/licenses/LottieFiles-MIT.txt). Inclui adaptações localizadas do guia e das referências 1.0.0 com uma introdução do GLXV. Os serviços de exportação hospedados são opcionais. A instalação não configura serviços externos.
 
-## External tools
+## Ferramentas externas
 
-The distribution includes original examples, source code and dependency manifests. It excludes third-party executables, package trees, game assets, voice samples, model weights and private environments. Review upstream terms for your use, especially the [Remotion License](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md). Other optional tools include [HyperFrames](https://github.com/heygen-com/hyperframes), [React](https://github.com/facebook/react), [esbuild](https://github.com/evanw/esbuild), [Blender](https://www.blender.org/about/license/), [FFmpeg](https://ffmpeg.org/legal.html), [Qt for Python](https://doc.qt.io/qtforpython-6/licenses.html), [NumPy](https://numpy.org/doc/stable/license.html), [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) and the [multilingual Base model](https://huggingface.co/Systran/faster-whisper-base).
+A distribuição inclui exemplos autorais, código-fonte e manifestos. Ficam de fora executáveis de terceiros, dependências instaladas, recursos de jogos, amostras de voz, pesos de modelos e ambientes privados. Confira os termos aplicáveis, em especial a [licença do Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md). Outras ferramentas opcionais incluem [HyperFrames](https://github.com/heygen-com/hyperframes), [React](https://github.com/facebook/react), [esbuild](https://github.com/evanw/esbuild), [Blender](https://www.blender.org/about/license/), [FFmpeg](https://ffmpeg.org/legal.html), [Qt for Python](https://doc.qt.io/qtforpython-6/licenses.html), [NumPy](https://numpy.org/doc/stable/license.html), [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) e o [modelo Base multilíngue](https://huggingface.co/Systran/faster-whisper-base).
 
-The Aurora graphics and soundtrack, Tsukimi render and Two Currents artwork were created for GLXV Studio. Product names identify the tools and platforms they work with. This is an independent project without sponsorship or endorsement from their owners.
+Os gráficos e a trilha de Aurora, a imagem de Tsukimi e a arte de Two Currents foram criados para o GLXV Studio. Os nomes dos produtos identificam ferramentas e plataformas. O projeto é independente e não tem patrocínio ou endosso dos respectivos titulares.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Continuidade entre sessões"
   short_description: "Registre um ponto de retomada com evidências"
-  default_prompt: "Use $context-handoff — Prepare uma retomada do bug de áudio com a revisão testada e o próximo experimento."
+  default_prompt: "Use $context-handoff para preparar a retomada da investigação do bug de áudio com a revisão testada e o próximo experimento."

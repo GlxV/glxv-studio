@@ -1,91 +1,91 @@
-# Decision Framework
+# Processo de decisão
 
-## The First Questions
+## Perguntas iniciais
 
-### 1. Purpose?
+### 1. Qual é o objetivo?
 
-| Purpose | Approach | Priority |
+| Objetivo | Abordagem | Prioridade |
 |---------|----------|----------|
-| Draw attention | Scale, color, pulse | Responsiveness |
-| Guide sequence | Stagger, directional flow | Clarity |
-| Provide feedback | Immediate response | Speed |
-| Create atmosphere | Subtle, continuous | Subtlety |
-| Explain relationship | Position, connection | Legibility |
-| Celebrate/reward | Overshoot, particles | Delight |
+| Chamar a atenção | Escala, cor, pulsação | Capacidade de resposta |
+| Orientar a sequência | Escalonamento, fluxo direcional | Clareza |
+| Dar feedback | Resposta imediata | Velocidade |
+| Criar atmosfera | Movimento sutil e contínuo | Sutileza |
+| Explicar uma relação | Posição, conexão | Legibilidade |
+| Comemorar/recompensar | Ultrapassagem do alvo, partículas | Encantamento |
 
-### 2. Audience?
-- Stressed → calm motion; Browsing → richer motion
-- Task-focused → fast, minimal; Exploring → can be dramatic
-- Seen 100x/day → fast, subtle; Seen once → can be dramatic
+### 2. Qual é o público?
+- Sob estresse → movimento calmo. Navegando → movimento mais elaborado
+- Foco na tarefa → rápido e mínimo. Exploração → pode ser dramático
+- Visto 100x/dia → rápido e sutil. Visto uma vez → pode ser dramático
 
-### 3. Context?
-- Busy layout → simpler motion; Empty → can be dramatic
-- Other animations active → coordinate or stagger
-- Small container → small motion
+### 3. Qual é o contexto?
+- Layout carregado → movimento mais simples. Vazio → pode ser dramático
+- Outras animações ativas → coordene ou escalone
+- Contêiner pequeno → movimento pequeno
 
-## 4-Level Decision Hierarchy
+## Hierarquia de decisão em 4 níveis
 
-### Level 1: Motion Category
+### Nível 1 — Categoria de movimento
 
-| Category | When |
+| Categoria | Quando usar |
 |----------|------|
-| Revealing | Content appearing |
-| Concealing | Content disappearing |
-| Transitioning | Between states/views |
-| Emphasizing | Drawing attention |
-| Responding | Reacting to interaction |
-| Ambient | Background atmosphere |
+| Revelação | Aparecimento de conteúdo |
+| Ocultação | Desaparecimento de conteúdo |
+| Transição | Entre estados ou visualizações |
+| Ênfase | Para chamar a atenção |
+| Resposta | Reação a uma interação |
+| Ambiente | Atmosfera de fundo |
 
-### Level 2: Motion Personality
-Match to brand. See [motion-personality.md](motion-personality.md).
+### Nível 2 — Personalidade do movimento
+Adapte à marca. Consulte [motion-personality.md](motion-personality.md).
 
-### Level 3: Motion Direction
+### Nível 3 — Direção do movimento
 
-| Direction | Communicates |
+| Direção | O que comunica |
 |-----------|-------------|
-| Upward | Growth, aspiration |
-| Downward | Settling, completion |
-| Leftward | Regression, departure |
-| Rightward | Progression, arrival |
-| Outward (scale up) | Importance, emergence |
-| Inward (scale down) | Dismissal, removal |
-| Center-seeking | Focus, convergence |
-| Center-fleeing | Distribution, release |
+| Para cima | Crescimento, aspiração |
+| Para baixo | Acomodação, conclusão |
+| Para a esquerda | Retrocesso, partida |
+| Para a direita | Avanço, chegada |
+| Para fora (aumento de escala) | Importância, surgimento |
+| Para dentro (redução de escala) | Dispensa, remoção |
+| Em direção ao centro | Foco, convergência |
+| Para longe do centro | Distribuição, liberação |
 
-### Level 4: Implementation Properties
-Choose animated properties. See [property-selection.md](../reference/property-selection.md).
+### Nível 4 — Propriedades de implementação
+Escolha as propriedades a animar. Consulte [property-selection.md](../reference/property-selection.md).
 
-## Decision Quick-Path
+## Atalho para decidir
 
 ```
-1. PURPOSE → What does this motion DO?
-   ├── Feedback → short, ease-out, minimal
-   ├── Entrance → ease-out, personality-matched
-   ├── Exit → ease-in, 70% of entrance
-   ├── Emphasis → scale or color pulse
-   └── Ambient → slow, continuous, sine
+1. OBJETIVO → O que este movimento FAZ?
+   ├── Feedback → curto, ease-out, mínimo
+   ├── Entrada → ease-out, de acordo com a personalidade
+   ├── Saída → ease-in, 70% da entrada
+   ├── Ênfase → pulsação de escala ou cor
+   └── Ambiente → lento, contínuo, senoidal
 
-2. PERSONALITY → Match keywords
-   ├── Fun/bouncy → Playful
-   ├── Elegant/luxury → Premium
-   ├── Clean/professional → Corporate
-   └── Bold/dynamic → Energetic
+2. PERSONALIDADE → Associe as palavras-chave
+   ├── Divertido/saltitante → Lúdica
+   ├── Elegante/luxuoso → Premium
+   ├── Limpo/profissional → Corporativa
+   └── Ousado/dinâmico → Enérgica
 
-3. PROPERTIES → Minimum needed (two = sweet spot)
+3. PROPRIEDADES → Mínimo necessário (duas é o ideal)
 
-4. TIMING → Check duration table, adjust for distance/weight
+4. TEMPO → Consulte a tabela de duração e ajuste por distância/peso
 
-5. EASING → Entering=ease-out, Leaving=ease-in, On-screen=ease-in-out, Looping=sine
+5. CURVA → Entrada=ease-out, Saída=ease-in, Na tela=ease-in-out, Ciclo=senoidal
 ```
 
-## Evaluation Before Delivery
+## Avaliação antes da entrega
 
-| Check | Question |
+| Verificação | Pergunta |
 |-------|----------|
-| Purpose | Clear function? |
-| Personality | Matches brand/context? |
-| Repetition | Fine on 100th viewing? |
-| Attention | Respects viewer's focus? |
-| Hierarchy | Reinforces importance? |
-| Layers | Primary + secondary + ambient? |
-| Timing | Duration appropriate? |
+| Objetivo | A função está clara? |
+| Personalidade | Combina com a marca e o contexto? |
+| Repetição | Continua agradável na 100ª visualização? |
+| Atenção | Respeita o foco do espectador? |
+| Hierarquia | Reforça a importância? |
+| Camadas | Primária + secundária + ambiente? |
+| Tempo | A duração é adequada? |

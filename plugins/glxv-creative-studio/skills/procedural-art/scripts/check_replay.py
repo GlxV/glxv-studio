@@ -9,6 +9,8 @@ import numpy as np
 
 from koi import draw
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
 
 def check(movie, seed, ffmpeg, ffprobe, tolerance):
     data = json.loads(subprocess.check_output([
@@ -55,15 +57,15 @@ def check(movie, seed, ffmpeg, ffprobe, tolerance):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=("Compare o vídeo Duas Correntes com uma nova reprodução vetorial." if _PT else __doc__))
     parser.add_argument("movie",type=Path)
     parser.add_argument("--seed",type=int,default=334)
     parser.add_argument("--ffmpeg",default="ffmpeg")
     parser.add_argument("--ffprobe",default="ffprobe")
     parser.add_argument("--tolerance",type=float,default=5.,
-                        help="Allowed mean absolute channel error on any sampled frame")
+                        help=("Erro médio absoluto por canal permitido em cada quadro amostrado" if _PT else "Allowed mean absolute channel error on any sampled frame"))
     a = parser.parse_args()
     for binary in (a.ffmpeg,a.ffprobe):
         if not shutil.which(binary):
-            parser.error("Missing " + binary)
+            parser.error(("Ausente " if _PT else "Missing ") + binary)
     check(a.movie.resolve(strict=True),a.seed,a.ffmpeg,a.ffprobe,a.tolerance)

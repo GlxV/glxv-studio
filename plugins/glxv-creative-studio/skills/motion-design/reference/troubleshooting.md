@@ -1,73 +1,73 @@
-# Troubleshooting
+# Solução de problemas
 
-## Looks Robotic
-- Linear easing → use ease-out (entrance) or ease-in-out
-- Straight paths → add 10-20px arc at midpoint
-- Uniform timing → stagger 50-100ms between elements
-- Everything synced → offset start/stop 50-150ms
-- No secondary → add shadow, icon reaction, ambient
+## Movimento robótico
+- Interpolação linear → use ease-out (entrada) ou ease-in-out
+- Trajetórias retas → acrescente um arco de 10-20px no ponto médio
+- Ritmo uniforme → escalone os elementos em intervalos de 50-100ms
+- Tudo sincronizado → defase os inícios e as paradas em 50-150ms
+- Sem movimento secundário → acrescente sombra, reação do ícone e movimento ambiente
 
-## Feels Too Slow
-- Duration exceeds type budget → check duration table
-- ease-in-out when ease-out works → ease-out feels faster
-- Too much anticipation → reduce to 10% or remove
-- Stagger exceeded → total <500ms
-- Overshoot settle too long → increase damping
+## Sensação de lentidão excessiva
+- Duração acima do limite do tipo → consulte a tabela de duração
+- Uso de ease-in-out onde caberia ease-out → ease-out dá sensação de maior rapidez
+- Antecipação excessiva → reduza para 10% ou remova
+- Escalonamento além do limite → total <500ms
+- Acomodação muito longa após ultrapassar o alvo → aumente o amortecimento
 
-## Feels Too Fast / Jarring
-- Duration below minimum → modals 300ms+, pages 400ms+
-- No easing → add ease-out minimum
-- Missing resolution → add 50-100ms settle
-- No anticipation on large motion → add 100-200ms wind-up
+## Movimento rápido demais ou brusco
+- Duração abaixo do mínimo → modais 300ms+, páginas 400ms+
+- Sem suavização → adicione pelo menos ease-out
+- Sem resolução → acrescente 50-100ms de acomodação
+- Sem antecipação em movimentos amplos → acrescente 100-200ms de preparação
 
-## Feels Cheap / Flat
-- Only primary motion → add secondary + ambient
-- Opacity-only → combine with position or scale
-- Same easing everywhere → vary primary vs secondary
-- No follow-through → child elements trail 50-150ms
-- No overshoot → add 3-10%
+## Aparência amadora ou sem profundidade
+- Apenas movimento primário → acrescente o secundário e o ambiente
+- Apenas opacidade → combine com posição ou escala
+- Mesma curva em tudo → diferencie as curvas primária e secundária
+- Sem continuidade da ação → atrase os elementos filhos em 50-150ms
+- Sem ultrapassagem do alvo → acrescente 3-10%
 
-## Too Distracting
-- Too many moving → 1/3 rule
-- Amplitude too large → reduce to minimum
-- Competing heroes → one per moment, dim rest
-- Ambient too prominent → 10-20% amplitude, slower
-- No breathing room → 100-200ms pause between beats
+## Distração excessiva
+- Muitos elementos em movimento → aplique a regra de 1/3
+- Amplitude excessiva → reduza ao mínimo
+- Protagonistas competindo → use um por vez e escureça os demais
+- Ambiente muito evidente → use 10-20% de amplitude e reduza a velocidade
+- Sem respiro → pause 100-200ms entre batidas
 
-## No Personality
-- Default easing → apply archetype's signature
-- Same duration for all → use personality palette
-- No consistent entrance → define one for project
-- Mixed archetypes → pick one for 90%+
+## Falta de personalidade
+- Curva padrão → aplique a curva característica do arquétipo
+- Mesma duração para tudo → use o conjunto de durações da personalidade
+- Entrada inconsistente → defina uma para o projeto
+- Mistura de arquétipos → escolha um para 90% ou mais dos casos
 
-## Inconsistent Feel
-- Different easing same-type → standardize per motion type
-- Duration varies same type → use palette consistently
-- Entry direction changes → one origin everywhere
-- Overshoot inconsistent → apply rules consistently
+## Sensação de inconsistência
+- Curvas diferentes para o mesmo tipo → padronize por tipo de movimento
+- Duração variável para o mesmo tipo → use o conjunto de durações com consistência
+- Direção de entrada variável → use uma origem comum em tudo
+- Ultrapassagem do alvo inconsistente → aplique as regras de modo uniforme
 
-## Performance (Dropped Frames)
-- Animating width/height/margin → use transform
-- Too many elements → <20 per viewport
-- Complex shadows/filters → simplify or pre-render
-- No GPU acceleration → transform + opacity
-- All simultaneous → stagger to spread load
+## Desempenho (perda de quadros)
+- Animação de width/height/margin → use transform
+- Elementos demais → mantenha menos de 20 por área visível
+- Sombras/filtros complexos → simplifique ou pré-renderize
+- Sem aceleração por GPU → use transform + opacity
+- Tudo simultâneo → escalone para distribuir a carga
 
-## Quick Diagnostic
+## Diagnóstico rápido
 
-1. No linear on spatial movement
-2. Duration matches element type
-3. Primary + secondary layers
-4. Consistent personality
-5. Directional easing correct
-6. 1/3 screen rule
-7. 1/3 element rule
-8. Follow-through present
-9. Every motion has purpose
-10. Fine on 100th viewing
+1. Sem interpolação linear no deslocamento espacial
+2. Duração adequada ao tipo de elemento
+3. Camadas primária e secundária
+4. Personalidade consistente
+5. Curva correta para a direção
+6. Regra de 1/3 da tela
+7. Regra de 1/3 dos elementos
+8. Continuidade da ação presente
+9. Todo movimento tem propósito
+10. Continua agradável na 100ª visualização
 
-## Personality Mistakes
-- **Playful**: overshoot >25% = broken; not everything bounces; short+bounce = glitchy
-- **Premium**: too subtle = invisible; too slow = waiting; zero = broken
-- **Corporate**: too conservative = boring; playful easing breaks trust; identical = monotonous
-- **Energetic**: max everywhere = nothing stands out; too many particles; no settle = chaos
+## Erros de personalidade
+- **Lúdica** — Ultrapassar o alvo em mais de 25% sugere defeito. Nem tudo precisa saltar. Um salto muito curto parece uma falha
+- **Premium** — Sutileza excessiva torna o movimento invisível. Lentidão excessiva gera espera. Movimento zero sugere defeito
+- **Corporativa** — Conservadorismo excessivo entedia. Curvas lúdicas abalam a confiança. Movimentos idênticos geram monotonia
+- **Enérgica** — Com tudo no máximo, nada se destaca. Evite o excesso de partículas. Sem acomodação, surge o caos

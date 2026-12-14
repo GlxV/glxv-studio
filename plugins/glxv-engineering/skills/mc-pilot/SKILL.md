@@ -3,7 +3,6 @@ name: mc-pilot
 description: "Teste ou inspecione Minecraft com mct quando for preciso observar cliente, servidor, GUI, HUD ou ações de jogador em um ambiente real autorizado."
 ---
 
-
 # MC Pilot
 
 Use `mct --cli-version`, `mct schema`, `mct info` no projeto e `mct client list` antes de controlar uma instância. Confira perfil, loader, versão, lado e alvo. `mct status all` e, quando apropriado, uma consulta de estado confirmam conexão. Um perfil configurado, um cliente iniciado e um jogador dentro do mundo são estados diferentes. Em CLIENT_NOT_RUNNING declare a lacuna. Não inicialize um projeto em instalação pessoal.

@@ -1,102 +1,102 @@
-# Disney's 12 Principles — UI Adapted
+# Os 12 princípios da Disney adaptados às interfaces
 
-## 1. Squash and Stretch
+## 1. Compressão e alongamento
 
-- Squash: scale ~[1.2, 0.8]; Stretch: ~[0.85, 1.15]
-- Impact: 2-4 frames (30-65ms); Recovery: 4-8 frames (65-130ms)
-- Preserve volume: width +20% → height decreases proportionally
-- Skip for premium/luxury brands
+- Na compressão, use escala ~[1.2, 0.8]. No alongamento, ~[0.85, 1.15]
+- Reserve 2-4 quadros (30-65ms) para o impacto e 4-8 quadros (65-130ms) para a recuperação
+- Preserve o volume. Largura +20% → redução proporcional da altura
+- Omita em marcas premium ou de luxo
 
-## 2. Anticipation
+## 2. Antecipação
 
-- Small motion opposite to main direction before action
-- Duration: 100-200ms, magnitude: 10-20% of main action
-- Button: scale down 3% before expanding; Card: shift 5-10px away first
-- Skip for micro-feedback (<150ms)
+- Antes da ação, faça um pequeno movimento na direção oposta à principal
+- Duração de 100-200ms e amplitude de 10-20% da ação principal
+- Reduza a escala do botão em 3% antes de expandi-lo. Afaste o cartão 5-10px primeiro
+- Omita no microfeedback (<150ms)
 
-## 3. Staging
+## 3. Encenação
 
-- Dim non-hero elements to 40-60% opacity; optional 2-4px blur
-- Hero enters 100-200ms after supporting elements
-- One primary action per timing beat
+- Reduza a opacidade dos elementos de apoio para 40-60% e, se desejar, aplique desfoque de 2-4px
+- O protagonista entra 100-200ms após os elementos de apoio
+- Uma ação principal por batida
 
-## 4. Straight Ahead vs. Pose to Pose
+## 4. Animação direta e pose a pose
 
-| Approach | Feel | Best For |
+| Abordagem | Sensação | Melhor aplicação |
 |----------|------|----------|
-| Straight Ahead | Fluid, spontaneous | Particles, ambient, generative art |
-| Pose to Pose | Planned, controlled | UI transitions, state changes |
+| Direta | Fluida, espontânea | Partículas, movimento ambiente, arte generativa |
+| Pose a pose | Planejada, controlada | Transições de interface, mudanças de estado |
 
-## 5. Follow Through and Overlapping Action
+## 5. Continuidade e sobreposição de ações
 
-- Child delay: 50-150ms behind parent
-- Trailing elements: offset stop times by 100-200ms
-- Use spring easing for trailing parts (lower stiffness = more trailing)
+- Atrase o elemento filho em 50-150ms em relação ao pai
+- Defase em 100-200ms as paradas dos elementos que seguem o principal
+- Use curvas de mola nas partes que vêm atrás (menor rigidez = maior defasagem)
 
-## 6. Slow In and Slow Out
+## 6. Aceleração e desaceleração graduais
 
-| Context | Easing | Why |
+| Contexto | Curva | Motivo |
 |---------|--------|-----|
-| Entrance | ease-out | Arrives smoothly |
-| Exit | ease-in | Departs quickly |
-| On-screen | ease-in-out | Smooth journey |
-| Ambient loop | sine ease-in-out | Seamless |
+| Entrada | ease-out | Chegada suave |
+| Saída | ease-in | Partida rápida |
+| Na tela | ease-in-out | Percurso suave |
+| Ciclo ambiente | ease-in-out senoidal | Sem emendas |
 
-**NEVER** linear for spatial movement. Linear only for: rotation, progress bars, timers.
+**NUNCA** use interpolação linear para deslocamentos espaciais. Reserve-a para rotação, barras de progresso e temporizadores.
 
-## 7. Arcs
+## 7. Arcos
 
-- Add 10-20px perpendicular offset at path midpoint
-- Subtle (5px) for corporate, pronounced (20px+) for playful
-- Mechanical UIs can use straight paths intentionally
+- Acrescente um deslocamento perpendicular de 10-20px no ponto médio da trajetória
+- Use um desvio sutil (5px) no estilo corporativo e acentuado (20px+) no lúdico
+- Interfaces mecânicas podem usar trajetórias retas de propósito
 
-## 8. Secondary Action
+## 8. Ação secundária
 
-- Amplitude: 30-50% of primary; timing: 50-100ms after primary
-- Different easing than primary
-- Examples: card enters → shadow grows; button presses → ripple expands
+- Use 30-50% da amplitude da ação principal e comece 50-100ms depois dela
+- Use uma curva diferente da principal
+- Exemplos — cartão entra → sombra cresce. Botão pressionado → ondulação se expande
 
-## 9. Timing
+## 9. Ritmo
 
-| Weight/Mood | Duration |
+| Peso/Clima | Duração |
 |-------------|----------|
-| Heavy (modals, pages) | 400-800ms |
-| Light (tooltips, toggles) | 100-250ms |
-| Sad/serious | 600ms+ |
-| Happy/light | 200-400ms |
-| Urgent | 100-200ms |
+| Pesado (modais, páginas) | 400-800ms |
+| Leve (dicas de ferramenta, interruptores) | 100-250ms |
+| Triste/sério | 600ms+ |
+| Alegre/leve | 200-400ms |
+| Urgente | 100-200ms |
 
-Enter-exit asymmetry: entrances 30-50% longer than exits.
+Mantenha a assimetria entre entrada e saída, com entradas 30-50% mais longas que as saídas.
 
-## 10. Exaggeration
+## 10. Exagero
 
-| Personality | Exaggeration |
+| Personalidade | Exagero |
 |-------------|-------------|
-| Playful | 15-25% |
-| Energetic | 20-30% |
-| Corporate | 0-5% |
+| Lúdica | 15-25% |
+| Enérgica | 20-30% |
+| Corporativa | 0-5% |
 | Premium | 0% |
 
-- Scale overshoot: 10-30% beyond target; rotation: ±5-15°
+- Na escala, ultrapasse o alvo em 10-30%. Na rotação, use ±5-15°
 
-## 11. Solid Drawing
+## 11. Desenho sólido
 
-- Maintain consistent proportions across keyframes
-- Use scale + rotation together for depth
-- Shadow behavior matches implied light source
+- Mantenha proporções consistentes entre quadros-chave
+- Combine escala e rotação para dar profundidade
+- Faça a sombra corresponder à fonte de luz implícita
 
-## 12. Appeal
+## 12. Apelo visual
 
-- Smooth curves over sharp angles; satisfying timing
-- Personality consistency across all elements
-- Appeal killers: jerky motion, inconsistent timing, abrupt stops, uniform animation
+- Prefira curvas suaves a ângulos agudos e adote um ritmo agradável
+- Mantenha a mesma personalidade em todos os elementos
+- Movimentos aos trancos, ritmo inconsistente, paradas abruptas e animação uniforme prejudicam o apelo visual
 
-## Combining Principles
+## Combinação de princípios
 
-| Recipe | Principles Used |
+| Receita | Princípios usados |
 |--------|----------------|
-| Button press | Anticipation + Squash/Stretch + Follow-Through + Secondary + Timing |
-| Card entrance | Anticipation + Arcs + Slow In/Out + Follow-Through + Staging |
-| Success celebration | Exaggeration + Secondary + Timing + Squash/Stretch + Appeal |
-| Error shake | Timing + Slow In/Out + Staging (no exaggeration) |
-| Loading spinner | Timing + Slow In/Out + Appeal |
+| Pressão de botão | Antecipação + Compressão/Alongamento + Continuidade + Ação secundária + Ritmo |
+| Entrada de cartão | Antecipação + Arcos + Aceleração/Desaceleração graduais + Continuidade + Encenação |
+| Comemoração de sucesso | Exagero + Ação secundária + Ritmo + Compressão/Alongamento + Apelo visual |
+| Tremor de erro | Ritmo + Aceleração/Desaceleração graduais + Encenação (sem exagero) |
+| Indicador giratório de carregamento | Ritmo + Aceleração/Desaceleração graduais + Apelo visual |

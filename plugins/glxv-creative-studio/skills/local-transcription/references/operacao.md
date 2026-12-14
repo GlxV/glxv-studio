@@ -4,7 +4,7 @@
 
 O script resolve `models--Systran--faster-whisper-base\refs\main` e abre `snapshots\<revisão>` na mesma pasta. Procura a raiz do Hub em `HF_HUB_CACHE`, `HUGGINGFACE_HUB_CACHE`, depois `HF_HOME\hub` ou no cache padrão do usuário. Um link de tamanho aparente zero pode apontar para um arquivo válido. Use `Get-FileHash` no próprio link para testar a leitura.
 
-Para selecionar um snapshot multilíngue confiável sem alterar o cache, passe a pasta que contém `model.bin`, `config.json`, `tokenizer.json` e `vocabulary.txt` ou `vocabulary.json`. Um arquivo Whisper `.pt` avulso não serve. A variante `small.en` só admite `--language en`.
+Para selecionar uma cópia local multilíngue confiável sem alterar o cache, passe a pasta que contém `model.bin`, `config.json`, `tokenizer.json` e `vocabulary.txt` ou `vocabulary.json`. Um arquivo Whisper `.pt` avulso não serve. A variante `small.en` só admite `--language en`.
 
 ```powershell
 $repo = "$HOME\.cache\huggingface\hub\models--Systran--faster-whisper-base"
@@ -18,7 +18,7 @@ Get-FileHash -LiteralPath "$modelo\model.bin" -Algorithm SHA256
 
 | Sintoma | Ação |
 |---|---|
-| Usuário pediu trabalho offline e faltam componentes | Verifique o ambiente e os snapshots locais. Se faltarem, indique o arquivo ou pacote ausente. Evite buscar pesos, tokens ou serviços remotos. |
+| Usuário pediu trabalho offline e faltam componentes | Verifique o ambiente e as cópias locais dos modelos. Se faltarem, indique o arquivo ou pacote ausente. Evite buscar pesos, tokens ou serviços remotos. |
 | `metadata_errors` ao passar uma mídia diretamente ao Faster Whisper | Use o script da skill. Ele abre o arquivo com PyAV, decodifica a faixa para mono a 16 kHz e entrega amostras ao modelo. |
 | Áudio ausente, silêncio ou nenhuma fala | Confira a faixa com `ffprobe -v error -select_streams a -show_entries stream=index,codec_name:stream_tags=language -of json $entrada`. Use a posição na lista de áudio, começando em zero. O filtro de voz pode omitir fala fraca. |
 | Mídia recusada | Prefira arquivos autocontidos como WAV, MP3, FLAC, MP4, M4A, MKV, WebM ou Ogg. Listas externas, URLs e caminhos UNC são recusados. Em mídia longa, a memória cresce com a duração. Divida em cópias temporárias e preserve os deslocamentos quando necessário. |
@@ -47,4 +47,4 @@ if ($LASTEXITCODE -eq 0) {
 }
 ```
 
-Esse inventário cobre Python e plataforma testados. Os pesos e as wheels permanecem fora do plugin. Para atualizar, valide o novo ambiente e uma transcrição de controle antes da troca. Para reverter, aponte `$py` e `--model-dir` para as versões anteriores.
+Esse inventário cobre a versão do Python e a plataforma testadas. Os pesos e as wheels permanecem fora do plugin. Para atualizar, valide o novo ambiente e uma transcrição de controle antes da troca. Para reverter, aponte `$py` e `--model-dir` para as versões anteriores.

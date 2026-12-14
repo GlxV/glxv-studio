@@ -12,11 +12,11 @@ git diff --no-ext-diff --no-textconv --cached --
 git diff --no-ext-diff --no-textconv --
 ```
 
-Confira o retorno de cada chamada. Defina `$inicio` pelo recorte escolhido. Os últimos três comandos cobrem o estado local atual. Arquivos novos sem rastreamento exigem leitura específica. Compare com o estado inicial para não atribuir alterações de outras pessoas. Verifique separadamente binários, submódulos e arquivos gerados relevantes. Redija informações sensíveis antes de compartilhar qualquer pacote.
+Confira o retorno de cada chamada. Defina `$inicio` pelo recorte escolhido. Os últimos três comandos cobrem o estado local atual. Arquivos novos sem rastreamento exigem leitura específica. Compare com o estado inicial para não atribuir alterações de outras pessoas. Verifique separadamente binários, submódulos e arquivos gerados relevantes. Oculte informações sensíveis antes de compartilhar qualquer pacote.
 
 ## Exemplo de pedido
 
-> Revise em modo de leitura o leitor de perfis entre os dois SHAs fornecidos e a alteração local de `menu.py`. O requisito é manter a ordem ao abrir um perfil antigo em Windows. Confira o contrato em `docs/perfis.md`, o fluxo de erro e os testes indicados no relatório. Não altere arquivos, índice, branch ou HEAD. Trabalhe diretamente, sem delegação. Informe o que ficou fora da análise.
+> Revise em modo de leitura o leitor de perfis entre os dois SHAs fornecidos e a alteração local de `menu.py`. O requisito é manter a ordem ao abrir um perfil antigo no Windows. Confira o contrato em `docs/perfis.md`, o fluxo de erro e os testes indicados no relatório. Não altere arquivos, índice, branch ou HEAD. Trabalhe diretamente, sem delegação. Informe o que ficou fora da análise.
 
 Peça localização, entrada que dispara o problema, consequência, evidência, gravidade e verificação sugerida. Classifique por impacto. Um risco concreto de perda de dados pode bloquear a integração. Falta de teste crítico exige explicar a regressão possível. Preferência de estilo é sugestão. Diferencie problema no requisito, desvio de implementação e hipótese ainda sem prova.
 

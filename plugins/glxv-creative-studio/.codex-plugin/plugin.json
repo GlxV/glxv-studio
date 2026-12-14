@@ -1,10 +1,10 @@
 {
   "name": "glxv-creative-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "GLXV Studio"
   },
-  "description": "Plan and build procedural art, Blender scenes and video. Verify media integrity, inspect timing and transcribe speech locally.",
+  "description": "Planeje e crie arte procedural, cenas no Blender e vídeos. Confira a integridade da mídia, revise o ritmo e transcreva falas localmente.",
   "skills": "./skills/",
   "keywords": [
     "glxv",
@@ -15,8 +15,8 @@
   "interface": {
     "displayName": "GLXV Creative Studio",
     "developerName": "GLXV Studio",
-    "shortDescription": "Create procedural art, animation and verified media",
-    "longDescription": "Plan and build procedural art, Blender scenes and video. Verify media integrity, inspect timing and transcribe speech locally.",
+    "shortDescription": "Crie arte procedural e animações e verifique a mídia",
+    "longDescription": "Planeje e crie arte procedural, cenas no Blender e vídeos. Confira a integridade da mídia, revise o ritmo e transcreva falas localmente.",
     "category": "Creativity",
     "capabilities": [
       "Read",
@@ -26,8 +26,8 @@
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/mark.svg",
     "defaultPrompt": [
-      "Build a procedural Blender scene and check the exported GLB.",
-      "Locate freezes and silence in this video and report timestamps."
+      "Crie uma cena procedural no Blender e confira o GLB exportado.",
+      "Localize congelamentos e silêncios neste vídeo e indique os tempos."
     ]
   },
   "license": "MIT",

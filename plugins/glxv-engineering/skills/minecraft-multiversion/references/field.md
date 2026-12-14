@@ -11,3 +11,11 @@
 | Rede | Cliente local, anfitrião LAN, convidado e dedicado têm autoridades distintas. Verifique registro do canal, validação do payload, mudança para a thread correta e reconexão. |
 
 Bisseque mods em perfis copiados mantendo grupos de dependências. Reconfirme o par mínimo e o conjunto completo. Não abra o save original em outra versão. Consulte as referências da linha alvo em [Fabric](https://docs.fabricmc.net/develop/), [Forge](https://docs.minecraftforge.net/) e [NeoForge](https://docs.neoforged.net/).
+
+## Controle de LAN
+
+O servidor integrado roda dentro do cliente físico. Um campo estático pode fazer o anfitrião parecer sincronizado enquanto o convidado não recebe nada. Compare anfitrião novo, convidado remoto e servidor dedicado nas mesmas versões suportadas. Registre lado lógico, thread, tick, ID da conexão e sequência de eventos na build de teste. Siga uma mudança desde a aceitação no servidor até recebimento, aplicação e desenho no cliente. Reconecte com outro ID de sessão para revelar estado antigo. Um pacote recebido sem desenho aponta para outra fronteira que a ausência de envio no servidor.
+
+Calcule o hash do JAR implantado com `Get-FileHash -Algorithm SHA256 -LiteralPath $jar` ou `sha256sum "$jar"`. Confira os metadados do loader com `jar tf`. O nome do arquivo não basta. Comprove o suporte por loader antes de testar combinações mistas quando o contrato exigir.
+
+[Fabric](https://docs.fabricmc.net/develop/networking) · [Forge](https://docs.minecraftforge.net/en/latest/concepts/sides/) · [NeoForge](https://docs.neoforged.net/docs/concepts/sides/)

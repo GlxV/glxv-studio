@@ -10,13 +10,13 @@ Exemplo hipotético de extensão de um leitor de perfis. Use os nomes comprovado
 
 - Responsável pelo formato altera `app/perfis.py` e `tests/test_perfis.py`. Sem dependências da interface.
 - Consome `pathlib.Path` e expõe `ler(caminho: Path) -> list[str]`. Arquivo ausente propaga `FileNotFoundError`.
-- [ ] Com fixture de bytes `EF BB BF 42 0A 41`, espere `["B", "A"]`. Rode `python -m unittest tests.test_perfis` e confirme que a marca aparece indevidamente em B.
+- [ ] Com os bytes de teste `EF BB BF 42 0A 41`, espere `["B", "A"]`. Rode `python -m unittest tests.test_perfis` e confirme que a marca aparece indevidamente em B.
 - [ ] Trate a codificação na leitura e repita incluindo arquivo sem marca e caminho inexistente. Verifique também os bytes originais.
 
 ## Tarefa 2 — Integração no seletor
 
 - Depende da tarefa 1. Responsável pela interface altera `app/menu.py` e `tests/test_menu.py`. Carregar via `ler`, exibir na ordem retornada e mostrar o erro sem substituir a lista anterior se o caminho sumir.
-- [ ] Rode `python -m unittest tests.test_menu` e abra o seletor com a mesma fixture. A ordem esperada é B, A. Renomeie apenas a cópia de teste e recarregue. A lista deve permanecer.
+- [ ] Rode `python -m unittest tests.test_menu` e abra o seletor com os mesmos dados de teste. A ordem esperada é B, A. Renomeie apenas a cópia de teste e recarregue. A lista deve permanecer.
 - [ ] Rode `python -m unittest discover`. Em regressão, restaure o consumidor anterior apenas nas próprias mudanças e preserve a entrada.
 
 ## Como auditar o exemplo

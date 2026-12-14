@@ -6,7 +6,7 @@ Compare custo de explicar, esperar, integrar e revisar com o ganho de trabalho i
 
 Três falhas surgem após uma migração. Duas disputam o mesmo cache de perfis e uma terceira só aparece no leitor de vídeo. Investigue as duas primeiras juntas. Uma investigação independente e somente leitura do leitor de vídeo pode avançar em paralelo. Se todas carregam o mesmo arquivo de configuração, teste essa hipótese primeiro.
 
-Para escrita simultânea, atribua conjuntos disjuntos e estabilize contratos. Verifique consumidores, arquivos gerados, índice Git, filas, portas, bancos e diretórios de saída. Se duas mudanças exigem atualizar o mesmo lockfile, concentre a geração e a validação final num único responsável. Sem isolamento suficiente, serialize essa parte.
+Para escrita simultânea, atribua conjuntos disjuntos e estabilize contratos. Verifique consumidores, arquivos gerados, índice Git, filas, portas, bancos e diretórios de saída. Se duas mudanças exigem atualizar o mesmo arquivo de travamento de versões, concentre a geração e a validação final num único responsável. Sem isolamento suficiente, serialize essa parte.
 
 ## Modelo de atribuição
 

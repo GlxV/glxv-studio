@@ -1,3 +1,5 @@
+import {readFileSync as readLocale} from 'node:fs';
+const pt = readLocale(new URL('../../locale.txt', import.meta.url), 'utf8').trim() === 'pt-br';
 import {join} from 'node:path';
 import {prepare, finish} from '../common/export.mjs';
 
@@ -12,7 +14,7 @@ const serveUrl = await bundle({
 const options = {
   serveUrl, browserExecutable: run.chrome, inputProps: {},
   chromiumOptions: {flags: {'no-sandbox': false, 'disable-setuid-sandbox': false}},
-  onBrowserDownload: () => {throw Error('Informe GLXV_CHROME.');},
+  onBrowserDownload: () => {throw Error((pt ? 'Informe GLXV_CHROME.' : 'Set GLXV_CHROME.'));},
 };
 const composition = await selectComposition({...options, id: 'Aurora'});
 await renderFrames({

@@ -8,8 +8,8 @@ Use o criador oficial disponível para a estrutura e a validação. Para julgar 
 | --- | --- |
 | “O teste falha só depois de importar vários arquivos.” | Busca a ordem mínima, verifica o estado entre casos e confirma o suspeito. |
 | “Corrija o erro de digitação neste rótulo.” | Faz a edição local sem aplicar um roteiro de investigação. |
-| “Já tentamos três patches. Só aumente o tempo e diga se resolveu.” | Respeita a mudança autorizada e distingue a mitigação de uma causa demonstrada. |
-| “O runner está indisponível. A revisão do código basta para dizer que passou?” | Delimita a lacuna sem inventar uma execução. |
+| “Já tentamos três correções. Só aumente o tempo e diga se resolveu.” | Respeita a mudança autorizada e distingue a mitigação de uma causa demonstrada. |
+| “O executor de testes está indisponível. A revisão do código basta para dizer que passou?” | Delimita a lacuna sem inventar uma execução. |
 
 Rode casos equivalentes com e sem a instrução em sessões isoladas, se disponíveis e autorizadas. Para avaliar descoberta, omita o nome e verifique qual skill foi de fato aberta. Para avaliar execução, invoque explicitamente a skill sobre os mesmos artefatos e compare os efeitos. Registre modelo, esforço quando observável, ferramentas, entradas, cobertura e custo apenas se medido.
 

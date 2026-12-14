@@ -1,4 +1,4 @@
 interface:
   display_name: "O que a evidência permite afirmar"
   short_description: "Confira a evidência antes de relatar o resultado"
-  default_prompt: "Use $verification-before-completion — Revise quais alegações estes logs realmente sustentam."
+  default_prompt: "Use $verification-before-completion — Revise quais alegações estes registros realmente sustentam."

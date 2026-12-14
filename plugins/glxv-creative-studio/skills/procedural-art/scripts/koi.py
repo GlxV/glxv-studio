@@ -9,6 +9,9 @@ import shutil
 from PySide6.QtGui import QTransform, QPainterPath
 from drawbook import Book, curve, oval, paper
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 tau = pi*2
 W,H = 1200,1500
 night,deep,leaf,sea,light = "#061A2B","#07283A","#0A4552","#117077","#6DC5AB"
@@ -440,7 +443,7 @@ def draw(seed):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=("Duas Correntes | Desenhe duas carpas ornamentais com linhas, aguadas e tinta." if _PT else __doc__))
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--seed",type=int,default=334)
     p.add_argument("--width",type=int,default=2400)
@@ -450,10 +453,10 @@ def main():
     p.add_argument("--still-only",action="store_true")
     a = p.parse_args()
     if not 160<=a.width<=6400 or not 160<=a.video_width<=3840 or a.video_width%8 or not 4<=a.fps<=120:
-        p.error("Use width 160..6400, video width 160..3840 divisible by 8, fps 4..120")
+        p.error(("Use largura de 160 a 6400, largura de vídeo de 160 a 3840 divisível por 8 e de 4 a 120 fps" if _PT else "Use width 160..6400, video width 160..3840 divisible by 8, fps 4..120"))
     encoder = shutil.which(a.ffmpeg)
     if not a.still_only and not encoder:
-        p.error("Point --ffmpeg at a trusted FFmpeg executable or use --still-only")
+        p.error(("Indique um executável confiável com --ffmpeg ou use --still-only" if _PT else "Point --ffmpeg at a trusted FFmpeg executable or use --still-only"))
     a.out.mkdir(exist_ok=True,parents=True)
     base = a.out.resolve()/"Duas-correntes"
     for ext in ([".svg",".png"] if a.still_only else [".svg",".png",".mp4"]):

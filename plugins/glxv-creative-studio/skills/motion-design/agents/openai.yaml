@@ -1,4 +1,4 @@
 interface:
-  display_name: "Motion Design"
+  display_name: "Design de movimento"
   short_description: "Escolha curvas, peso e ritmo para animações"
   default_prompt: "Use $motion-design — Ajuste a coreografia da entrada destes cartões."

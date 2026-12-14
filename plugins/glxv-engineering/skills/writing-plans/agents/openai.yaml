@@ -1,4 +1,4 @@
 interface:
   display_name: "Plano de implementação"
   short_description: "Organize entregas, dependências e critérios de aceite"
-  default_prompt: "Use $writing-plans — Prepare uma migração de formato de arquivo com rollback."
+  default_prompt: "Use $writing-plans — Prepare uma migração de formato de arquivo com reversão."

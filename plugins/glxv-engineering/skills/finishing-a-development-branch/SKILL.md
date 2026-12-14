@@ -9,6 +9,6 @@ Confira a base pretendida, o estado do checkout, a origem do worktree e a revis�
 
 Se faltar decisão, explique as opções relevantes de integração local, publicação com PR ou preservação. Mantenha o trabalho até haver autorização para a ação correspondente. Trate descarte apenas sob pedido explícito com perdas identificadas.
 
-Teste o resultado integrado antes de declarar sucesso. Em conflito, push recusado ou teste quebrado, preserve os estados recuperáveis e investigue. Mantenha o worktree para revisão de PR. Limpeza só no alvo comprovado, autorizado e seguro.
+Teste o resultado integrado antes de declarar sucesso. Em caso de conflito, rejeição do push ou falha de teste, preserve os estados recuperáveis e investigue. Mantenha o worktree para revisão de PR. Limpeza só no alvo comprovado, autorizado e seguro.
 
 Para HEAD destacado, divergências e remoção, veja [fechamento seguro](references/integracao.md).

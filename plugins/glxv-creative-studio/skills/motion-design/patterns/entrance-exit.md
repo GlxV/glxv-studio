@@ -1,82 +1,82 @@
-# Entrance & Exit Patterns
+# Padrões de entrada e saída
 
-## Entrance Strategies
+## Estratégias de entrada
 
-### 1. Direct Entrance (Slide In)
-- Position + opacity; offset 20-40px + opacity 0 → final position + opacity 1
-- Easing: ease-out; duration 200-350ms
+### 1. Entrada direta (deslizamento)
+- Posição + opacidade. Deslocamento de 20-40px + opacidade 0 → posição final + opacidade 1
+- Curva ease-out e duração de 200-350ms
 
-| Personality | Offset | Easing | Overshoot |
+| Personalidade | Deslocamento | Curva | Ultrapassagem do alvo |
 |------------|--------|--------|-----------|
-| Playful | 30-50px | ease-out-back | 10-15% |
+| Lúdica | 30-50px | ease-out-back | 10-15% |
 | Premium | 15-25px | (0.4, 0, 0.2, 1) | 0% |
-| Corporate | 20-30px | (0.2, 0, 0, 1) | 0-3% |
-| Energetic | 40-80px | ease-out-expo | 15-25% |
+| Corporativa | 20-30px | (0.2, 0, 0, 1) | 0-3% |
+| Enérgica | 40-80px | ease-out-expo | 15-25% |
 
-Direction: below=arrival, right=forward, left=back, above=dropdown/authority.
+Origem do movimento — baixo=chegada, direita=avanço, esquerda=volta, cima=menu suspenso/autoridade.
 
-### 2. Emergent Entrance (Scale In)
-- Scale + opacity; start 85-95% + opacity 0 → 100% + opacity 1
-- Duration 250-400ms
+### 2. Entrada por crescimento (aumento de escala)
+- Escala + opacidade. Início em 85-95% + opacidade 0 → 100% + opacidade 1
+- Duração de 250-400ms
 
-| Personality | Start Scale | Easing | Overshoot |
+| Personalidade | Escala inicial | Curva | Ultrapassagem do alvo |
 |------------|------------|--------|-----------|
-| Playful | 70-80% | ease-out-back | 10-20% |
+| Lúdica | 70-80% | ease-out-back | 10-20% |
 | Premium | 95-98% | (0.4, 0, 0.2, 1) | 0% |
-| Corporate | 90-95% | (0.2, 0, 0, 1) | 0-3% |
-| Energetic | 50-70% | ease-out-expo | 15-30% |
+| Corporativa | 90-95% | (0.2, 0, 0, 1) | 0-3% |
+| Enérgica | 50-70% | ease-out-expo | 15-30% |
 
-Best for: modals, dialogs, notifications, popovers, tooltips.
+Ideal para modais, caixas de diálogo, notificações, painéis flutuantes e dicas de ferramenta.
 
-### 3. Reveal Entrance (Clip/Mask)
-- clip-path or mask + opacity; 300-500ms, ease-out
-- Directions: top-to-bottom (dramatic), L-to-R (reading order), center-out (focus), edge-in (contained)
+### 3. Entrada por revelação (recorte/máscara)
+- clip-path ou mask + opacity, 300-500ms, ease-out
+- Direções — de cima para baixo (drama), da esquerda para a direita (ordem de leitura), do centro para fora (foco), das bordas para dentro (contenção)
 
-### 4. Assembled Entrance (Multi-Part)
-- Parts arrive from different positions; stagger 50-100ms; total 300-600ms
-- Best for: icon assembly, logo builds, data viz construction
+### 4. Entrada por montagem (várias partes)
+- As partes chegam de posições diferentes, com intervalos de 50-100ms e duração total de 300-600ms
+- Ideal para montar ícones, formar logotipos e construir visualizações de dados
 
-## Exit Strategies
+## Estratégias de saída
 
-**Rule**: Exits = 65-75% of entrance duration.
+**Regra** — A saída dura 65-75% do tempo de entrada.
 
-### 1. Direct Exit (Slide Out)
-- Offset 20-40px + opacity 0; ease-in; 150-250ms
+### 1. Saída direta (deslizamento)
+- Deslocamento de 20-40px + opacidade 0, ease-in, 150-250ms
 
-### 2. Dissolve Exit (Fade Out)
-- Opacity (+ optional scale to 98%); ease-in; 150-250ms
-- Best for: gentle departures, backgrounding, crossfades
+### 2. Saída por dissolução (desaparecimento gradual)
+- Opacidade (+ escala opcional até 98%), ease-in, 150-250ms
+- Ideal para saídas suaves, passagem para segundo plano e fusões entre imagens
 
-### 3. Collapse Exit (Shrink Out)
-- Scale 85-95% + opacity 0; ease-in; 150-250ms
-- Best for: deletion, closing modals, dismissal
+### 3. Saída por contração (redução de escala)
+- Escala de 85-95% + opacidade 0, ease-in, 150-250ms
+- Ideal para exclusão, fechamento de modais e dispensa de elementos
 
-### 4. Transfer Exit (Move Away)
-- Position toward destination + scale shrink; ease-in-out; 250-400ms
-- Best for: add-to-cart, save-to-collection, move-to-folder
+### 4. Saída por transferência (afastamento)
+- Deslocamento até o destino + redução de escala, ease-in-out, 250-400ms
+- Ideal para adicionar ao carrinho, salvar em uma coleção e mover para uma pasta
 
-## Entrance-Exit Continuity
-- Eye follows naturally from exit to entrance
-- Exit point near entry point when possible
-- 100-150ms timing overlap between exit and entrance
-- Same easing family for paired entrance-exit
+## Continuidade entre entrada e saída
+- Conduza o olhar naturalmente da saída à entrada
+- Sempre que possível, aproxime o ponto de saída do ponto de entrada
+- Sobreponha saída e entrada por 100-150ms
+- Use a mesma família de curvas no par entrada-saída
 
-## Common Recipes
+## Receitas comuns
 
-### Notification Slide-In
-1. Slide from right + opacity (250ms, ease-out)
-2. Overshoot 3-5% (corporate) or 10-15% (playful)
-3. Icon appears (100ms, 50ms delay)
+### Entrada deslizante de notificação
+1. Deslize a partir da direita + opacidade (250ms, ease-out)
+2. Ultrapasse o alvo em 3-5% (corporativa) ou 10-15% (lúdica)
+3. Mostre o ícone (100ms, atraso de 50ms)
 
-### Toast Dismiss
-1. Slide toward edge + opacity (180ms, ease-in)
-2. Remaining toasts shift up (200ms, ease-in-out)
+### Dispensa de notificação temporária
+1. Deslize até a borda + opacidade (180ms, ease-in)
+2. Desloque as notificações restantes para cima (200ms, ease-in-out)
 
-### Dropdown Open
-1. Scale Y 0→100% (200ms, ease-out)
-2. Items stagger fade in (30ms apart, 50ms after container)
+### Abertura de menu suspenso
+1. Escala em Y de 0→100% (200ms, ease-out)
+2. Mostre os itens gradualmente em sequência (intervalos de 30ms, 50ms após o contêiner)
 
-### Page Transition (Forward)
-1. Current page slides left + fades (300ms, ease-in)
-2. New page from right + fades in (400ms, ease-out, 100ms delay)
-3. Shared elements morph (400ms, ease-in-out)
+### Transição de página (avanço)
+1. A página atual desliza para a esquerda e desaparece gradualmente (300ms, ease-in)
+2. A nova página vem da direita e aparece gradualmente (400ms, ease-out, atraso de 100ms)
+3. Os elementos compartilhados mudam de forma (400ms, ease-in-out)

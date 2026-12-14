@@ -16,9 +16,9 @@ O número de chamadas importa aqui porque faz parte do limite público. Derive o
 ## Onde substituir uma dependência
 
 - Antes de usar um mock, enumere as alterações reais da operação. Se a próxima chamada lê um arquivo gravado na primeira, preserve a escrita em diretório temporário e simule só o serviço externo.
-- Forneça fixtures distintas para sucesso, erro e dados malformados. Verifique campos consumidos adiante, unidades, opcionalidade e ordenação do contrato. Confira a fidelidade do substituto frente a uma amostra conhecida.
+- Forneça dados de teste distintos para sucesso, erro e dados malformados. Verifique campos consumidos adiante, unidades, opcionalidade e ordenação do contrato. Confira a fidelidade do substituto frente a uma amostra conhecida.
 - Verifique o resultado no consumidor. Para uma integração, confira argumentos e ordem quando alguém depende deles. A existência do elemento falso só confirma a montagem do teste.
-- Mantenha limpeza de fixtures nas utilidades de teste. Se preparar os mocks for mais complexo que executar o componente, experimente integração local com recursos descartáveis.
+- Mantenha limpeza dos dados de teste nas utilidades de teste. Se preparar os mocks for mais complexo que executar o componente, experimente integração local com recursos descartáveis.
 
 ## Código existente e scripts
 

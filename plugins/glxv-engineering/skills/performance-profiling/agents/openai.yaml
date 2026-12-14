@@ -1,4 +1,4 @@
 interface:
   display_name: "Diagnóstico de desempenho"
   short_description: "Investigar gargalos com perfis e rastros de execução"
-  default_prompt: "Use $performance-profiling para localizar os métodos quentes neste JFR."
+  default_prompt: "Use $performance-profiling para localizar os métodos com maior atividade nesta gravação JFR."

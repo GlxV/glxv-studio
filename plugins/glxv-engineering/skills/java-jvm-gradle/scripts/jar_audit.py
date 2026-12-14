@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
 
 def multi_release(jar):
     try:
@@ -77,12 +79,12 @@ def analyze(paths, release):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", type=int, required=True, help="target Java feature, e.g. 17")
+    parser = argparse.ArgumentParser(description=("Inspecione cabeçalhos efetivos das classes Java e colisões no classpath sem carregar classes." if _PT else __doc__))
+    parser.add_argument("--release", type=int, required=True, help=("versão de destino do Java, como 17" if _PT else "target Java feature, e.g. 17"))
     parser.add_argument("jars", nargs="+", type=Path)
     args = parser.parse_args()
     if args.release < 8:
-        parser.error("target Java 8 or later")
+        parser.error(("use Java 8 ou posterior" if _PT else "target Java 8 or later"))
     try:
         report = analyze(args.jars, args.release)
     except (OSError, ValueError, BadZipFile, RuntimeError) as exc:

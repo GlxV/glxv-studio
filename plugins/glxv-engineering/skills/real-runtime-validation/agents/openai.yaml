@@ -1,4 +1,4 @@
 interface:
   display_name: "Validação no aplicativo"
   short_description: "Verifique o comportamento no ambiente de uso"
-  default_prompt: "Use $real-runtime-validation — Verifique no executável empacotado se a preferência sobrevive ao reinício."
+  default_prompt: "Use $real-runtime-validation para verificar no executável empacotado se a preferência sobrevive ao reinício."

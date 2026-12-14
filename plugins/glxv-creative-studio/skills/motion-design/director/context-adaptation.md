@@ -1,83 +1,83 @@
-# Context Adaptation
+# Adaptação ao contexto
 
-## Platform Scaling
+## Ajuste por plataforma
 
-| Platform | Duration Modifier | Complexity | Physics |
+| Plataforma | Fator de duração | Complexidade | Física |
 |----------|------------------|------------|---------|
-| Desktop | 1.0x (baseline) | Full | All types |
-| Tablet | 0.9x | Standard | Most types |
-| Mobile | 0.8x | Reduced (1-2 properties) | Snappy only |
-| Watch | 0.6x | Minimal (1 property) | None |
-| TV/Kiosk | 1.3x | Full | All types |
+| Computador | 1.0x (base) | Completa | Todos os tipos |
+| Tablet | 0.9x | Padrão | Maioria dos tipos |
+| Celular | 0.8x | Reduzida (1-2 propriedades) | Apenas respostas rápidas |
+| Relógio | 0.6x | Mínima (1 propriedade) | Nenhuma |
+| TV/Quiosque | 1.3x | Completa | Todos os tipos |
 
-**Mobile rules**: prefer opacity + transform; touch feedback <100ms; reduce stagger budgets by 30%; avoid parallax
-**Desktop opportunities**: hover states, cursor tracking, multi-column stagger, spatial choreography
+**Regras para celulares** — Prefira opacity + transform, responda ao toque em <100ms, reduza em 30% o limite de atraso acumulado e evite paralaxe
+**Possibilidades no computador** — Estados ao passar o ponteiro, rastreamento do cursor, escalonamento em várias colunas, coreografia espacial
 
-## Accessibility
+## Acessibilidade
 
 ### prefers-reduced-motion
 
-| Original Motion | Reduced Alternative |
+| Movimento original | Alternativa reduzida |
 |----------------|-------------------|
-| Slide entrance | Opacity fade only |
-| Bounce/spring | Instant or simple ease-out |
-| Parallax | Static positioning |
-| Auto-playing | Paused, user-initiated |
-| Complex choreography | Single fade |
-| Continuous ambient | Static or subtle opacity pulse |
+| Entrada deslizante | Apenas transição de opacidade |
+| Salto/mola | Mudança instantânea ou ease-out simples |
+| Paralaxe | Posição estática |
+| Reprodução automática | Em pausa até o usuário iniciar |
+| Coreografia complexa | Uma única transição de opacidade |
+| Movimento ambiente contínuo | Imagem estática ou pulsação sutil de opacidade |
 
-Reduced motion means: remove spatial movement, keep opacity, remove spring easing, reduce duration 50%+, never auto-play loops.
+Para reduzir o movimento, elimine o deslocamento espacial, mantenha a opacidade, remova as curvas de mola, reduza a duração em pelo menos 50% e nunca inicie ciclos automaticamente.
 
-### Vestibular Triggers (avoid or provide alternatives)
-- Large-scale zoom, full-screen position transitions
-- Spinning elements >100px, parallax >2 layers, rapid direction changes
+### Estímulos vestibulares (evite ou ofereça alternativas)
+- Zoom amplo e transições de posição em tela cheia
+- Elementos giratórios >100px, paralaxe com mais de 2 camadas, mudanças rápidas de direção
 
-### Cognitive Accessibility
-- Same interaction = same animation every time
-- Pause controls for animations >5 seconds
-- Don't convey critical info through motion alone
+### Acessibilidade cognitiva
+- A mesma interação sempre produz a mesma animação
+- Ofereça controles de pausa para animações de mais de 5 segundos
+- Evite transmitir informações críticas apenas pelo movimento
 
-## Performance Budgets
+## Limites de desempenho
 
-| Tier | Properties | Max Elements |
+| Nível | Propriedades | Máximo de elementos |
 |------|-----------|-------------|
-| Optimal | transform, opacity | Unlimited (GPU) |
-| Good | + color, clip-path | 10-15 |
-| Acceptable | + width, height, margin | 5-8 |
-| Avoid | box-shadow, border-radius, filter | 1-3 |
+| Ideal | transform, opacity | Ilimitado (GPU) |
+| Bom | + color, clip-path | 10-15 |
+| Aceitável | + width, height, margin | 5-8 |
+| Evite | box-shadow, border-radius, filter | 1-3 |
 
-- Target 60fps (16.67ms/frame); animation logic <10ms/frame
-- will-change sparingly; keep animated elements <20 per viewport
-- Stagger reduces peak load vs simultaneous
-- Fallback: 30fps acceptable for ambient
+- Busque 60fps (16.67ms/quadro) e reserve <10ms/quadro para a lógica de animação
+- Use will-change com moderação e mantenha menos de 20 elementos animados por área visível
+- Escalonar as animações reduz o pico de carga em relação à execução simultânea
+- Como alternativa, 30fps são aceitáveis para o movimento ambiente
 
-## Content Type Adaptation
+## Adaptação por tipo de conteúdo
 
-| Content Type | Personality | Duration | Motion Density |
+| Tipo de conteúdo | Personalidade | Duração | Densidade de movimento |
 |-------------|-------------|----------|---------------|
-| Financial | Corporate/Premium | 250-500ms | Low |
-| Social media | Playful | 150-300ms | Medium |
-| Enterprise SaaS | Corporate | 200-400ms | Low |
-| Gaming | Energetic | 100-250ms | High |
-| Healthcare | Corporate/Calm | 300-600ms | Very low |
-| E-commerce | Varies | 200-400ms | Medium |
-| Editorial | Premium | 350-600ms | Low |
-| Children's apps | Playful | 150-300ms | High |
+| Finanças | Corporativa/Premium | 250-500ms | Baixa |
+| Redes sociais | Lúdica | 150-300ms | Média |
+| SaaS empresarial | Corporativa | 200-400ms | Baixa |
+| Jogos | Enérgica | 100-250ms | Alta |
+| Saúde | Corporativa/Calma | 300-600ms | Muito baixa |
+| Comércio eletrônico | Variável | 200-400ms | Média |
+| Editorial | Premium | 350-600ms | Baixa |
+| Aplicativos infantis | Lúdica | 150-300ms | Alta |
 
-## Responsive Motion
+## Movimento responsivo
 
-| Container Width | Max Displacement | Duration |
+| Largura do contêiner | Deslocamento máximo | Duração |
 |----------------|-----------------|----------|
-| <400px | 20% of width | 0.8x |
-| 400-800px | 25% of width | 1.0x |
-| 800-1200px | 20% of width | 1.0x |
-| >1200px | 15% of width | 1.1x |
+| <400px | 20% da largura | 0.8x |
+| 400-800px | 25% da largura | 1.0x |
+| 800-1200px | 20% da largura | 1.0x |
+| >1200px | 15% da largura | 1.1x |
 
-- Small viewport: sequential, one element at a time
-- Medium: standard stagger, 2-3 columns
-- Large: full choreography, center-out stagger, parallax
+- Área visível pequena — sequência de um elemento por vez
+- Média — escalonamento padrão, 2-3 colunas
+- Grande — coreografia completa, escalonamento do centro para fora, paralaxe
 
-## Dark Mode
-- Reduce motion intensity 10-20% (bright on dark = more impact)
-- Subtler ambient motion; careful with opacity values
-- Avoid pure white flashes
+## Modo escuro
+- Reduza a intensidade do movimento em 10-20% (elementos claros sobre fundo escuro têm mais impacto)
+- Suavize o movimento ambiente e escolha os valores de opacidade com cuidado
+- Evite flashes de branco puro

@@ -8,4 +8,4 @@ python <skill>/scripts/checkpoint.py save . andamento.json andamento.md src/main
 python <skill>/scripts/checkpoint.py check . andamento.json
 ```
 
-O código 2 indica divergência ou erro de entrada. O manifesto só inclui hashes e caminhos relativos. Ele não recupera conteúdo perdido nem comprova que um teste ainda passa sob outra JVM. Ao transferir entre máquinas declare também a versão do runtime. Em repositório compartilhado use uma pasta privada permitida ou deixe a nota na conversa.
+O código de saída 2 indica divergência ou erro de entrada. O manifesto só inclui hashes e caminhos relativos. Ele não recupera conteúdo perdido nem comprova que um teste ainda passa sob outra JVM. Ao transferir entre máquinas declare também a versão do ambiente de execução. Em repositório compartilhado use uma pasta privada permitida ou deixe a nota na conversa.

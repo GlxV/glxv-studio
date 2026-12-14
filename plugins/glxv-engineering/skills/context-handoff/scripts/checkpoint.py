@@ -2,6 +2,9 @@
 from pathlib import Path
 import argparse, hashlib, json, sys
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 def snapshot(root, names):
     files={}
     for name in names:
@@ -13,7 +16,7 @@ def snapshot(root, names):
     return files
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__)
+    ap=argparse.ArgumentParser(description=("Crie ou confira um manifesto SHA-256 local sem incorporar conteúdo dos arquivos." if _PT else __doc__))
     ap.add_argument('mode',choices=['save','check'])
     ap.add_argument('root',type=Path)
     ap.add_argument('manifest',type=Path)
@@ -21,11 +24,11 @@ def main():
     a=ap.parse_args()
     root=a.root.resolve(strict=True)
     if a.mode=='save':
-        if not a.files:ap.error('provide at least one relative input')
+        if not a.files:ap.error(("informe ao menos uma entrada relativa" if _PT else "provide at least one relative input"))
         data=snapshot(root,a.files)
         with a.manifest.open('x',encoding='utf8') as f:json.dump({'version':1,'sha256':data},f,indent=2)
     else:
-        if a.files:ap.error('check reads inputs from the manifest')
+        if a.files:ap.error(("check lê as entradas do manifesto" if _PT else "check reads inputs from the manifest"))
         obj=json.loads(a.manifest.read_text('utf8'))
         if not isinstance(obj,dict) or obj.get('version')!=1 or not isinstance(obj.get('sha256'),dict) or not obj['sha256']:
             raise ValueError('invalid manifest')

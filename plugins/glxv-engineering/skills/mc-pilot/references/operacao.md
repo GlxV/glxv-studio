@@ -1,50 +1,50 @@
-## Local test scope
+## Escopo dos testes locais
 
-Use only a disposable, isolated test network. Keep offline-mode services on loopback, never on a reachable public interface. Examples using --eula require the operator to have accepted the applicable terms. Do not change authentication on existing servers. Verify downloads against publisher hashes before running anything.
+Use apenas uma rede de teste isolada e descartável. Restrinja os serviços em modo offline à interface de loopback. Nunca os exponha em uma interface pública acessível. Os exemplos com --eula exigem que o operador já tenha aceitado os termos aplicáveis. Não altere a autenticação de servidores existentes. Antes de executar qualquer arquivo baixado, confira seu hash com o fornecido pelo distribuidor.
 
-## Version Compatibility Discovery
+## Como identificar versões compatíveis
 
-Client versions are limited to what the mct client mod supports; query them instead of guessing:
+As versões de cliente disponíveis dependem do suporte do mod de cliente do mct. Consulte a lista para evitar suposições:
 
 ```bash
 mct client search --loader fabric --version <mc-version>
 ```
 
-- Run the server on the same Minecraft version as the client unless `client search` notes say otherwise (e.g. a patch-only server version that should use a neighbouring client).
-- Keep the client version and server version as separate values in profiles, scripts, reports and instance names.
+- Execute o servidor na mesma versão do Minecraft que o cliente, salvo indicação contrária nas notas de `client search` (por exemplo, quando uma versão de servidor com apenas correções exige um cliente de versão próxima).
+- Mantenha valores separados para as versões do cliente e do servidor em perfis, scripts, relatórios e nomes de instâncias.
 
-## Test posture for disposable local fixtures
+## Como testar em ambientes locais descartáveis
 
-When the user asks whether a Minecraft feature works, actually test it in a real server/client unless they explicitly only want a plan or static analysis.
+Quando o usuário perguntar se um recurso do Minecraft funciona, teste-o de fato com um servidor e um cliente reais, a menos que ele peça explicitamente apenas um plano ou uma análise estática.
 
-- Prefer state/event/condition waits over blind time waits.
-- Use `mct events wait`, `mct wait-log`, `mct gui wait-open`, `mct gui wait-update`, `mct client wait-ready`, or query commands with wait conditions where available.
-- Capture screenshots for visual behavior, GUI alignment, HUD/resource-pack work, or any confusing failure.
-- For a surprising failure, as relevant, inspect `eventsSinceLastCall`, `lastEventType`, `mct events tail`, server logs, and a screenshot before retrying.
-- Clean up only client/server processes you started unless the user explicitly wants the environment left running.
+- Prefira aguardar estados, eventos ou condições a esperar por intervalos fixos às cegas.
+- Use `mct events wait`, `mct wait-log`, `mct gui wait-open`, `mct gui wait-update`, `mct client wait-ready` ou comandos de consulta com condições de espera, quando disponíveis.
+- Faça capturas de tela para verificar comportamento visual, alinhamento da interface, HUD e pacotes de recursos ou investigar falhas difíceis de interpretar.
+- Diante de uma falha inesperada, examine, conforme o caso, `eventsSinceLastCall`, `lastEventType`, `mct events tail`, os logs do servidor e uma captura de tela antes de tentar novamente.
+- Encerre apenas os processos de cliente e servidor que você iniciou, salvo se o usuário pedir explicitamente que mantenha o ambiente em execução.
 
-## Bootstrap Flow
+## Preparação do ambiente
 
-1. Confirm `mct` exists:
+1. Confirme que `mct` está disponível:
 
 ```bash
 mct --cli-version
 ```
 
-2. Query CLI and project context:
+2. Consulte a interface de linha de comando (CLI) e o contexto do projeto:
 
 ```bash
 mct schema
 mct info
 ```
 
-3. If this is a new test project, initialize it in an isolated project copy. Everything for the test stays inside that directory: servers in `run/<name>/`, screenshots in `.mct/` (both git-ignored by `init`). Deleting the directory removes the whole environment.
+3. Se for um projeto de teste novo, inicialize-o em uma cópia isolada do projeto. Mantenha tudo que o teste usa nesse diretório, com os servidores em `run/<name>/` e as capturas de tela em `.mct/`. O comando `init` configura o Git para ignorar ambos. Excluir o diretório remove todo o ambiente.
 
 ```bash
 mct init --name <plugin-or-test-name>
 ```
 
-4. Put a server in `run/<name>/`. mct does not download servers; fetch the jar yourself. Paper example:
+4. Coloque um servidor em `run/<name>/`. O mct não baixa servidores. Baixe o JAR por conta própria, como neste exemplo com o Paper:
 
 ```bash
 mkdir -p run/paper-<mc>
@@ -52,24 +52,23 @@ curl -fsSL -o run/paper-<mc>/paper.jar "$(curl -fsSL https://fill.papermc.io/v3/
 cp build/libs/<plugin>.jar run/paper-<mc>/plugins/   # mkdir plugins/ first
 ```
 
-Velocity uses the same API with `projects/velocity`. Spigot needs BuildTools; vanilla jars come from Mojang's version manifest.
+O Velocity usa a mesma API com `projects/velocity`. O Spigot exige o BuildTools. Os JARs do Minecraft vanilla vêm do manifesto de versões da Mojang.
 
-On first start mct writes `online-mode=false` and a free `server-port` into a missing `server.properties`, so a fresh Paper directory needs nothing else. Copy the rebuilt plugin jar into `plugins/` yourself and restart the server after every rebuild: a live PluginClassLoader keeps the old jar and lazily loaded classes fail with `NoClassDefFoundError`.
+Na primeira inicialização, o mct grava `online-mode=false` e uma porta livre em `server-port` ao criar o arquivo `server.properties`, caso ele ainda não exista. Um diretório novo do Paper dispensa outras configurações. Após cada recompilação, copie o JAR recompilado do plugin para `plugins/` e reinicie o servidor. Enquanto está ativo, o PluginClassLoader mantém o JAR antigo e o carregamento tardio de classes falha com `NoClassDefFoundError`.
 
-5. Create a client. Names must include the plugin/test name, never generic names like `fabric-1.20.4`.
+5. Crie um cliente. Inclua o nome do plugin ou teste no nome da instância. Nunca use nomes genéricos como `fabric-1.20.4`.
 
 ```bash
 mct client create fabric-<test>-<mc> --version <mc> --mute
 ```
 
-Clients support `--loader fabric|forge|neoforge` (default fabric). When testing loader-specific mod behavior, name the instance after the loader, e.g.:
+Os clientes aceitam `--loader fabric|forge|neoforge` (fabric por padrão). Ao testar comportamentos de mods específicos de um loader, inclua o loader no nome da instância, como neste exemplo:
 
 ```bash
 mct client create forge-<test>-<mc> --loader forge --version <mc> --mute
 ```
 
-Forge 1.12.2 offers selectable builds. Query them first, use Java 8, and pin
-the chosen build:
+O Forge 1.12.2 permite escolher a compilação. Consulte as opções primeiro, use Java 8 e fixe a compilação escolhida:
 
 ```bash
 mct client search --loader forge --version 1.12.2
@@ -77,10 +76,9 @@ mct client create forge-<test>-1.12.2 --loader forge --version 1.12.2 \
   --forge-version 14.23.5.2864 --java /path/to/java-8 --mute
 ```
 
-On Apple Silicon, use an x86_64 Java 8 runtime under Rosetta for 1.12.2
-because its LWJGL2 natives are x86_64.
+Em computadores com Apple Silicon, use o Java 8 x86_64 sob o Rosetta para a versão 1.12.2, pois as bibliotecas nativas do LWJGL2 dessa versão são x86_64.
 
-6. Add a profile to `mct.json`. `servers` lists directories under `run/`; `servers` (top-level) holds optional per-server launch settings — use `java` whenever the server needs a different Java than the one on PATH:
+6. Adicione um perfil a `mct.json`. No perfil, `servers` lista diretórios de `run/`. Na raiz, `servers` contém configurações opcionais de inicialização por servidor. Use `java` sempre que o servidor precisar de um Java diferente do disponível no PATH:
 
 ```json
 {
@@ -95,15 +93,15 @@ because its LWJGL2 natives are x86_64.
 }
 ```
 
-If a server directory holds more than one jar, also set `"jar": "<file>"` there.
+Se o diretório de um servidor contiver mais de um JAR, defina também `"jar": "<file>"` na configuração desse servidor.
 
-7. Start and wait for readiness:
+7. Inicie o ambiente e aguarde até que esteja pronto:
 
 ```bash
 mct up --eula
 ```
 
-If debugging startup separately:
+Para depurar a inicialização em etapas separadas:
 
 ```bash
 mct server start <server> --eula      # waits until reachable; fails with phase + console tail
@@ -111,49 +109,34 @@ mct client launch <client>
 mct client wait-ready <client>
 ```
 
-`server start` checks before launching: EULA accepted (`--eula` writes it), `online-mode` off, port free. A server that crashes during boot fails with `SERVER_EXITED` and the last console lines in `details.recentLines`; read them before retrying.
+Antes de iniciar, `server start` verifica se o operador aceitou o EULA (`--eula` registra o aceite), se `online-mode` está desativado e se a porta está livre. Se o servidor encerrar inesperadamente durante a inicialização, o comando retorna `SERVER_EXITED` com as últimas linhas do console em `details.recentLines`. Leia essas linhas antes de tentar novamente.
 
-`client wait-ready` means the client is connected and in-world by default. It
-reconnects on its own when the client is parked on a title/disconnect screen, so
-a timeout means something else is wrong: use the returned diagnostics
-(`screenCategory`, `disconnectReason`, `reconnectAttempts`), `mct server status`,
-and the server log instead of guessing.
+Por padrão, `client wait-ready` aguarda até que o cliente esteja conectado e o jogador esteja no mundo. O comando tenta reconectar automaticamente quando o cliente está parado na tela de título ou de desconexão. Se o tempo limite expirar, há outro problema. Consulte os diagnósticos retornados (`screenCategory`, `disconnectReason`, `reconnectAttempts`), `mct server status` e o log do servidor antes de levantar hipóteses.
 
-`up` refuses to launch clients when the entry point (the proxy when there is
-one, otherwise the first backend) has online-mode on: mct clients use offline
-accounts and the server rejects them with "Failed to login: Invalid session"
-(`登录失败：无效会话`). Set it to false in `server.properties` / `velocity.toml` /
-`config.yml` and restart. Never "fix" this by retrying — it never resolves on
-its own.
+O comando `up` se recusa a iniciar clientes quando o ponto de entrada (o proxy, se houver, ou o primeiro backend) está com online-mode ativado. Os clientes do mct usam contas offline e o servidor os rejeita com "Failed to login: Invalid session" (`登录失败：无效会话`). Apenas no ambiente de teste isolado e descartável, defina essa opção como false em `server.properties` / `velocity.toml` / `config.yml` e reinicie. Nunca tente resolver isso repetindo a operação. O problema não se resolve sozinho.
 
-`up` and `down` echo the `profile` they acted on — check it against the
-profile you asked for before treating any result as evidence. An unknown
-`--profile` is rejected with the available names, never silently replaced by the
-default.
+Os comandos `up` e `down` informam o `profile` em que atuaram. Confira se corresponde ao perfil solicitado antes de considerar qualquer resultado como evidência. Se `--profile` indicar um nome desconhecido, o comando rejeita a solicitação e lista os nomes disponíveis, sem substituí-lo silenciosamente pelo padrão.
 
-When `mct events wait` / `mct chat wait` times out, read the error `details`
-before touching the plugin: `observedOfType` and `recentEvents` show what
-actually arrived in the window (with `§` colour codes stripped), and `typeCounts`
-exposes a mistyped `--type`. A pattern that missed is not a plugin defect.
+Quando `mct events wait` / `mct chat wait` exceder o tempo limite, leia `details` do erro antes de mexer no plugin. Os campos `observedOfType` e `recentEvents` mostram o que de fato chegou no intervalo (sem os códigos de cor `§`), e `typeCounts` ajuda a identificar erros de digitação em `--type`. A ausência de correspondência com um padrão não comprova defeito no plugin.
 
-## Proxy Networks (Velocity / BungeeCord)
+## Redes com proxy (Velocity / BungeeCord)
 
-A proxy is just another directory under `run/`; `start`/`stop`/`exec`/`wait-log` work the same. mct does not write proxy or forwarding config — you do. Profile:
+O proxy ocupa outro diretório em `run/`. Os comandos `start`/`stop`/`exec`/`wait-log` funcionam da mesma forma. Cabe a você configurar o proxy e o encaminhamento, pois o mct não grava essas configurações. Exemplo de perfil:
 
 ```json
 { "servers": ["lobby", "game"], "proxy": "velocity", "clients": ["<client>"] }
 ```
 
-Start the proxy once so it generates its config, then edit it:
+Inicie o proxy uma vez para gerar a configuração e depois edite-a:
 
-- Velocity `velocity.toml`: `online-mode = false`, `[servers]` entries pointing at each backend's `127.0.0.1:<server-port>`, `try = [...]`, and keep an explicit empty `[forced-hosts]` section — without it Velocity falls back to example hosts referencing servers that do not exist and refuses to start.
-- Modern forwarding (`player-info-forwarding-mode = "modern"`, backends 1.13+ Paper): copy the proxy's `forwarding.secret` into each backend's `config/paper-global.yml` → `proxies.velocity.enabled: true` / `secret` (1.13–1.18: `paper.yml` → `settings.velocity-support`).
-- Legacy forwarding (BungeeCord, or Velocity `legacy`): `ip_forward: true` in the proxy `config.yml`, and `settings.bungeecord: true` in each backend's `spigot.yml`.
-- Switching modes: turn the other mode off on the backends. Leftover `bungeecord: true` next to Velocity modern forwarding (or the reverse) makes Paper reject the handshake.
+- No `velocity.toml` do Velocity, defina `online-mode = false`, crie entradas em `[servers]` que apontem para `127.0.0.1:<server-port>` de cada backend, defina `try = [...]` e mantenha uma seção `[forced-hosts]` explicitamente vazia. Sem ela, o Velocity usa hosts de exemplo que apontam para servidores inexistentes e se recusa a iniciar.
+- Para encaminhamento moderno (`player-info-forwarding-mode = "modern"`, backends Paper 1.13+), copie o conteúdo de `forwarding.secret` do proxy para `config/paper-global.yml` de cada backend, em `proxies.velocity.enabled: true` / `secret` (nas versões 1.13–1.18, `paper.yml` → `settings.velocity-support`).
+- Para encaminhamento legado (BungeeCord ou Velocity `legacy`), defina `ip_forward: true` no `config.yml` do proxy e `settings.bungeecord: true` no `spigot.yml` de cada backend.
+- Ao trocar de modo, desative o outro nos backends. Manter `bungeecord: true` junto com o encaminhamento moderno do Velocity ou fazer o inverso leva o Paper a rejeitar a negociação inicial da conexão.
 
-`mct up` checks this before starting anything: every backend port must be listed in the proxy, the forwarding secret must match, and the backend forwarding switch must be on. Mismatches fail with `PROXY_CONFIG_MISMATCH` listing each problem; `proxyWarnings` lists checks skipped because a config file was not generated yet. Clients connect to the proxy port.
+Antes de iniciar qualquer componente, `mct up` verifica se todas as portas dos backends constam no proxy, se o segredo de encaminhamento coincide e se o encaminhamento está ativado nos backends. Divergências geram `PROXY_CONFIG_MISMATCH` com a lista de problemas. O campo `proxyWarnings` lista as verificações ignoradas porque algum arquivo de configuração ainda não havia sido gerado. Os clientes se conectam à porta do proxy.
 
-Cross-server switch test pattern:
+Exemplo de teste de troca de servidor:
 
 ```bash
 mct up                                         # client joins via proxy into the first backend
@@ -163,24 +146,24 @@ mct client wait-ready <client>                 # confirm re-entered world after 
 mct wait-log --server game --grep "joined the game" --after "$C"
 ```
 
-## Isolation Rules
+## Regras de isolamento
 
-Parallel tests can collide if they reuse instance names, ports, or project directories.
+Testes paralelos podem entrar em conflito se reutilizarem nomes de instâncias, portas ou diretórios de projeto.
 
-- Use unique project, server, and client names per test.
-- Check for existing processes before creating or starting:
+- Use nomes exclusivos de projeto, servidor e cliente para cada teste.
+- Verifique se já existem processos em execução antes de criar ou iniciar instâncias:
 
 ```bash
 mct server status
 mct client list
 ```
 
-- If another task owns a running instance, create new names for this task.
-- Prefer `--client <name>` whenever more than one client may exist.
+- Se uma instância em execução pertencer a outra tarefa, use novos nomes para a tarefa atual.
+- Prefira `--client <name>` sempre que puder haver mais de um cliente.
 
-## Core Verification Patterns
+## Procedimentos básicos de verificação
 
-### General Assertions
+### Verificações gerais
 
 ```bash
 mct chat command "gamemode creative @s"
@@ -191,11 +174,11 @@ mct status all
 mct chat history --last 10
 ```
 
-`mct chat command` defaults to auto-routing: it prefers real player context when a client is available and can be forced with `--via client` or `--via server`.
+Por padrão, `mct chat command` usa roteamento automático e dá preferência ao contexto de um jogador real quando há um cliente disponível. Para forçar uma rota, use `--via client` ou `--via server`.
 
-### Async Outcomes
+### Resultados assíncronos
 
-Use event/log/condition waits:
+Aguarde eventos, registros no log ou condições:
 
 ```bash
 mct events wait --type chat.received --match "purchased" --timeout 10
@@ -203,16 +186,16 @@ mct gui wait-open --timeout 10
 mct inventory held --wait 10 --type minecraft:diamond
 ```
 
-### Server Console And Logs
+### Console e logs do servidor
 
-`mct server exec` returns the log lines the command produced, so no follow-up log read is needed:
+O comando `mct server exec` retorna as linhas de log geradas pelo comando executado, dispensando uma leitura posterior do log:
 
 ```bash
 mct server exec "data get entity @e[tag=probe,limit=1] Health"
 # → data.output: ["... has the following entity data: 20.0f"], data.cursor: 18234
 ```
 
-To assert on something the server logs later, wait from a cursor taken before the action. `--after` also matches lines already written, so there is no race:
+Para verificar algo que o servidor só registra depois, aguarde a partir de um cursor obtido antes da ação. A opção `--after` também considera linhas já gravadas, o que evita uma condição de corrida:
 
 ```bash
 C=$(mct server status | jq .data.servers[0].logCursor)   # or .data.cursor from server exec
@@ -220,16 +203,16 @@ mct chat command "shop buy diamond"
 mct wait-log --grep "purchased diamond" --after "$C" --timeout 10
 ```
 
-For anything else read the server's own log directly: `run/<name>/logs/latest.log` (BungeeCord: `proxy.log.0`). `mct server status` prints its `logPath`. Startup output before logging initializes is in `run/<name>/.mct-console.log`.
+Nos demais casos, leia diretamente o log do servidor em `run/<name>/logs/latest.log` (no BungeeCord, `proxy.log.0`). O comando `mct server status` exibe o `logPath`. A saída anterior à inicialização do sistema de logs fica em `run/<name>/.mct-console.log`.
 
-Clear state before a new assertion window:
+Limpe o estado antes de iniciar um novo intervalo de verificação:
 
 ```bash
 mct events clear
 mct chat clear
 ```
 
-### GUI/Menu Tests
+### Testes de interfaces e menus
 
 ```bash
 mct chat command "shop"
@@ -242,9 +225,9 @@ mct gui wait-update --timeout 5
 mct inventory get
 ```
 
-Use `mct gui layout` before image matching when validating GUI coordinates. It returns GUI bounds, title coordinates, and slot centers.
+Ao validar coordenadas da interface, use `mct gui layout` antes de comparar imagens. O comando retorna os limites da interface, as coordenadas do título e os centros dos slots.
 
-### Block Protection
+### Proteção de blocos
 
 ```bash
 mct chat command "tp @s <x> <y> <z>"
@@ -253,9 +236,9 @@ mct events wait --type chat.received --match "permission|protect|deny" --timeout
 mct block get <x> <y> <z>
 ```
 
-### Resource Packs
+### Pacotes de recursos
 
-Do not click screenshots to accept resource packs. Use the mod action:
+Não clique em capturas de tela para aceitar pacotes de recursos. Use a ação do mod:
 
 ```bash
 mct resourcepack status
@@ -263,9 +246,9 @@ mct resourcepack accept
 mct resourcepack status
 ```
 
-### Player Death
+### Morte do jogador
 
-If dangerous actions are involved:
+Se o teste envolver ações perigosas:
 
 ```bash
 mct status health
@@ -273,27 +256,27 @@ mct client respawn
 mct client wait-ready
 ```
 
-Check `isDead`, `awaitingRespawn`, `onDeathScreen`, `deathCount`, and `recentDeaths`. Add protection, creative mode, safe teleport, armor, or peaceful difficulty when the test is not specifically about death.
+Confira `isDead`, `awaitingRespawn`, `onDeathScreen`, `deathCount` e `recentDeaths`. Quando a morte não for o objetivo específico do teste, use proteção, modo criativo, teletransporte seguro, armadura ou dificuldade pacífica.
 
-### Screenshots
+### Capturas de tela
 
-Use screenshots as evidence, not decoration:
+Use as capturas de tela como evidência. Evite capturas meramente decorativas:
 
 ```bash
 mct screenshot --output ./before.png
 mct gui screenshot --output ./gui.png
 ```
 
-Then inspect the image file. For image geometry helpers:
+Depois, examine o arquivo de imagem. Para analisar a geometria da imagem, use os comandos auxiliares:
 
 ```bash
 mct image bbox <image.png>
 mct image locate-template <screenshot.png> <template.png> --expected <x,y,w,h>
 ```
 
-### Native video evidence
+### Evidências em vídeo com gravação nativa
 
-For a requested recording or a test whose timing/motion needs video, use the mod recorder:
+Quando o usuário pedir uma gravação ou o teste exigir vídeo para avaliar o tempo ou o movimento, use o gravador do mod:
 
 ```bash
 mct record doctor
@@ -305,52 +288,47 @@ mct record stop --client <client>
 mct record view <unique-name> --client <client> --probe
 ```
 
-- Default output is silent native 1920×1080 at a requested 30 fps. No desktop capture or upscaling. Native framebuffer dimensions must match; on mismatch inspect `sourceWidth`/`sourceHeight`, explicitly resize the game or choose `--width`/`--height` matching reality. HiDPI dimensions can differ from the logical window size.
-- Opt-in game audio is a Minecraft 1.20.1 prototype: set the game JVM argument `-Dmct.record.audio=true` before startup and keep game audio unmuted (`client create/launch --no-mute` for managed clients). This captures the actual game OpenAL mix, never a microphone or system audio. Only Fabric 1.20.1 has current live audio/visual validation; Forge/NeoForge 1.20.1 inherit the source but are untested for this audio change. Do not infer audio support for other versions/platforms. The earlier 27-variant silent-recording validation predates the latest audio/hand changes.
-- `mct client create/launch --width 1920 --height 1080` explicitly requests window dimensions. Do not change the user's window settings silently. `--record-ffmpeg /absolute/path/to/ffmpeg` configures the game-local encoder; the doctor never installs/downloads binaries. If missing, have the user install FFmpeg with libx264 through a trusted source and restart the client. The doctor's local PATH check is not the running mod's capability check.
-- Start acknowledges an encoder before any frames are guaranteed. Verify `captured` increases and no `error` appears; do not assume a persistent `starting` state will be visible.
-- The mod, not the CLI connection, owns recording. One-shot commands disconnect normally and the recording continues. Never blindly retry start on transport timeout; query status first.
-- Use safe unique names without paths/extensions. The mod writes in its own `gameDir/recordings` and never overwrites. Recordings are not project `.mct` files. Keep the returned finalized `outputPath`.
-- Before client/server cleanup, stop recording and verify `state=stopped` and `finalized=true`. Include this in failure cleanup too; partial files are not finished evidence.
-- Report all three rates separately: `rendererFps` is the game render-rate estimate, `capturedFps` is fresh framebuffer samples divided by elapsed recording seconds, and `fps` is the requested CFR MP4 output rate. Also report native dimensions and dropped/duplicate counts. Never infer distinct capture FPS from ffprobe's container frame rate. Default output has no audio; for opt-in audio also report availability, actual sample counts, dropped/padded frames, errors and final track presence.
-- Review the finished MP4 visually. If ffprobe exists, use `record view --probe` or `ffprobe -v error -show_streams -show_format -of json <outputPath>` to verify H.264, dimensions and duration, plus no audio by default or AAC stereo 48 kHz for the opt-in prototype. An audio track alone does not prove audible content or synchronization; inspect content and event timing separately. Do not claim speaker/listening verification from the cloud null-output test. An inaccessible game-host path requires review on that host.
-- For an unpublished/local build, use the supplied CLI and exact matching built JAR in the stopped client's `gameDir/mods`; update `env.MCT_CLIENT_MOD_JAR` source if the launcher would restore an older copy. A registry install or fresh create without the local artifact may select an older released mod.
-- An old mod's `RECORDING_UNSUPPORTED` requires a matching recording-capable mod and restart; updating the CLI alone does not suffice. Use `mct schema` for bounds and current protocol; default duration limit is 1800 seconds, hard maximum 7200, with bounded frame memory and output size.
+- A saída padrão é um vídeo sem áudio em resolução nativa de 1920×1080, com taxa solicitada de 30 fps. Não há captura da área de trabalho nem ampliação da imagem. As dimensões nativas do framebuffer devem coincidir com as solicitadas. Em caso de divergência, confira `sourceWidth`/`sourceHeight` e redimensione explicitamente a janela do jogo ou escolha `--width`/`--height` de acordo com as dimensões reais. Em telas HiDPI, as dimensões podem diferir do tamanho lógico da janela.
+- A captura opcional do áudio do jogo é um protótipo para Minecraft 1.20.1. Defina o argumento da JVM do jogo `-Dmct.record.audio=true` antes da inicialização e mantenha o som do jogo ligado (`client create/launch --no-mute` para clientes gerenciados). A gravação captura a mixagem OpenAL real do jogo, nunca o microfone ou o áudio do sistema. Apenas o Fabric 1.20.1 tem validação audiovisual atual em execução real. Forge/NeoForge 1.20.1 compartilham o código, mas essa alteração de áudio ainda não foi testada neles. Não presuma suporte a áudio em outras versões ou plataformas. A validação anterior de gravação sem áudio em 27 variantes antecede as últimas alterações no áudio e na mão do jogador.
+- O comando `mct client create/launch --width 1920 --height 1080` solicita dimensões explícitas para a janela. Não altere silenciosamente as configurações de janela do usuário. A opção `--record-ffmpeg /absolute/path/to/ffmpeg` configura o codificador no ambiente do jogo. O diagnóstico nunca instala nem baixa binários. Se faltar o FFmpeg, peça ao usuário que instale uma versão com libx264 de uma fonte confiável e reinicie o cliente. A verificação do PATH local pelo diagnóstico não confirma a capacidade do mod em execução.
+- A confirmação inicial do codificador ainda não garante a captura de quadros. Verifique se `captured` aumenta e se não aparece nenhum `error`. O estado `starting` pode ser breve demais para ser observado.
+- O mod controla a gravação independentemente da conexão da CLI. Comandos avulsos se desconectam normalmente e a gravação continua. Se a comunicação exceder o tempo limite, consulte o estado antes de tentar iniciar a gravação outra vez.
+- Use nomes seguros e exclusivos, sem caminhos nem extensões. O mod grava em seu próprio `gameDir/recordings` e nunca sobrescreve arquivos. As gravações ficam fora do diretório `.mct` do projeto. Guarde o `outputPath` retornado após a finalização.
+- Antes de encerrar o cliente e o servidor, pare a gravação e confirme `state=stopped` e `finalized=true`. Faça isso também na limpeza após falhas. Arquivos parciais não servem como evidência de uma gravação concluída.
+- Informe as três taxas separadamente. O campo `rendererFps` estima a taxa de renderização do jogo, `capturedFps` corresponde ao número de novas amostras do framebuffer dividido pelos segundos de gravação decorridos e `fps` é a taxa de quadros constante (CFR) solicitada para o MP4 de saída. Informe também as dimensões nativas e as contagens de quadros descartados e duplicados. Nunca deduza a taxa de captura de quadros distintos a partir da taxa do contêiner indicada pelo ffprobe. Por padrão, a saída não tem áudio. Quando o áudio for solicitado, informe também a disponibilidade, as contagens reais de amostras, os quadros descartados ou de preenchimento, os erros e a presença da faixa final.
+- Examine visualmente o MP4 finalizado. Se houver ffprobe, use `record view --probe` ou `ffprobe -v error -show_streams -show_format -of json <outputPath>` para confirmar H.264, dimensões, duração e ausência de áudio por padrão ou AAC estéreo a 48 kHz no protótipo opcional. A presença da faixa não comprova conteúdo audível nem sincronização. Verifique separadamente o conteúdo e o momento dos eventos. O teste na nuvem com saída de áudio nula não permite afirmar que houve reprodução em alto-falantes ou verificação por escuta. Se o caminho no computador que executa o jogo estiver inacessível, faça a revisão nesse computador.
+- Para uma compilação local ou ainda não publicada, use a CLI fornecida e coloque o JAR compilado exatamente correspondente em `gameDir/mods` com o cliente parado. Atualize a origem em `env.MCT_CLIENT_MOD_JAR` se o inicializador for restaurar uma cópia antiga. Instalar pelo registro ou criar uma nova instância sem o artefato local pode selecionar uma versão publicada mais antiga do mod.
+- Se um mod antigo retornar `RECORDING_UNSUPPORTED`, use uma versão correspondente do mod com suporte a gravação e reinicie o jogo. Atualizar apenas a CLI é insuficiente. Consulte `mct schema` para obter os limites e o protocolo atual. O limite padrão de duração é de 1800 segundos e o máximo absoluto é de 7200 segundos. Há também limites de memória para quadros e de tamanho da saída.
 
-## Cleanup
+## Limpeza
 
-Unless the user explicitly asks to keep the environment alive:
+A menos que o usuário peça explicitamente para manter o ambiente em execução, encerre-o com:
 
 ```bash
 mct down
 ```
 
-Or stop individually:
+Ou encerre os componentes individualmente:
 
 ```bash
 mct client stop <client>
 mct server stop <server>
 ```
 
-Always clean up after failures too. Stale clients, ports, and `~/.mct/state` entries are a common source of false failures.
+Sempre faça a limpeza após falhas também. Clientes antigos ainda ativos, portas ocupadas e entradas obsoletas em `~/.mct/state` são causas comuns de falsas falhas.
 
-`mct down` stops processes but leaves worlds and databases on disk. They live in
-the project's `run/` directory, so removing `run/<name>` (or the whole project)
-deletes them; nothing for the project is kept under `~/.mct`. Shared downloads
-and clients are under `~/.mct`: `mct cache clean` reports what it can reclaim
-(client runtimes no client uses, the old server-jar cache), `--clients-idle 30d`
-adds clients unused for that long, and `--yes` deletes.
+O comando `mct down` encerra os processos, mas mantém os mundos e bancos de dados em disco. Eles ficam no diretório `run/` do projeto. Remover `run/<name>` ou o projeto inteiro apaga esses dados. Nada específico do projeto fica em `~/.mct`. O diretório `~/.mct` armazena os downloads e clientes compartilhados. O comando `mct cache clean` informa o que pode liberar (ambientes de execução que nenhum cliente usa e o antigo cache de JARs de servidor). A opção `--clients-idle 30d` inclui clientes sem uso há pelo menos esse período, e `--yes` efetua a exclusão.
 
-## Pitfalls
+## Armadilhas comuns
 
-- Test clients use offline accounts: every entry-point server needs `online-mode=false`. `server start` refuses to boot otherwise.
-- Test players usually need OP for setup commands (`mct server exec "op <player>"`).
-- Use namespaced vanilla commands such as `minecraft:enchant` when plugins override command names.
-- Do not mutate a live player's `SelectedItem` NBT directly; use `/give`, plugin UI, or item entities.
-- Restart the server after replacing a plugin jar; never swap jars under a running server.
-- `latest.log` is recreated on every server start, so cursors from a previous run are stale; take a fresh one after restarting.
-- `mct screenshot` is slower than state queries; use explicit `--timeout` for busy scenes.
+- Clientes de teste usam contas offline. Todo servidor de entrada do ambiente de teste precisa de `online-mode=false`. Caso contrário, `server start` se recusa a iniciar.
+- Os jogadores de teste geralmente precisam de privilégios de operador (OP) para os comandos de preparação (`mct server exec "op <player>"`).
+- Quando plugins substituírem nomes de comandos, use comandos vanilla com namespace, como `minecraft:enchant`.
+- Não altere diretamente o NBT `SelectedItem` de um jogador ativo. Use `/give`, a interface do plugin ou entidades de item.
+- Reinicie o servidor depois de substituir o JAR de um plugin. Nunca troque JARs com o servidor em execução.
+- O servidor recria `latest.log` a cada inicialização, invalidando cursores da execução anterior. Obtenha um cursor novo após reiniciar.
+- O comando `mct screenshot` é mais lento que as consultas de estado. Em cenas movimentadas, defina `--timeout` explicitamente.
 
-## Reference
+## Referência
 
-Read `commands.md` for command tables and lower-level examples. Prefer `mct schema` over any written reference when they differ.
+Consulte `commands.md` para ver as tabelas de comandos e exemplos de baixo nível. Em caso de divergência com qualquer referência escrita, siga `mct schema`.

@@ -1,26 +1,26 @@
-# Running the examples
+# Como executar os exemplos
 
-All commands assume a fresh checkout and a terminal in its root. Review the relevant source and manifests before running anything. The example dependencies are optional and separate from Codex plugin installation.
+Use uma cópia nova e um terminal na raiz do repositório. Revise o código e os manifestos relevantes antes de executar. As dependências são opcionais e ficam separadas dos plugins.
 
-## Cache expiry
+## Expiração do cache
 
-Run `python -B -m unittest discover -s examples/cache -v`. The [reader](../examples/cache/cache_case.py) uses one lookup and a private sentinel so a stored None remains distinguishable from an expired key. The tests force eviction before and after the lookup. The .before file holds the deliberately faulty version.
+Execute `python -B -m unittest discover -s examples/cache -v`. O [leitor](../examples/cache/cache_case.py) usa uma única consulta e uma sentinela privada para distinguir um None armazenado de uma chave expirada. Os testes forçam a remoção antes e depois da consulta. O arquivo .before contém o defeito intencional.
 
-## JVM lab
+## Laboratório JVM
 
-The [runner](../examples/jvm/run.py) expects a full JDK, a Gradle distribution and the eight JARs listed in [dependencies.sha256](../examples/jvm/dependencies.sha256) in a Gradle cache or a flat directory. It verifies the hashes before using them. Supply those dependencies separately. The original smoke tests used Gradle 9.7.1 and JDKs 21 and 17. For example, in PowerShell with the three environment variables set to directories:
+O [executor](../examples/jvm/run.py) requer JDK completo, uma distribuição Gradle e os oito JARs de [dependencies.sha256](../examples/jvm/dependencies.sha256) no cache Gradle ou em uma pasta sem subpastas. Ele confere os hashes antes do uso. Forneça as dependências à parte. Os testes rápidos originais usaram Gradle 9.7.1 e JDKs 21 e 17. Em PowerShell, aponte as três variáveis para as pastas correspondentes e execute o comando abaixo.
 
 ```powershell
 python examples/jvm/run.py --jdk "$env:JAVA_HOME" --gradle "$env:GRADLE_HOME" --deps "$env:GLXV_JARS" --smoke-only
 ```
 
-Remove `--smoke-only` for the synthetic benchmark and profiling stages. Results belong to that workload and host. They cannot establish in-game performance.
+Remova `--smoke-only` para medir a carga sintética e coletar perfis. Os resultados descrevem essa carga e essa máquina. Não demonstram desempenho no jogo.
 
 ## Aurora
 
-[Remotion](../examples/motion/remotion/) uses a React composition. [HyperFrames](../examples/motion/hyperframes/) uses a browser seek event. Each adapter renders the same [procedural scene](../examples/motion/common/scene.mjs) on its own timeline. FFmpeg encodes the frames with an [original synthesized soundtrack](../examples/motion/common/sound.mjs).
+[Remotion](../examples/motion/remotion/) usa uma composição React. [HyperFrames](../examples/motion/hyperframes/) usa um evento de busca no navegador. Cada adaptador renderiza a mesma [cena procedural](../examples/motion/common/scene.mjs) em sua própria linha do tempo. O FFmpeg codifica os quadros com uma [trilha original sintetizada](../examples/motion/common/sound.mjs).
 
-The example locks were exercised with Node 26.4, npm 12, Windows x64, Chrome Headless Shell 158 with WebGL 2, and FFmpeg 8.1. The Remotion example explicitly pins the Windows x64 esbuild package. For other systems, review the platform dependencies before attempting to run it. Set `GLXV_CHROME` to an existing Chrome Headless Shell executable. Keep the common directory next to the two projects. Run either block independently from the repository root.
+Os arquivos de dependências foram testados com Node 26.4, npm 12, Windows x64, Chrome Headless Shell 158 com WebGL 2 e FFmpeg 8.1. O exemplo Remotion fixa o esbuild para Windows x64. Revise as dependências antes de usar outro sistema. Aponte `GLXV_CHROME` para o executável do Chrome Headless Shell. Preserve a pasta common junto dos projetos e o arquivo examples/locale.txt. Execute cada bloco separadamente a partir da raiz.
 
 ```sh
 cd examples/motion/remotion
@@ -34,11 +34,11 @@ npm ci --ignore-scripts --no-audit --no-fund
 node render.mjs
 ```
 
-Use a clean example folder because npm ci replaces its dependency tree. Allow at least 1 GB per take for temporary frames. Each adapter creates a separate directory under build. The optional [Remotion](https://github.com/openai/plugins/tree/main/plugins/remotion) and [HyperFrames](https://github.com/openai/plugins/tree/main/plugins/hyperframes) Codex plugins provide additional authoring guidance.
+Use uma pasta limpa porque npm ci substitui a árvore de dependências. Reserve ao menos 1 GB por tomada para quadros temporários. Cada adaptador cria uma pasta em build. Os plugins opcionais [Remotion](https://github.com/openai/plugins/tree/main/plugins/remotion) e [HyperFrames](https://github.com/openai/plugins/tree/main/plugins/hyperframes) oferecem orientação adicional.
 
-## Local creative tools
+## Ferramentas criativas locais
 
-- [Blender scene and export](../plugins/glxv-creative-studio/skills/blender-procedural/SKILL.md) uses the Python bundled with Blender. The example locates blender on PATH. You can supply another verified executable instead.
-- [Two Currents](../plugins/glxv-creative-studio/skills/procedural-art/SKILL.md) uses Python with PySide6 and NumPy. FFmpeg assembles the drawing sequence.
-- [Transcription](../plugins/glxv-creative-studio/skills/local-transcription/SKILL.md) requires a Python environment with Faster Whisper and local CTranslate2 model files. The [pinned hashes](../plugins/glxv-creative-studio/skills/local-transcription/references/requirements-win-py313.txt) describe the tested Windows CPython 3.13 wheels. Activate the environment first. Use the existing model cache or pass a trusted snapshot with `--model-dir`. The helper runs offline and does not download weights.
-- [Media QA](../plugins/glxv-creative-studio/skills/audiovisual-qa/scripts/scan.py) accepts a local file. Run `python plugins/glxv-creative-studio/skills/audiovisual-qa/scripts/scan.py clip.mp4`. Verify candidate events against the actual cut, especially intentional fades and holds.
+- [Cena e exportação no Blender](../plugins/glxv-creative-studio/skills/blender-procedural/SKILL.md) usa o Python do Blender. O exemplo procura blender no PATH. Também é possível indicar outro executável verificado.
+- [Two Currents](../plugins/glxv-creative-studio/skills/procedural-art/SKILL.md) usa Python com PySide6 e NumPy. O FFmpeg monta a sequência.
+- [Transcrição](../plugins/glxv-creative-studio/skills/local-transcription/SKILL.md) requer Faster Whisper e arquivos locais CTranslate2. Os [hashes fixados](../plugins/glxv-creative-studio/skills/local-transcription/references/requirements-win-py313.txt) identificam os pacotes testados no Windows com CPython 3.13. Ative o ambiente e use o cache ou indique um snapshot confiável com `--model-dir`. O auxiliar opera offline e não baixa pesos.
+- [Revisão de mídia](../plugins/glxv-creative-studio/skills/audiovisual-qa/scripts/scan.py) aceita um arquivo local. Execute `python plugins/glxv-creative-studio/skills/audiovisual-qa/scripts/scan.py clip.mp4`. Confira os eventos no corte, especialmente transições e pausas intencionais.

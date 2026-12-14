@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
 
 def inspect(path, expected):
     with ZipFile(path) as jar:
@@ -41,9 +43,9 @@ def inspect(path, expected):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=("Confira o manifesto principal e a classe de entrada de um agente Java sem executar o JAR." if _PT else __doc__))
     parser.add_argument("jar", type=Path)
-    parser.add_argument("--expect", help="expected binary name, e.g. net.example.Agent")
+    parser.add_argument("--expect", help=("nome binário esperado, como net.example.Agent" if _PT else "expected binary name, e.g. net.example.Agent"))
     args = parser.parse_args()
     try:
         print(json.dumps(inspect(args.jar, args.expect)))

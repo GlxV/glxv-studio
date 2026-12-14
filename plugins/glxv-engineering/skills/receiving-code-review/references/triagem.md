@@ -4,7 +4,7 @@ Identifique a revisão original e o trecho equivalente no estado atual. Classifi
 
 ## Três decisões
 
-**Compatibilidade.** O revisor sugere substituir uma função antiga por uma API exclusiva do JDK 21. A aplicação ainda distribui builds para Java 17. Confira os alvos efetivos do compilador e do runtime, incluindo variantes. Mantenha o contrato de 17 e avalie a correção por uma API disponível nas duas versões. Se só verificou a compilação para 17, informe que a execução segue pendente.
+**Compatibilidade.** O revisor sugere substituir uma função antiga por uma API exclusiva do JDK 21. A aplicação ainda distribui versões compiladas para Java 17. Confira os alvos efetivos do compilador e do ambiente de execução, incluindo variantes. Mantenha o contrato de 17 e avalie a correção por uma API disponível nas duas versões. Se só verificou a compilação para 17, informe que a execução segue pendente.
 
 **Escopo.** Uma sugestão pede persistência para um endpoint sem chamadas no repositório. Procure usos dinâmicos, plugins, documentação e clientes externos antes de concluir que pode removê-lo. Decisões de produto e expansão do escopo pertencem ao usuário. Corrija o defeito comprovado no contrato atual se possível.
 

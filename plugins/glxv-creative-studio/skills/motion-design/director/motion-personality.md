@@ -1,89 +1,89 @@
-# Motion Personality
+# Personalidade do movimento
 
-## Four Archetypes
+## Quatro arquétipos
 
-### Playful
+### Lúdica
 
-| Parameter | Value |
+| Parâmetro | Valor |
 |-----------|-------|
-| Duration | 150-300ms |
-| Easing | ease-out-back / bouncy springs |
-| Overshoot | 10-20% |
-| Paths | Arcs and curves, never straight |
-| Squash-stretch | Yes, on impacts |
+| Duração | 150-300ms |
+| Curva | ease-out-back / molas com bastante oscilação |
+| Ultrapassagem do alvo | 10-20% |
+| Trajetórias | Arcos e curvas, nunca retas |
+| Compressão e alongamento | Sim, nos impactos |
 
-Signature: bounce settle, squash-stretch on press, rotation wobble, bright color pops, varied stagger timing.
-Use for: children's apps, casual games, social media, celebrations, onboarding, creative tools.
+Assinatura — acomodação com saltos, compressão e alongamento ao pressionar, oscilação na rotação, toques de cores vivas e intervalos variados no escalonamento.
+Use em aplicativos infantis, jogos casuais, redes sociais, comemorações, apresentações iniciais e ferramentas criativas.
 
-### Premium / Luxury
+### Premium / Luxuosa
 
-| Parameter | Value |
+| Parâmetro | Valor |
 |-----------|-------|
-| Duration | 350-600ms |
-| Easing | cubic-bezier(0.4, 0, 0.2, 1) |
-| Overshoot | 0% |
-| Paths | Smooth curves, subtle parallax |
-| Squash-stretch | Never |
+| Duração | 350-600ms |
+| Curva | cubic-bezier(0.4, 0, 0.2, 1) |
+| Ultrapassagem do alvo | 0% |
+| Trajetórias | Curvas suaves, paralaxe sutil |
+| Compressão e alongamento | Nunca |
 
-Signature: slow fades, subtle scale (98%→100%), generous pauses, minimal properties (opacity+one), ultra-smooth.
-Use for: fashion, finance, luxury brands, premium SaaS, portfolios, editorial.
+Assinatura — transições lentas de opacidade, escala sutil (98%→100%), pausas generosas, mínimo de propriedades (opacidade + uma) e extrema suavidade.
+Use em moda, finanças, marcas de luxo, SaaS premium, portfólios e conteúdo editorial.
 
-### Corporate / Professional
+### Corporativa / Profissional
 
-| Parameter | Value |
+| Parâmetro | Valor |
 |-----------|-------|
-| Duration | 200-400ms |
-| Easing | cubic-bezier(0.2, 0, 0, 1) |
-| Overshoot | 0-3% |
-| Paths | Mostly straight, small arcs for emphasis |
-| Squash-stretch | No |
+| Duração | 200-400ms |
+| Curva | cubic-bezier(0.2, 0, 0, 1) |
+| Ultrapassagem do alvo | 0-3% |
+| Trajetórias | Predominantemente retas, pequenos arcos para dar ênfase |
+| Compressão e alongamento | Não |
 
-Signature: consistent timing, clear state transitions, functional motion, predictable patterns, uniform stagger.
-Use for: enterprise, dashboards, business tools, admin, healthcare, banking.
+Assinatura — ritmo consistente, transições claras de estado, movimento funcional, padrões previsíveis e escalonamento uniforme.
+Use em empresas, painéis, ferramentas de negócios, administração, saúde e serviços bancários.
 
-### Energetic / Dynamic
+### Enérgica / Dinâmica
 
-| Parameter | Value |
+| Parâmetro | Valor |
 |-----------|-------|
-| Duration | 100-250ms |
-| Easing | ease-out-expo / elastic |
-| Overshoot | 15-30% |
-| Paths | Dramatic arcs, large displacement, diagonal |
-| Squash-stretch | Yes, exaggerated |
+| Duração | 100-250ms |
+| Curva | ease-out-expo / elástica |
+| Ultrapassagem do alvo | 15-30% |
+| Trajetórias | Arcos dramáticos, grandes deslocamentos, diagonais |
+| Compressão e alongamento | Sim, com exagero |
 
-Signature: large scale changes (50-150%), fast color transitions, particle bursts, accelerating stagger, bold edge entrances.
-Use for: gaming, sports, music, events, marketing, fitness apps.
+Assinatura — grandes mudanças de escala (50-150%), transições rápidas de cor, explosões de partículas, escalonamento acelerado e entradas marcantes pelas bordas.
+Use em jogos, esportes, música, eventos, marketing e aplicativos de exercícios físicos.
 
-## Keyword Matching
+## Correspondência por palavras-chave
 
-| Keywords | Archetype |
+| Palavras-chave | Arquétipo |
 |----------|-----------|
-| fun, whimsical, bouncy, cute, friendly | Playful |
-| elegant, minimal, luxury, sophisticated | Premium |
-| clean, professional, business, dashboard | Corporate |
-| dynamic, energetic, bold, exciting | Energetic |
-| (unspecified) + UI | Corporate (default) |
-| (unspecified) + illustration | Playful (default) |
+| divertido, fantasioso, saltitante, fofo, amigável | Lúdica |
+| elegante, minimalista, luxuoso, sofisticado | Premium |
+| limpo, profissional, empresarial, painel | Corporativa |
+| dinâmico, enérgico, ousado, empolgante | Enérgica |
+| (sem especificação) + interface | Corporativa (padrão) |
+| (sem especificação) + ilustração | Lúdica (padrão) |
 
-## Brand Motion Identity
+## Identidade de movimento da marca
 
-Define three constants for recognizable motion:
+Defina três constantes para tornar o movimento reconhecível.
 
-### 1. Signature Easing (80% of animations)
-Playful: ease-out-back | Premium: (0.4,0,0.2,1) | Corporate: (0.2,0,0,1) | Energetic: ease-out-expo
+### 1. Curva característica (80% das animações)
+Lúdica — ease-out-back | Premium — (0.4,0,0.2,1) | Corporativa — (0.2,0,0,1) | Enérgica — ease-out-expo
 
-### 2. Duration Palette
+### 2. Conjunto de durações
 
-| Tier | Playful | Premium | Corporate | Energetic |
+| Faixa | Lúdica | Premium | Corporativa | Enérgica |
 |------|---------|---------|-----------|-----------|
-| Quick | 150ms | 350ms | 200ms | 100ms |
-| Standard | 250ms | 500ms | 300ms | 180ms |
-| Slow | 400ms | 800ms | 450ms | 300ms |
+| Rápida | 150ms | 350ms | 200ms | 100ms |
+| Padrão | 250ms | 500ms | 300ms | 180ms |
+| Lenta | 400ms | 800ms | 450ms | 300ms |
 
-### 3. Entrance Pattern
-Playful: bounce up from below | Premium: slow fade + scale 98%→100% | Corporate: slide right + opacity | Energetic: snap from edge + overshoot
+### 3. Padrão de entrada
+Lúdica — salto de baixo para cima | Premium — aparecimento gradual lento + escala 98%→100% | Corporativa — deslizamento para a direita + opacidade | Enérgica — entrada súbita pela borda + ultrapassagem do alvo
 
-## Mixing Archetypes
-- 90% primary archetype; specific moments can borrow another
-- Ease into personality shifts, don't snap
-- Example: corporate dashboard borrows Playful for success state only
+## Combinação de arquétipos
+- Use o arquétipo principal em 90% dos casos. Em momentos específicos, incorpore traços de outro
+- Faça mudanças graduais de personalidade, sem saltos
+- Exemplo — um painel corporativo incorpora a personalidade lúdica apenas no estado de sucesso

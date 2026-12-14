@@ -1,148 +1,148 @@
-# MC Pilot Command Reference
+# Referência de comandos do MC Pilot
 
-## Global Options
+## Opções globais
 
 ```
---human                   Human-readable output (default: JSON)
---project <dir>           Project root containing mct.json (default: nearest mct.json upward from cwd)
---profile <name>          Profile name (default: defaultProfile in mct.json)
---client <name>           Target client name (required when multiple clients are running)
+--human                   Saída legível para pessoas (padrão: JSON)
+--project <dir>           Raiz do projeto que contém mct.json (padrão: mct.json mais próximo ao subir a partir do diretório atual)
+--profile <name>          Nome do perfil (padrão: defaultProfile em mct.json)
+--client <name>           Nome do cliente de destino (obrigatório com vários clientes em execução)
 ```
 
-## Project Lifecycle
+## Ciclo de vida do projeto
 
-| Command | Description | Key Options |
+| Comando | Descrição | Opções principais |
 |---|---|---|
-| `init` | Create `mct.json`, `run/`, and add `run/` + `.mct/` to `.gitignore` | `--name <name>` |
-| `up` | Start backends, then proxy, then launch clients and wait until in-world | `--profile <name>`, `--eula`, `--server-only-ok`, `--skip-client-ready` |
-| `down` | Stop clients, proxy and servers for a profile | `--profile <name>` |
-| `use <profile>` | Set the default profile | |
-| `info` | Show current project and global state | |
-| `cache clean` | Reclaim disk: obsolete server-jar cache, client runtimes no client uses (dry run unless `--yes`) | `--clients-idle <30d>`, `--yes` |
+| `init` | Cria `mct.json` e `run/` e adiciona `run/` e `.mct/` a `.gitignore` | `--name <name>` |
+| `up` | Inicia os backends, depois o proxy e então os clientes, e aguarda a entrada no mundo | `--profile <name>`, `--eula`, `--server-only-ok`, `--skip-client-ready` |
+| `down` | Encerra os clientes, o proxy e os servidores de um perfil | `--profile <name>` |
+| `use <profile>` | Define o perfil padrão | |
+| `info` | Exibe o estado atual do projeto e o estado global | |
+| `cache clean` | Libera espaço em disco removendo o cache obsoleto de JARs de servidor e ambientes de execução que nenhum cliente usa (apenas simula sem `--yes`) | `--clients-idle <30d>`, `--yes` |
 
-## server — Run server directories
+## server — Execução de servidores a partir de diretórios
 
-A server is a directory holding a server jar: `run/<name>/` inside the project, or any path. mct does not download or configure servers; it starts, stops and talks to them.
+Um servidor é um diretório que contém um JAR de servidor. Pode ser `run/<name>/` dentro do projeto ou qualquer outro caminho. O mct inicia, encerra e se comunica com os servidores, mas não os baixa nem configura.
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `start [name]` | Check EULA / online-mode / port, start, and wait until reachable | `--eula`, `--no-wait`, `--timeout <s>` |
-| `stop [name]` | Console stop (saves worlds), kill if it hangs | |
-| `status [name]` | Running state, port, `logPath`, `logCursor`; no name lists every server under `run/` | |
-| `exec <command...>` | Run a console command; returns `output` (log lines it produced) and `cursor` | `--server <name>`, `--wait <s>` |
+| `start [name]` | Verifica o EULA, online-mode e a porta, inicia o servidor e aguarda até que esteja acessível | `--eula`, `--no-wait`, `--timeout <s>` |
+| `stop [name]` | Encerra pelo console (salva os mundos) e força o encerramento se travar | |
+| `status [name]` | Exibe o estado de execução, a porta, `logPath` e `logCursor`. Sem nome, lista todos os servidores em `run/` | |
+| `exec <command...>` | Executa um comando no console e retorna `output` (linhas de log geradas) e `cursor` | `--server <name>`, `--wait <s>` |
 
-`wait-log --grep <regex> [--server <name>] [--after <cursor>] [--timeout <s>]` waits for a server log line. With `--after` it also matches lines written before the call, so pass the `cursor` from `server exec` or `server status`. On timeout it fails with `TIMEOUT` and the last log lines.
+O comando `wait-log --grep <regex> [--server <name>] [--after <cursor>] [--timeout <s>]` aguarda uma linha no log do servidor. Com `--after`, também considera linhas gravadas antes da chamada. Por isso, passe o `cursor` de `server exec` ou `server status`. Se o tempo limite expirar, o comando falha com `TIMEOUT` e mostra as últimas linhas do log.
 
-Server name can be omitted if a profile is active (the profile's first backend).
+Com um perfil ativo, é possível omitir o nome do servidor. Nesse caso, o comando usa o primeiro backend do perfil.
 
-## client — Manage client instances
+## client — Gerenciamento de instâncias de cliente
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `create <name>` | Create a new client instance | `--version <ver>`, `--loader <fabric\|forge\|neoforge>`, `--ws-port`, `--account` |
-| `search` | Search available client version/loader combos | `--version <ver>` |
-| `launch [name]` | Launch a client instance | `--server <addr>`, `--account`, `--headless` |
-| `stop <name>` | Stop a client instance | |
-| `list` | List all client instances and status | |
-| `wait-ready [name]` | Wait until client WebSocket is connected and the player is in-world | `--timeout <seconds>`, `--no-world-check` |
-| `reconnect` | Reconnect the client to the server | `--address` |
-| `respawn` | Respawn the player after death (sends C2S respawn packet) | |
+| `create <name>` | Cria uma instância de cliente | `--version <ver>`, `--loader <fabric\|forge\|neoforge>`, `--ws-port`, `--account` |
+| `search` | Pesquisa combinações disponíveis de versão do cliente e loader | `--version <ver>` |
+| `launch [name]` | Inicia uma instância de cliente | `--server <addr>`, `--account`, `--headless` |
+| `stop <name>` | Encerra uma instância de cliente | |
+| `list` | Lista todas as instâncias de cliente e seus estados | |
+| `wait-ready [name]` | Aguarda a conexão do WebSocket do cliente e a entrada do jogador no mundo | `--timeout <seconds>`, `--no-world-check` |
+| `reconnect` | Reconecta o cliente ao servidor | `--address` |
+| `respawn` | Faz o jogador renascer após morrer (envia um pacote de renascimento C2S) | |
 
-Client name can be omitted if a profile is active (resolved from profile).
+Com um perfil ativo, é possível omitir o nome do cliente. Nesse caso, o comando obtém o nome a partir do perfil.
 
-`client respawn` is the reliable fallback when the DeathScreen auto-respawn mixin misses. Returns `{ requested, wasDead, wasOnDeathScreen }`.
+O comando `client respawn` é uma alternativa confiável quando o mixin de renascimento automático da DeathScreen não atua. Retorna `{ requested, wasDead, wasOnDeathScreen }`.
 
-## chat — Chat and server commands
+## chat — Chat e comandos do servidor
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `send <message>` | Send a chat message (always goes through the client) | |
-| `command <command>` | Execute a command. Defaults to auto-routing: real player context when available, server stdin when explicitly requested or needed. | `--via <auto\|server\|client>`, `--server <name>` |
-| `history` | Get chat history | `--last <n>` |
-| `wait` | Wait for a message matching a pattern | `--match <pattern>`, `--timeout <seconds>` |
-| `last` | Get the last chat message | |
+| `send <message>` | Envia uma mensagem de chat (sempre pelo cliente) | |
+| `command <command>` | Executa um comando. O roteamento automático padrão usa o contexto de um jogador real quando disponível e a entrada padrão do servidor quando necessário ou solicitado explicitamente. | `--via <auto\|server\|client>`, `--server <name>` |
+| `history` | Obtém o histórico do chat | `--last <n>` |
+| `wait` | Aguarda uma mensagem que corresponda a um padrão | `--match <pattern>`, `--timeout <seconds>` |
+| `last` | Obtém a última mensagem do chat | |
 
-`chat command` defaults to `--via auto`. In normal project usage it prefers a real player sender via the client, so player-scoped commands like `@s` and plugin commands that require player context work without extra flags. Pass `--via server` or use `server exec` when you explicitly need console semantics.
+Por padrão, `chat command` usa `--via auto`. No uso normal do projeto, dá preferência a um jogador real como remetente por meio do cliente. Assim, comandos com seletores como `@s` e comandos de plugins que exigem o contexto do jogador funcionam sem opções adicionais. Quando precisar explicitamente do comportamento do console, passe `--via server` ou use `server exec`.
 
-## move — Movement control
+## move — Controle de movimento
 
-| Subcommand | Description |
+| Subcomando | Descrição |
 |---|---|
-| `to <x> <y> <z>` | Move to coordinates (straight-line, times out 30s) |
-| `forward <blocks>` | Move forward |
-| `back <blocks>` | Move backward |
-| `left <blocks>` | Move left |
-| `right <blocks>` | Move right |
-| `jump` | Jump once |
-| `sneak <on\|off>` | Toggle sneaking |
-| `sprint <on\|off>` | Toggle sprinting |
+| `to <x> <y> <z>` | Move o jogador em linha reta até as coordenadas (limite de 30 s) |
+| `forward <blocks>` | Avança |
+| `back <blocks>` | Recua |
+| `left <blocks>` | Move para a esquerda |
+| `right <blocks>` | Move para a direita |
+| `jump` | Pula uma vez |
+| `sneak <on\|off>` | Ativa ou desativa o movimento agachado |
+| `sprint <on\|off>` | Ativa ou desativa a corrida |
 
-## look — Camera / view direction control
+## look — Controle da câmera e da direção do olhar
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `at <x> <y> <z>` | Look at coordinates | |
-| `entity` | Look at an entity | `--nearest`, `--type <type>` |
-| `set` | Set camera angle directly | `--yaw <deg>`, `--pitch <deg>` |
+| `at <x> <y> <z>` | Olha para as coordenadas | |
+| `entity` | Olha para uma entidade | `--nearest`, `--type <type>` |
+| `set` | Define diretamente o ângulo da câmera | `--yaw <deg>`, `--pitch <deg>` |
 
-## position — Position query
+## position — Consulta de posição
 
-| Subcommand | Description |
+| Subcomando | Descrição |
 |---|---|
-| `get` | Get current player position (x, y, z) |
+| `get` | Obtém a posição atual do jogador (x, y, z) |
 
-## rotation — View direction query
+## rotation — Consulta da direção do olhar
 
-| Subcommand | Description |
+| Subcomando | Descrição |
 |---|---|
-| `get` | Get current view direction (yaw, pitch) |
+| `get` | Obtém a direção atual do olhar (yaw, pitch) |
 
-## block — Block interaction
+## block — Interação com blocos
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `break <x> <y> <z>` | Break a block | |
-| `place <x> <y> <z>` | Place the held block | `--block <type>` |
-| `interact <x> <y> <z>` | Right-click a block (open chest, door, etc.) | |
-| `get <x> <y> <z>` | Query block info at coordinates | |
+| `break <x> <y> <z>` | Quebra um bloco | |
+| `place <x> <y> <z>` | Coloca o bloco que o jogador segura | `--block <type>` |
+| `interact <x> <y> <z>` | Clica com o botão direito em um bloco (abre baús, portas etc.) | |
+| `get <x> <y> <z>` | Consulta os dados do bloco nas coordenadas | |
 
-## entity — Entity interaction
+## entity — Interação com entidades
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `attack` | Attack an entity | `--nearest`, `--type <type>` |
-| `interact` | Right-click an entity | `--nearest`, `--type <type>` |
-| `mount` | Mount an entity | `--nearest`, `--type <type>` |
-| `list` | List nearby entities | `--type <type>`, `--radius <r>` |
-| `info` | Get detailed entity info | `--nearest`, `--type <type>` |
-| `dismount` | Dismount from vehicle | |
-| `steer` | Steer a mounted vehicle | flags combinable |
+| `attack` | Ataca uma entidade | `--nearest`, `--type <type>` |
+| `interact` | Clica com o botão direito em uma entidade | `--nearest`, `--type <type>` |
+| `mount` | Monta em uma entidade | `--nearest`, `--type <type>` |
+| `list` | Lista entidades próximas | `--type <type>`, `--radius <r>` |
+| `info` | Obtém informações detalhadas da entidade | `--nearest`, `--type <type>` |
+| `dismount` | Desmonta do veículo | |
+| `steer` | Conduz o veículo que o jogador está montando | opções combináveis |
 
-## inventory — Inventory and item operations
+## inventory — Operações com inventário e itens
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `get` | Get full inventory contents | |
-| `slot <slot>` | Get a specific slot | |
-| `held` | Get currently held item | |
-| `hotbar <slot>` | Switch active hotbar slot (0-8) | |
-| `drop` | Drop the held item | `--all` |
-| `use` | Use (right-click) the held item | |
-| `swap-hands` | Swap main hand and off-hand | |
+| `get` | Obtém todo o conteúdo do inventário | |
+| `slot <slot>` | Consulta um slot específico | |
+| `held` | Obtém o item que o jogador segura | |
+| `hotbar <slot>` | Troca o slot ativo da barra de acesso rápido (0–8) | |
+| `drop` | Larga o item que o jogador segura | `--all` |
+| `use` | Usa o item que o jogador segura (clique com o botão direito) | |
+| `swap-hands` | Troca os itens da mão principal e da mão secundária | |
 
-## gui — GUI / container interaction
+## gui — Interação com interfaces e contêineres
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `info` | Get current GUI info (title, type, slots) | |
-| `snapshot` | Get full GUI snapshot with all slot contents | |
-| `slot <slot>` | Get a specific GUI slot | |
-| `click <slot>` | Click a GUI slot | `--button <left\|right\|middle>`, `--shift` |
-| `drag` | Drag across GUI slots | |
-| `close` | Close the current GUI | |
-| `wait-open` | Wait for a GUI to open | `--timeout <seconds>` |
-| `wait-update` | Wait for the GUI to update | `--timeout <seconds>` |
-| `screenshot` | Screenshot the current GUI | `--output <path>` |
+| `info` | Obtém informações da interface atual (título, tipo, slots) | |
+| `snapshot` | Obtém o estado completo da interface com o conteúdo de todos os slots | |
+| `slot <slot>` | Consulta um slot específico da interface | |
+| `click <slot>` | Clica em um slot da interface | `--button <left\|right\|middle>`, `--shift` |
+| `drag` | Arrasta o cursor por vários slots da interface | |
+| `close` | Fecha a interface atual | |
+| `wait-open` | Aguarda a abertura de uma interface | `--timeout <seconds>` |
+| `wait-update` | Aguarda a atualização da interface | `--timeout <seconds>` |
+| `screenshot` | Faz uma captura de tela da interface atual | `--output <path>` |
 
 ## screenshot
 
@@ -150,37 +150,37 @@ Client name can be omitted if a profile is active (resolved from profile).
 mct screenshot --output <path>
 ```
 
-Take a screenshot and save to the specified path.
+Faz uma captura de tela e a salva no caminho especificado.
 
 ## screen
 
-| Subcommand | Description |
+| Subcomando | Descrição |
 |---|---|
-| `size` | Get screen dimensions |
+| `size` | Obtém as dimensões da tela |
 
-## hud — HUD element queries
+## hud — Consultas aos elementos do HUD
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `scoreboard` | Get sidebar scoreboard | |
-| `tab` | Get tab list (player list) | |
-| `bossbar` | Get boss bar(s) | |
-| `actionbar` | Get action bar text | |
-| `title` | Get current title/subtitle | |
-| `nametag` | Get a player's nametag info | `--player <name>` |
+| `scoreboard` | Obtém o placar lateral | |
+| `tab` | Obtém a lista de jogadores exibida com Tab | |
+| `bossbar` | Obtém as barras de chefe | |
+| `actionbar` | Obtém o texto da barra de ação | |
+| `title` | Obtém o título e o subtítulo atuais | |
+| `nametag` | Obtém informações da etiqueta de nome de um jogador | `--player <name>` |
 
-## status — Player status queries
+## status — Consultas ao estado do jogador
 
-| Subcommand | Description |
+| Subcomando | Descrição |
 |---|---|
-| `health` | Get health and hunger (includes `isDead`, `awaitingRespawn`, `onDeathScreen`, `deathCount`, `recentDeaths`) |
-| `effects` | Get active potion effects |
-| `experience` | Get XP level and progress |
-| `gamemode` | Get current game mode |
-| `world` | Get current world info |
-| `all` | Get all status at once |
+| `health` | Obtém vida e fome (inclui `isDead`, `awaitingRespawn`, `onDeathScreen`, `deathCount`, `recentDeaths`) |
+| `effects` | Obtém os efeitos de poção ativos |
+| `experience` | Obtém o nível e o progresso de XP |
+| `gamemode` | Obtém o modo de jogo atual |
+| `world` | Obtém informações do mundo atual |
+| `all` | Obtém todos os dados de estado de uma vez |
 
-`status health` response shape:
+Estrutura da resposta de `status health`:
 ```json
 {
   "health": 0.0, "maxHealth": 20.0, "food": 20, "saturation": 0.0, "absorption": 0.0,
@@ -189,76 +189,76 @@ Take a screenshot and save to the specified path.
   "recentDeaths": [{"timestamp": "...", "message": "...", "x": 0, "y": 0, "z": 0}]
 }
 ```
-Check `awaitingRespawn` to detect a stuck dead player — then call `mct client respawn`.
+Confira `awaitingRespawn` para detectar se um jogador ficou preso no estado de morte. Nesse caso, execute `mct client respawn`.
 
-## sign — Sign block operations
+## sign — Operações com placas
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `read <x> <y> <z>` | Read sign text | |
-| `edit <x> <y> <z>` | Edit sign text | `--lines <line1> <line2> <line3> <line4>` |
+| `read <x> <y> <z>` | Lê o texto da placa | |
+| `edit <x> <y> <z>` | Edita o texto da placa | `--lines <line1> <line2> <line3> <line4>` |
 
-## book — Book and quill operations
+## book — Operações com livro e pena
 
-Must hold a writable book.
+O jogador precisa estar segurando um livro em que possa escrever.
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `read` | Read book contents | |
-| `write` | Write book pages | `--pages <page1> <page2> ...` |
-| `sign` | Sign and close the book | `--title <title>` |
+| `read` | Lê o conteúdo do livro | |
+| `write` | Escreve páginas do livro | `--pages <page1> <page2> ...` |
+| `sign` | Assina e fecha o livro | `--title <title>` |
 
-## resourcepack — Resource pack operations
+## resourcepack — Operações com pacotes de recursos
 
-| Subcommand | Description |
+| Subcomando | Descrição |
 |---|---|
-| `status` | Get resource pack status |
-| `accept` | Accept pending resource pack |
-| `reject` | Reject pending resource pack |
+| `status` | Obtém o estado do pacote de recursos |
+| `accept` | Aceita o pacote de recursos pendente |
+| `reject` | Recusa o pacote de recursos pendente |
 
-## combat — Combat combo operations
+## combat — Sequências de ações de combate
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `kill` | Attack target until it dies | `--nearest`, `--type <type>` |
-| `engage` | Approach and attack once | `--nearest`, `--type <type>` |
-| `chase` | Chase target without attacking | `--nearest`, `--type <type>` |
-| `clear` | Kill all entities of type in radius | `--type <type>`, `--radius <r>` |
-| `pickup` | Pick up nearby dropped items | `--radius <r>` |
+| `kill` | Ataca o alvo até ele morrer | `--nearest`, `--type <type>` |
+| `engage` | Aproxima-se e ataca uma vez | `--nearest`, `--type <type>` |
+| `chase` | Persegue o alvo sem atacar | `--nearest`, `--type <type>` |
+| `clear` | Elimina todas as entidades do tipo indicado dentro do raio | `--type <type>`, `--radius <r>` |
+| `pickup` | Recolhe itens soltos nas proximidades | `--radius <r>` |
 
-## craft — Crafting table recipe
+## craft — Receita na bancada de trabalho
 
 ```
 mct craft --recipe '[[null,"diamond",null],[null,"stick",null],[null,"stick",null]]'
 ```
 
-Prerequisite: open crafting table with `block interact <x> <y> <z>`. Use a 3x3 row array for new automation. Auto-places materials, crafts, and moves result to inventory.
+Antes, abra a bancada de trabalho com `block interact <x> <y> <z>`. Em novas automações, use uma matriz 3×3 organizada por linhas. O comando posiciona os materiais, fabrica o item e move o resultado para o inventário automaticamente.
 
-## anvil — Anvil rename
+## anvil — Renomeação na bigorna
 
 ```
 mct anvil --slot <inventory-slot> --name "New Name"
 ```
 
-Prerequisite: open anvil with `block interact <x> <y> <z>`.
+Antes, abra a bigorna com `block interact <x> <y> <z>`.
 
-## enchant — Enchanting table
+## enchant — Mesa de encantamentos
 
 ```
 mct enchant --option <0|1|2>
 ```
 
-Prerequisite: open enchanting table with `block interact`. Place item and lapis manually via `gui click` first. Options: 0=top, 1=middle, 2=bottom.
+Antes, abra a mesa de encantamentos com `block interact`. Coloque manualmente o item e o lápis-lazúli usando `gui click` antes de encantar. A opção 0 corresponde à posição superior, 1 à central e 2 à inferior.
 
-## trade — Villager trading
+## trade — Trocas com aldeões
 
 ```
 mct trade --index <trade-index>
 ```
 
-Prerequisite: open trade GUI with `entity interact --nearest --type villager`. Use `gui snapshot` to inspect available trades.
+Antes, abra a interface de trocas com `entity interact --nearest --type villager`. Use `gui snapshot` para examinar as trocas disponíveis.
 
-## wait — Wait and synchronization
+## wait — Espera e sincronização
 
 ```
 mct wait <seconds>
@@ -268,38 +268,38 @@ mct wait --until-gui-open --timeout <seconds>
 mct wait --until-on-ground --timeout <seconds>
 ```
 
-## input — Raw mouse/keyboard input
+## input — Entrada direta de mouse e teclado
 
-| Subcommand | Description | Key Options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `click <x> <y>` | Click at screen coords | `--button <left\|right\|middle>` |
-| `double-click <x> <y>` | Double-click at screen coords | |
-| `mouse-move <x> <y>` | Move mouse to coords | |
-| `drag <fromX> <fromY> <toX> <toY>` | Mouse drag | `--button` |
-| `scroll <x> <y>` | Scroll at coords | `--delta <n>` |
-| `key` | Keyboard input | |
-| `type <text>` | Type text into focused field | |
-| `mouse-pos` | Get current mouse position | |
-| `keys-down` | Get currently held keys | |
+| `click <x> <y>` | Clica nas coordenadas da tela | `--button <left\|right\|middle>` |
+| `double-click <x> <y>` | Dá um clique duplo nas coordenadas da tela | |
+| `mouse-move <x> <y>` | Move o mouse até as coordenadas | |
+| `drag <fromX> <fromY> <toX> <toY>` | Realiza um arrasto com o mouse | `--button` |
+| `scroll <x> <y>` | Rola nas coordenadas | `--delta <n>` |
+| `key` | Envia uma entrada de teclado | |
+| `type <text>` | Digita texto no campo em foco | |
+| `mouse-pos` | Obtém a posição atual do mouse | |
+| `keys-down` | Obtém as teclas mantidas pressionadas | |
 
 
-## record — Native mod video recording
+## record — Gravação nativa de vídeo pelo mod
 
-All commands target the selected running client (`--client`, profile or default); no project or joined world is required. Default output is silent H.264 MP4 from native render-frame pixels, never OS capture.
+Todos os comandos atuam no cliente em execução selecionado por `--client`, pelo perfil ou pela seleção padrão. Não é necessário ter um projeto nem estar em um mundo. Por padrão, o mod gera um MP4 H.264 sem áudio a partir dos pixels nativos dos quadros renderizados. Nunca usa captura do sistema operacional.
 
-| Subcommand | Description | Key options |
+| Subcomando | Descrição | Opções principais |
 |---|---|---|
-| `start [name]` | Start a unique mod-owned recording | `--width 1920`, `--height 1080`, `--fps 30`, `--max-duration 1800`, `--timeout` |
-| `stop` | Stop and wait for encoder finalization | `--timeout` (at least 60s by default) |
-| `status` | Mod capability, encoder readiness, state and actual capture metrics | `--timeout` |
-| `list` | Finalized videos in the client's `gameDir/recordings` | `--timeout` |
-| `view <name>` | Verified local file URL or inaccessible-host-path guidance | `--probe` (existing ffprobe only) |
-| `doctor` | Check existing CLI-local FFmpeg identity and libx264; no installation | `--ffmpeg <executable>` |
+| `start [name]` | Inicia uma gravação exclusiva controlada pelo mod | `--width 1920`, `--height 1080`, `--fps 30`, `--max-duration 1800`, `--timeout` |
+| `stop` | Para a gravação e aguarda a finalização do codificador | `--timeout` (pelo menos 60 s por padrão) |
+| `status` | Exibe a capacidade do mod, a disponibilidade do codificador, o estado e as métricas reais de captura | `--timeout` |
+| `list` | Lista os vídeos finalizados em `gameDir/recordings` do cliente | `--timeout` |
+| `view <name>` | Fornece a URL verificada do arquivo local ou orientações se o caminho no host estiver inacessível | `--probe` (somente se o ffprobe já estiver disponível) |
+| `doctor` | Verifica a identidade do FFmpeg disponível no ambiente local da CLI e o suporte a libx264, sem instalar nada | `--ffmpeg <executable>` |
 
-Start width/height are native pixels and must match the framebuffer (even, 2–7680 × 2–4320, additionally bounded by frame memory). FPS is 1–120; duration is 1–7200 seconds. No output-path, backend, window-title, encoder-execute or audio command options exist. Names contain only ASCII letters/digits/underscore/hyphen, start with a letter/digit, have at most 80 characters, and cannot be Windows device names. No `.mp4` extension or directories.
+Ao iniciar a gravação, informe a largura e a altura em pixels nativos. Ambas devem coincidir com o framebuffer e ser pares, nos intervalos de 2–7680 × 2–4320, respeitando também o limite de memória dos quadros. A taxa pode variar de 1 a 120 fps e a duração de 1 a 7200 segundos. Não existem opções de comando para caminho de saída, backend, título da janela, execução do codificador ou áudio. Os nomes só podem conter letras e dígitos ASCII, sublinhado e hífen. Devem começar com letra ou dígito, ter no máximo 80 caracteres e não podem ser nomes de dispositivos do Windows. Não inclua a extensão `.mp4` nem diretórios.
 
-Configure explicit window size using `client create` or `client launch --width 1920 --height 1080`, and the encoder via `--record-ffmpeg /absolute/path/to/ffmpeg`. A create setting persists; launch flags are one-shot overrides. The launcher forwards `MCT_RECORD_FFMPEG` as `-Dmct.record.ffmpeg=...`; otherwise the mod uses its PATH. Restart the game after changing encoder configuration.
+Configure explicitamente o tamanho da janela com `client create` ou `client launch --width 1920 --height 1080` e o codificador com `--record-ffmpeg /absolute/path/to/ffmpeg`. As configurações de criação persistem. As opções de inicialização substituem os valores apenas nessa execução. O inicializador repassa `MCT_RECORD_FFMPEG` como `-Dmct.record.ffmpeg=...`. Na ausência dessa variável, o mod usa seu próprio PATH. Reinicie o jogo após alterar a configuração do codificador.
 
-The opt-in Minecraft 1.20.1 game-audio prototype is configured with the **game JVM argument** `-Dmct.record.audio=true` before game startup, not a `record` command flag. Use `client create/launch --no-mute` when audible game content is intended. It records the actual OpenAL game mix as AAC stereo 48 kHz, never microphone or system audio. Only Fabric 1.20.1 has current full-build/live audio validation; Forge/NeoForge 1.20.1 share the source but remain untested for this change. The earlier 27-variant silent-video validation predates the latest audio/hand changes. Requested unavailable audio fails; `audioCapture.enabled` means subscribed capture, while `audio` and `audioCapture.trackPresent` become true only after successful finalization. Inspect sample counts, errors and actual event correspondence; stream metadata cannot establish audible content, synchronization or speaker playback.
+Para ativar o protótipo opcional de áudio do jogo no Minecraft 1.20.1, defina o **argumento da JVM do jogo** `-Dmct.record.audio=true` antes da inicialização. Esse argumento não é uma opção do comando `record`. Use `client create/launch --no-mute` quando quiser som audível no jogo. O protótipo grava a mixagem OpenAL real do jogo em AAC estéreo a 48 kHz, nunca o microfone ou o áudio do sistema. Só o Fabric 1.20.1 tem validação atual de compilação completa e de áudio em execução real. Forge/NeoForge 1.20.1 compartilham o código, mas ainda não foram testados com essa alteração. A validação anterior de vídeo sem áudio em 27 variantes antecede as últimas alterações no áudio e na mão do jogador. Se o áudio solicitado estiver indisponível, a operação falha. O campo `audioCapture.enabled` indica que a captura está inscrita para receber áudio. Os campos `audio` e `audioCapture.trackPresent` só passam a ser verdadeiros após a finalização bem-sucedida. Examine as contagens de amostras, os erros e a correspondência com os eventos reais. Os metadados do fluxo não comprovam conteúdo audível, sincronização nem reprodução em alto-falantes.
 
-`record start` returning does not stop capture. Stop before cleanup and require `state=stopped`, `finalized=true` before reviewing `outputPath`. A CFR `fps=30` output may contain duplicate frames: use `capturedFps` (fresh framebuffer samples / elapsed seconds), `captured`, `encoded`, `duplicate`, `dropped`, `sourceWidth` and `sourceHeight` for truthful evidence. `rendererFps` is the game render-rate estimate, separate from `capturedFps` and requested CFR `fps`. Recording survives routine WebSocket disconnects. After ambiguous transport failure, read status instead of retrying start.
+A captura continua após o retorno de `record start`. Pare a gravação antes da limpeza e exija `state=stopped` e `finalized=true` antes de examinar `outputPath`. Uma saída com taxa de quadros constante (CFR) de `fps=30` pode conter quadros duplicados. Para relatar resultados fiéis, use `capturedFps` (novas amostras do framebuffer divididas pelos segundos decorridos), `captured`, `encoded`, `duplicate`, `dropped`, `sourceWidth` e `sourceHeight`. O campo `rendererFps` estima a taxa de renderização do jogo e é distinto de `capturedFps` e da taxa constante solicitada em `fps`. A gravação continua durante desconexões normais do WebSocket. Se uma falha de comunicação deixar o resultado incerto, consulte o estado antes de qualquer nova tentativa de iniciar a gravação.

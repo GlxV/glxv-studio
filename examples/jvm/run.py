@@ -12,6 +12,9 @@ import sys
 import tempfile
 from xml.etree import ElementTree
 
+_locale = Path(__file__).resolve().parent / "../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 HERE = Path(__file__).resolve().parent
 SKILLS = HERE.parents[1] / "plugins/glxv-engineering/skills"
 ROOT = HERE.parents[1]
@@ -157,14 +160,14 @@ def run(options):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--jdk", type=Path, required=True, help="full JDK home, tested with 21")
-    parser.add_argument("--gradle", type=Path, required=True, help="verified Gradle distribution directory")
-    parser.add_argument("--also", type=Path, action="append", default=[], help="extra Java home for smoke")
-    parser.add_argument("--deps", type=Path, help="flat directory containing all eight pinned JARs")
-    parser.add_argument("--cache", type=Path, default=Path.home() / ".gradle", help="read-only Gradle source")
+    parser = argparse.ArgumentParser(description=("Laboratório JVM offline. Compile em uma cópia nova, nunca na árvore de origem." if _PT else __doc__))
+    parser.add_argument("--jdk", type=Path, required=True, help=("diretório do JDK completo, testado com 21" if _PT else "full JDK home, tested with 21"))
+    parser.add_argument("--gradle", type=Path, required=True, help=("diretório da distribuição Gradle verificada" if _PT else "verified Gradle distribution directory"))
+    parser.add_argument("--also", type=Path, action="append", default=[], help=("JDK adicional para o teste rápido" if _PT else "extra Java home for smoke"))
+    parser.add_argument("--deps", type=Path, help=("diretório com os oito JARs fixados, sem subpastas" if _PT else "flat directory containing all eight pinned JARs"))
+    parser.add_argument("--cache", type=Path, default=Path.home() / ".gradle", help=("fonte Gradle somente para leitura" if _PT else "read-only Gradle source"))
     parser.add_argument("--forks", type=int, default=7, choices=range(1, 101), metavar="1..100")
-    parser.add_argument("--smoke-only", action="store_true", help="build and exercise the three agent modes only")
+    parser.add_argument("--smoke-only", action="store_true", help=("apenas compile e teste os três modos do agente" if _PT else "build and exercise the three agent modes only"))
     args = parser.parse_args()
     args.jdk, args.gradle = args.jdk.resolve(), args.gradle.resolve()
     args.also = [home.resolve() for home in args.also]

@@ -1,11 +1,13 @@
+[English](https://github.com/GlxV/glxv-studio/tree/en/plugins/glxv-creative-studio) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br/plugins/glxv-creative-studio)
+
 # GLXV Creative Studio
 
-Plan and build procedural art, Blender scenes and video. Verify media integrity, inspect timing and transcribe speech locally.
+Planeje e crie arte procedural, cenas no Blender e vídeos. Confira a integridade da mídia, revise o ritmo e transcreva falas localmente.
 
-Install from the [GLXV Studio marketplace](https://github.com/GlxV/glxv-studio#installation) and open a new Codex session.
+Instale pelo [marketplace](../../README.md#instalação) e abra uma nova sessão do Codex.
 
-    $glxv-creative-studio:blender-procedural Build a procedural Blender scene and check the exported GLB.
+    $glxv-creative-studio:blender-procedural Crie uma cena procedural no Blender e confira o GLB exportado.
 
-The [skills](skills/) directory contains instructions, references and task-specific helpers. Many instructions are in Brazilian Portuguese. Dependencies are installed separately according to the selected workflow. See the [requirements](https://github.com/GlxV/glxv-studio#requirements) before running scripts.
+Explore as [skills](skills/) e consulte os [requisitos](../../README.md#requisitos) opcionais.
 
-MIT. Includes material adapted from [LottieFiles Motion Design](licenses/LottieFiles-MIT.txt). See the [third-party notices](https://github.com/GlxV/glxv-studio/blob/v1.0.0/THIRD_PARTY_NOTICES.md).
+MIT · [LottieFiles Motion Design](licenses/LottieFiles-MIT.txt) · [Avisos de terceiros](../../THIRD_PARTY_NOTICES.md)

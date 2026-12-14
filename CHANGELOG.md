@@ -1,13 +1,16 @@
-# Changelog
+# Histórico de mudanças
+
+## [1.1.0](https://github.com/GlxV/glxv-studio/releases/tag/v1.1.0)
+
+- Escolha inglês ou português brasileiro para os mesmos dois plugins e 33 skills. O idioma do usuário orienta a resposta.
+- Esclarecemos a descoberta de skills, o esforço proporcional e a transferência de contexto. Ampliamos as referências para Unreal, Windows e Minecraft.
+- Incluímos validação dinâmica, comparação entre branches e CI leve em Windows e Linux. Cada plugin continua disponível separadamente.
+- O catálogo ganhou [um guia próprio](docs/skills.md). Atualizamos a instalação, a orientação sobre caminhos e os diagnósticos dos exemplos.
 
 ## [1.0.0](https://github.com/GlxV/glxv-studio/releases/tag/v1.0.0)
 
-Initial public release.
+Primeira versão pública. O GLXV Engineering reuniu 26 skills de planejamento, depuração, verificação, especialização, desempenho e continuidade. O GLXV Creative Studio reuniu sete de direção, arte procedural, Blender, movimento, mídia, transcrição offline e revisão audiovisual.
 
-- GLXV Engineering groups 26 skills for scoped planning, debugging, verification, specialist development, performance analysis and session handoff.
-- GLXV Creative Studio groups seven skills for art direction, procedural graphics, Blender, motion, media processing, offline transcription and audiovisual review.
-- The marketplace registers two independently installable plugins. Remotion and HyperFrames are optional integrations.
-- Included examples cover cache expiry, a Java instrumentation lab and two renderers for the same motion sequence.
-- Public packaging uses environment-resolved executable paths, portable manifests and English project documentation. Many skill bodies remain in Brazilian Portuguese.
+O marketplace permitia instalar os plugins separadamente, com integrações opcionais de Remotion e HyperFrames. Os exemplos incluíam expiração de cache, instrumentação Java e dois renderizadores para a mesma sequência. Os manifestos eram portáteis, com executáveis resolvidos pelo ambiente e documentação em inglês. Muitas skills ainda estavam em português.
 
-See [installation](README.md#installation), [compatibility](README.md#requirements) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Consulte [instalação](README.md#instalação), [requisitos](README.md#requisitos) e [avisos de terceiros](THIRD_PARTY_NOTICES.md).

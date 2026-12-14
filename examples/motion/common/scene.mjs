@@ -101,7 +101,7 @@ function sculpture() {
   surface.width = spec.width;
   surface.height = spec.height;
   const gl = surface.getContext('webgl2', {alpha: true, antialias: true});
-  if (!gl) throw Error('Aurora requer WebGL 2.');
+  if (!gl) throw Error('Aurora · WebGL 2');
   const program = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(type);

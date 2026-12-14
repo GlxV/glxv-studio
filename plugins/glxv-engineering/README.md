@@ -1,11 +1,13 @@
+[English](https://github.com/GlxV/glxv-studio/tree/en/plugins/glxv-engineering) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br/plugins/glxv-engineering)
+
 # GLXV Engineering
 
-Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.
+Fluxos de engenharia para depuração, revisão de código, análise de desempenho e validação em execução com Java, Minecraft, Windows e Unreal Engine.
 
-Install from the [GLXV Studio marketplace](https://github.com/GlxV/glxv-studio#installation) and open a new Codex session.
+Instale pelo [marketplace](../../README.md#instalação) e abra uma nova sessão do Codex.
 
-    $glxv-engineering:systematic-debugging Reproduce this intermittent failure and test the fix.
+    $glxv-engineering:systematic-debugging Reproduza esta falha intermitente e teste a correção.
 
-The [skills](skills/) directory contains instructions, references and task-specific helpers. Many instructions are in Brazilian Portuguese. Dependencies are installed separately according to the selected workflow. See the [requirements](https://github.com/GlxV/glxv-studio#requirements) before running scripts.
+Explore as [skills](skills/) e consulte os [requisitos](../../README.md#requisitos) opcionais.
 
-MIT. Includes material adapted from [Superpowers](licenses/Superpowers-NOTICE.md) and [MC Pilot](licenses/MC-Pilot-MIT.txt). See the [third-party notices](https://github.com/GlxV/glxv-studio/blob/v1.0.0/THIRD_PARTY_NOTICES.md).
+MIT · [Superpowers](licenses/Superpowers-NOTICE.md) e [MC Pilot](licenses/MC-Pilot-MIT.txt) · [Avisos de terceiros](../../THIRD_PARTY_NOTICES.md)

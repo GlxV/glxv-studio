@@ -1,4 +1,4 @@
-# Comparação local de mockups
+# Comparação local de protótipos visuais
 
 Use quando a escolha depender daquilo que o usuário verá, como densidade do HUD, hierarquia, diagrama ou posição de controles. Se já houver uma prévia adequada no ambiente, prefira-a. Para rascunhos novos, mantenha a mesma escala e conteúdo entre opções. Indique a diferença em discussão. Em uma decisão conceitual basta texto.
 

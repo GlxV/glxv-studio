@@ -2,6 +2,9 @@
 from pathlib import Path
 import argparse, json, math, re, subprocess, sys
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 def scan(file,minimum):
     if not math.isfinite(minimum) or minimum<=0:raise ValueError('minimum must be finite and positive')
     src=str(Path(file).resolve(strict=True))
@@ -23,7 +26,7 @@ def scan(file,minimum):
         if p.wait():raise ValueError('decode/filter failure, inspect FFmpeg stderr with -v error')
     return {'analyzed':sorted(types.intersection({'audio','video'})),'minimum_s':minimum,'events':events,'peak_dbfs':max(peaks,default=None),'near_full_scale':any(v>=-0.1 for v in peaks)}
 if __name__=='__main__':
-    a=argparse.ArgumentParser(description=__doc__);a.add_argument('file');a.add_argument('--minimum',type=float,default=.3)
+    a=argparse.ArgumentParser(description=("Detecte possíveis telas pretas, congelamentos, silêncios e picos nos primeiros fluxos de vídeo e áudio." if _PT else __doc__));a.add_argument('file');a.add_argument('--minimum',type=float,default=.3)
     opts=a.parse_args()
     try:print(json.dumps(scan(opts.file,opts.minimum),indent=2))
     except (OSError,ValueError,subprocess.SubprocessError) as e:print(str(e),file=sys.stderr);sys.exit(2)

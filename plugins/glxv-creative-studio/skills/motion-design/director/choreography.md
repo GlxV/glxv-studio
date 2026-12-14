@@ -1,93 +1,93 @@
-# Choreography
+# Coreografia
 
-## Coordinated Entry Rules
+## Regras de entrada coordenada
 
-### 1. Lead with the Hero
-- Hero gets largest displacement and most attention-grabbing easing
-- Supporting elements are subtler in every dimension
+### 1. Comece pelo protagonista
+- Dê ao protagonista o maior deslocamento e a curva de aceleração que mais chama a atenção
+- Mantenha os elementos de apoio mais sutis em todas as dimensões
 
-### 2. Spatial Origin Consistency
-All elements enter from same direction or shared origin. Mixed directions = chaos.
+### 2. Coerência da origem espacial
+Todos os elementos entram pela mesma direção ou partem de uma origem comum. Misturar direções gera caos.
 
-### 3. Counter-Motion
+### 3. Contramovimento
 
-| Hero Motion | Counter-Motion | Speed Ratio |
+| Movimento do protagonista | Contramovimento | Velocidade relativa |
 |-------------|---------------|-------------|
-| Enters left | Background shifts right | 20-30% |
-| Scales up | Shadow scales down | 10-20% |
-| Rotates CW | Ambient drifts CCW | 15-25% |
-| Lifts (Y up) | Shadow spreads + softens | 20-30% |
+| Entra pela esquerda | O fundo se desloca para a direita | 20-30% |
+| Aumenta de escala | A sombra diminui | 10-20% |
+| Gira no sentido horário | Os elementos do ambiente se movem no sentido anti-horário | 15-25% |
+| Sobe (Y para cima) | A sombra se espalha e suaviza | 20-30% |
 
-## Sequence Structure
+## Estrutura da sequência
 
-| Phase | Duration Share | What Happens |
+| Fase | Fração da duração | O que acontece |
 |-------|--------------|-------------|
-| Setup | 20-30% | Elements enter, scene establishes |
-| Action | 30-40% | Primary motion, hero moment |
-| Resolution | 30-40% | Settle, secondary reactions, breathing |
+| Preparação | 20-30% | Os elementos entram e a cena se estabelece |
+| Ação | 30-40% | Movimento principal e destaque do protagonista |
+| Resolução | 30-40% | Acomodação, reações secundárias e respiro |
 
-Leave 100-200ms stillness after resolution before new motion.
+Após a resolução, mantenha a cena imóvel por 100-200ms antes do próximo movimento.
 
-## The 1/3 Rules
+## Regras de 1/3
 
-**Distance**: No motion travels >1/3 screen without intermediate keyframe. Break with direction changes, speed variations, or arc adjustments.
+**Distância** — Nenhum movimento deve percorrer mais de 1/3 da tela sem um quadro-chave intermediário. Divida o percurso com mudanças de direção, variações de velocidade ou ajustes no arco.
 
-**Elements**: With 3+ animated elements, max 1/3 active simultaneously. Stagger so element 1 settles as element 3 starts.
+**Elementos** — Com 3+ elementos animados, mantenha no máximo 1/3 em movimento ativo ao mesmo tempo. Escalone os inícios para que o elemento 1 se acomode quando o elemento 3 começar.
 
-## Stagger Patterns
+## Padrões de escalonamento
 
-| Pattern | Description | Best For |
+| Padrão | Descrição | Melhor aplicação |
 |---------|------------|----------|
-| Sequential | Reading order | Lists, grids |
-| Center-out | Radiating from center | Hero content, ripples |
-| Random | Varied timing | Organic, particle-like |
-| Wave | Sine-based | Data bars, continuous |
-| Reverse | Bottom-to-top | Exits, backward nav |
+| Sequencial | Ordem de leitura | Listas, grades |
+| Do centro para fora | Irradiação a partir do centro | Conteúdo em destaque, ondulações |
+| Aleatório | Tempos variados | Efeitos orgânicos, semelhantes a partículas |
+| Onda | Baseado em senoide | Barras de dados, movimento contínuo |
+| Inverso | De baixo para cima | Saídas, navegação de volta |
 
-- All staggered elements use same easing family
-- Vary only start time, not curve
-- Optional: last element gets slight overshoot (punctuation)
+- Use a mesma família de curvas em todos os elementos escalonados
+- Varie apenas o instante de início e mantenha a curva
+- Como opção, deixe o último elemento ultrapassar ligeiramente o alvo para marcar o fim
 
-## Shared Motion Events
+## Eventos de movimento compartilhados
 
-When multiple elements react to one trigger:
-- All start within 50ms of each other
-- Can arrive at different times (staggered landing)
-- Same easing family; motion originates from trigger point
+Quando vários elementos reagem ao mesmo estímulo
+- Todos começam com no máximo 50ms de diferença entre si
+- Podem chegar em momentos diferentes (chegada escalonada)
+- Use a mesma família de curvas e inicie o movimento no ponto de acionamento
 
-## Attention Direction
+## Direcionamento da atenção
 
-| Technique | Implementation |
+| Técnica | Implementação |
 |-----------|---------------|
-| Leading motion | Animate target before context |
-| Following motion | Settle on focal point |
-| Ambient motion | Subtle continuous in periphery |
-| Pointing motion | Directional toward CTA |
+| Movimento que conduz | Anime o alvo antes do contexto |
+| Movimento que acompanha | Termine no ponto focal |
+| Movimento ambiente | Mantenha um movimento sutil e contínuo na periferia |
+| Movimento que aponta | Oriente o movimento para a chamada à ação (CTA) |
 
-### Depth Through Speed
+### Profundidade pela velocidade
 
-| Layer | Displacement | Speed |
+| Camada | Deslocamento | Velocidade |
 |-------|-------------|-------|
-| Foreground | 1.0x | Fastest |
-| Midground | 0.5x | Medium |
-| Background | 0.2x | Slowest |
+| Primeiro plano | 1.0x | Mais rápida |
+| Plano intermediário | 0.5x | Média |
+| Plano de fundo | 0.2x | Mais lenta |
 
-## Common Recipes
+## Receitas comuns
 
-### Dashboard Load
-1. Skeletons fade in (100ms)
-2. Hero metric (250ms, ease-out, 100ms delay)
-3. Supporting cards stagger (50ms between, 200ms each)
-4. Chart data draws in (300ms, starts with cards)
-5. Ambient pulse on primary metric
+### Carregamento de painel
+1. As estruturas provisórias aparecem gradualmente (100ms)
+2. Surge a métrica principal (250ms, ease-out, atraso de 100ms)
+3. Os cartões de apoio entram em sequência (50ms de intervalo, 200ms cada)
+4. Os dados do gráfico são traçados (300ms, começando junto com os cartões)
+5. Uma pulsação ambiente destaca a métrica principal
 
-### Modal Open
-1. Background dims (200ms)
-2. Modal scales 95%→100% + fades (300ms, 50ms delay)
-3. Content fades in (200ms, 100ms after modal)
-4. Close button last (150ms)
+### Abertura de modal
+1. O fundo escurece (200ms)
+2. O modal passa de 95%→100% de escala e aparece gradualmente (300ms, atraso de 50ms)
+3. O conteúdo aparece gradualmente (200ms, 100ms após o modal)
+4. O botão de fechar aparece por último (150ms)
 
-### List Update (item added)
-1. Existing items shift down (200ms, ease-in-out)
-2. New item fades+slides from top (250ms, ease-out, 50ms delay)
-3. Subtle scale overshoot on land (3-5%)
+### Atualização de lista (item adicionado)
+1. Os itens existentes descem (200ms, ease-in-out)
+2. O novo item desliza de cima e aparece gradualmente (250ms, ease-out, atraso de 50ms)
+3. A escala ultrapassa levemente o alvo na chegada (3-5%)
