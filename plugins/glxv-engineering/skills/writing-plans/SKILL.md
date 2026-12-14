@@ -1,14 +1,14 @@
 ---
 name: writing-plans
-description: Transforme requisitos já entendidos em um plano executável quando há dependências, risco, várias entregas ou pedido explícito de planejamento. Dispense em edições simples.
+description: Turn understood requirements into an actionable plan when there are dependencies, risks, multiple deliverables, or an explicit planning request. Skip simple edits.
 ---
 
-# Plano de implementação
+# Implementation plan
 
-Parta do pedido vigente e da especificação. Confira o checkout e os caminhos reais. Registre objetivo, limites, restrições globais exatas, premissas e evidência de conclusão. Se o pedido for só planejar, pare no plano.
+Start with the current request and specification. Check the checkout and actual paths. Record the goal, boundaries, exact global constraints, assumptions, and evidence of completion. If the request is for planning only, stop at the plan.
 
-Divida por resultados que possam ser testados e revisados separadamente. Junte configuração, código, testes e documentação à entrega que os exige. Para cada tarefa identifique dependências, responsável, arquivos, interfaces consumidas e produzidas, como testar e resultado esperado. Detalhe trechos delicados e a recuperação de falhas caras.
+Break the work into outcomes that can be tested and reviewed separately. Group configuration, code, tests, and documentation with the deliverable that needs them. For each task, identify dependencies, owner, files, interfaces used and provided, how to test, and the expected result. Spell out delicate steps and recovery from costly failures.
 
-Cruze requisitos com tarefas. Confira se assinaturas, versões e ordem são compatíveis entre produtores e consumidores. Resolva etapas impossíveis antes de executar. Distinga dependências obrigatórias de oportunidades de paralelismo.
+Map requirements to tasks. Check that signatures, versions, and ordering are compatible across producers and consumers. Resolve impossible steps before execution. Distinguish mandatory dependencies from opportunities for parallel work.
 
-Salve apenas quando útil ou solicitado, na convenção do projeto. Prefira execução direta se houver acoplamento. Para planos retomáveis, consulte o [exemplo com contratos e revisão](references/plano.md).
+Save the plan only when useful or requested, following project conventions. Prefer direct execution when tasks are coupled. For resumable plans, see the [example with contracts and review](references/plano.md).

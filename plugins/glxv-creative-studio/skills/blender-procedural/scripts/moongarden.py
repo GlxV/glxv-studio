@@ -8,20 +8,23 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 pi, sin, cos = math.pi, math.sin, math.cos
 tau = 2 * pi
 V = Vector
-parser = argparse.ArgumentParser(description=__doc__)
+parser = argparse.ArgumentParser(description=("Jardim lunar. Execute apenas em uma sessão descartável do Blender em segundo plano." if _PT else __doc__))
 parser.add_argument("--out", required=True, type=Path)
 parser.add_argument("--width", type=int, default=2160)
 parser.add_argument("--samples", type=int, default=64)
 parser.add_argument("--seed", type=int, default=218)
-parser.add_argument("--preview", action="store_true", help="Only write PNG")
+parser.add_argument("--preview", action="store_true", help=("Gerar apenas o PNG" if _PT else "Only write PNG"))
 args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
 if not bpy.app.background or bpy.data.filepath:
     raise RuntimeError("Use --background --factory-startup without opening a project")
 if not (240 <= args.width <= 8192 and 1 <= args.samples <= 4096):
-    parser.error("Use width 240..8192 and samples 1..4096")
+    parser.error(("Use largura de 240 a 8192 e de 1 a 4096 amostras" if _PT else "Use width 240..8192 and samples 1..4096"))
 rng = random.Random(args.seed)
 rand = rng.uniform
 pick = rng.choice

@@ -1,4 +1,4 @@
 interface:
   display_name: "Fala Reta"
-  short_description: "Tom direto, humano e sem enrolacao."
-  default_prompt: "Use $fala-reta to answer with a natural, direct, non-corporate tone and pragmatic judgment."
+  short_description: "Speak plainly, naturally, and to the point"
+  default_prompt: "Use $fala-reta to answer in my language with a natural, direct, non-corporate tone and pragmatic judgment."

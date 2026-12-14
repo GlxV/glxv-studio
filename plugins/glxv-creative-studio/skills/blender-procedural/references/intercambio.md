@@ -1,24 +1,24 @@
-# Exportação e reimportação
+# Export and reimport
 
-## Contrato de saída
+## Output requirements
 
-Use GLB autocontido para entrega em arquivo único ou glTF separado para inspecionar JSON e atualizar texturas individualmente. Em Blender, confira os parâmetros disponíveis no executável com `bpy.ops.export_scene.gltf.get_rna_type().properties.keys()`. Evite replicar opções entre versões sem essa checagem.
+Use a self-contained GLB for single-file delivery or separate glTF files to inspect JSON and update individual textures. In Blender, check the options available in the installed executable with `bpy.ops.export_scene.gltf.get_rna_type().properties.keys()`. Check before copying options across versions.
 
-Selecione explicitamente as partes do modelo. Inclua armature, ancestrais e animações necessárias. O exportador costuma cuidar da conversão de eixos. Teste uma referência assimétrica antes de girar a cena manualmente. Compare dimensões mundiais e pivô. Confirme o modo de interpolação, a unidade de tempo e a pose inicial no destino.
+Select the model parts explicitly. Include the armature, ancestors and required animations. The exporter usually handles axis conversion. Test an asymmetric reference before manually rotating the scene. Compare world-space dimensions and the pivot. Confirm interpolation mode, time unit and initial pose in the target application.
 
-Prefira saídas reconhecidas do Principled BSDF. Converta redes específicas do renderizador em texturas UV quando a aparência precisar sobreviver. Em mapas de dados, confira espaço de cor, canais de oclusão/rugosidade/metal e orientação da normal tangente. Inspecione costuras UV, transparência e faces vistas por trás. Composição, HDRI e luzes de área podem não acompanhar a exportação.
+Prefer Principled BSDF outputs the exporter recognizes. Bake renderer-specific networks into UV textures when you need to preserve appearance. For data maps, check color space, occlusion/roughness/metallic channels and tangent-space normal orientation. Inspect UV seams, transparency and back faces. Compositing, HDRI environments and area lights may not carry over.
 
-## Verificação em processo vazio
+## Verify in a clean process
 
-Na pasta da skill, usando as variáveis do [exemplo de render](cena.md), execute
+From the skill directory, use the variables from the [rendering example](cena.md) and run the following command.
 
 ```powershell
 & $bl @flags --python .\scripts\check_glb.py -- "$test\master\Tsukimi.glb" --min-meshes 14 --min-materials 27
-if ($LASTEXITCODE) { throw 'GLB não passou na reimportação' }
+if ($LASTEXITCODE) { throw 'GLB reimport failed' }
 ```
 
-O verificador destina-se a GLB 2.0 local confiável com um único buffer BIN, sem URI externa ou data URI. Ele confere comprimentos, intervalos de buffer, reimportação, coordenadas finitas e limites mínimos solicitados. Relata extensões, quantidade de objetos de malha, materiais, triângulos e dimensões. Ajuste os mínimos para outra cena. Uma saída `GLB_OK` não certifica o padrão inteiro nem testa o visualizador final.
+The checker is intended for trusted local GLB 2.0 files with a single BIN buffer and no external or data URIs. It checks lengths, buffer ranges, reimport, finite coordinates and the requested minimums. It reports extensions, mesh object count, materials, triangles and dimensions. Adjust the minimums for other scenes. A `GLB_OK` result neither certifies full compliance with the standard nor tests the final viewer.
 
-Se a geometria sumir, verifique seleção, instâncias, modificadores e visibilidade. Se a malha aparecer preta, teste com iluminação neutra, confira normais e suporte a extensões. Se houver excesso de triângulos, meça a malha avaliada e ajuste primeiro a seção de tubos, tesselação de perfis, bevel e objetos pequenos repetidos. Compare a silhueta no tamanho real.
+If geometry disappears, check selection, instances, modifiers and visibility. If the mesh appears black, test under neutral lighting and check normals and extension support. For excessive triangle counts, measure the evaluated mesh and start by adjusting tube cross sections, profile tessellation, bevels and small repeated objects. Compare the silhouette at actual size.
 
-Referências técnicas em [glTF 2.0 da Khronos](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) e no [exportador glTF do Blender](https://github.com/KhronosGroup/glTF-Blender-IO).
+See the [Khronos glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) and the [Blender glTF exporter](https://github.com/KhronosGroup/glTF-Blender-IO).

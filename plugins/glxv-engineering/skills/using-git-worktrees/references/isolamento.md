@@ -1,6 +1,6 @@
-# Identificar o checkout que receberá o trabalho
+# Identifying the checkout that will receive the work
 
-Execute no diretório alvo. Inspecione a saída e o código de cada comando antes de concluir. Evite depender do nome `.git`, que pode ser um arquivo.
+Run these commands in the target directory. Inspect each command's output and exit code before drawing conclusions. Avoid relying on the name `.git`, which may refer to a file.
 
 ```powershell
 git rev-parse --show-toplevel
@@ -12,26 +12,26 @@ git worktree list --porcelain
 git status --porcelain=v1 -uall
 ```
 
-Uma raiz de superprojeto indica contexto de submódulo. Decida qual repositório precisa de isolamento. Compare os caminhos absolutos e o registro de worktrees do repositório escolhido. Confirme o caminho físico, inclusive junctions, e a linha `branch` ou `detached`. HEAD destacado não diz quem criou o checkout. Repositório sem primeiro commit não tem uma base pronta. Worktrees compartilham referências e objetos, mas cada árvore tem seu índice. Arquivos locais não registrados não acompanham a nova árvore.
+A superproject root indicates a submodule context. Decide which repository needs isolation. Compare the absolute paths and the chosen repository's worktree registry. Confirm the physical path, including junctions, and the `branch` or `detached` line. A detached HEAD does not identify who created the checkout. A repository without an initial commit has no ready baseline. Worktrees share references and objects, but each has its own index. Uncommitted local files do not carry over to the new tree.
 
-## Criar somente quando necessário
+## Create only when necessary
 
-Respeite o método do host e registre o vínculo com a conversa quando exigido. Se o host determinar `git worktree add` e diretório próprio, essa regra orienta o destino. Se um diretório no repositório for permitido, verifique `git check-ignore -v -- .worktrees/exemplo/` na raiz, ajustando para o caminho real. Retorno 1 indica que não foi ignorado. Não altere a política de exclusão por conta própria.
+Follow the host's method and record the link to the conversation when required. If the host specifies `git worktree add` and a dedicated directory, follow that rule for the destination. If a directory inside the repository is allowed, check `git check-ignore -v -- .worktrees/exemplo/` at the root, substituting the actual path. Exit code 1 indicates the path was not ignored. Do not change ignore policy on your own.
 
-Exemplo PowerShell com variáveis previamente conferidas. `$repo` e `$destino` são caminhos absolutos, `$baseSha` é um hash completo e `$nova` é um nome de branch livre.
+This PowerShell example uses previously checked variables. `$repo` and `$destino` are absolute paths, `$baseSha` is a full hash, and `$nova` is an unused branch name.
 
 ```powershell
 git -C $repo check-ref-format --branch $nova
-if ($LASTEXITCODE -ne 0) { throw 'Nome inválido' }
-if (Test-Path -LiteralPath $destino) { throw 'Destino já existe' }
+if ($LASTEXITCODE -ne 0) { throw 'Invalid name' }
+if (Test-Path -LiteralPath $destino) { throw 'Destination already exists' }
 git -C $repo worktree add -b $nova $destino $baseSha
-if ($LASTEXITCODE -ne 0) { throw 'Confira o registro antes de tentar novamente' }
+if ($LASTEXITCODE -ne 0) { throw 'Check registration before retrying' }
 git -C $destino rev-parse HEAD
 git -C $repo worktree list --porcelain
 ```
 
-Antes de adicionar, confira também permissões, hooks e filtros do repositório. Para uma branch existente, use o nome disponível sem `-b`. Branch ocupada exige reutilizar o checkout correto ou escolher outra base autorizada. Se o isolamento for indispensável e estiver indisponível, preserve o diretório original.
+Before adding the worktree, also check repository permissions, hooks, and filters. For an existing branch, use the available name without `-b`. If the branch is already in use, reuse the correct checkout or choose another authorized base. If isolation is essential and unavailable, preserve the original directory.
 
-## Validar a base
+## Validate the baseline
 
-Confira lockfiles, toolchain e wrapper do projeto. Execute o teste de referência no diretório novo com os mesmos parâmetros da comparação prevista. Um cache de build, porta, arquivo de configuração do usuário ou mundo de jogo compartilhado pode invalidar o isolamento. Redirecione os recursos da tarefa para cópias próprias quando autorizado. Registre origem, caminho, branch, SHA inicial e resultado para facilitar a recuperação.
+Check the project's lockfiles, toolchain, and wrapper. Run the baseline test in the new directory with the same parameters as the planned comparison. A shared build cache, port, user configuration file, or game world can invalidate isolation. Redirect task resources to dedicated copies when authorized. Record the source, path, branch, starting SHA, and result to facilitate recovery.

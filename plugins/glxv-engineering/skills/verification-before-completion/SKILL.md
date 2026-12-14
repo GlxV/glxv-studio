@@ -1,16 +1,16 @@
 ---
 name: verification-before-completion
-description: Confira a evidência antes de afirmar que algo foi corrigido, passou nos testes, está pronto para integração ou foi entregue. Use a menor verificação que sustente a alegação.
+description: Check the evidence before claiming something was fixed, passed tests, is ready for integration, or was delivered. Use the smallest check that supports the claim.
 ---
 
-# O que a evidência permite afirmar
+# What the evidence supports
 
-Ligue cada promessa à observação que a comprova. Verifique a versão e o ambiente corretos. Execute a checagem relevante no estado final. Reaproveite somente evidência rastreável que continue válida para os mesmos arquivos, dependências, entradas e condições.
+Link each promise to the observation that proves it. Verify the correct version and environment. Run the relevant check on the final state. Reuse only traceable evidence that remains valid for the same files, dependencies, inputs, and conditions.
 
-Confira término, código de saída, contagens, omissões e artefatos. Para uma correção, repita o cenário original. Para trabalho delegado, inspecione o diff e valide o conjunto integrado. Quando a promessa envolve interface, execução ou desempenho, observe o sistema correspondente.
+Check completion, exit code, counts, omissions, and artifacts. For a fix, repeat the original scenario. For delegated work, inspect the diff and validate the integrated result. When the promise involves a UI, runtime behavior, or performance, observe the corresponding system.
 
-Se a prova falhar ou faltar, investigue o que for possível e restrinja o relato ao resultado observado. Por exemplo, “O pacote compilou. A inicialização na GPU alvo ainda não foi testada.”
+If evidence is missing or the check fails, investigate what you can and limit the report to the observed result. For example, “The package compiled. Startup on the target GPU remains untested.”
 
-Separe suporte individual de interoperabilidade. Estabeleça uma linha de base por ambiente. Só teste a combinação cruzada quando fizer parte do contrato e registre os dois lados. Dois testes isolados aprovados deixam a interação em aberto.
+Distinguish individual support from interoperability. Establish a baseline for each environment. Test the combination only when it is part of the contract and record both sides. Two passing isolated tests leave the interaction unresolved.
 
-Para relatórios ambíguos, consulte [evidências, filtros e falsos verdes](references/evidencias.md).
+For ambiguous reports, see [evidence, filters, and false passes](references/evidencias.md).

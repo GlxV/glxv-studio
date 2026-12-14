@@ -1,4 +1,4 @@
 interface:
-  display_name: "Encerrar trabalho em uma branch"
-  short_description: "Confira a entrega e as opções de integração"
-  default_prompt: "Use $finishing-a-development-branch — Verifique a branch e as opções de integração sem publicar."
+  display_name: "Finish work on a branch"
+  short_description: "Check the deliverable and integration options"
+  default_prompt: "Use $finishing-a-development-branch — Verify the branch and integration options without publishing."

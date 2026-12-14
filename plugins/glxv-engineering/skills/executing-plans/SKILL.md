@@ -1,14 +1,14 @@
 ---
 name: executing-plans
-description: Execute ou retome diretamente um plano existente com verificações por etapa, especialmente quando tarefas dependem entre si. Para criar o plano, use outra abordagem.
+description: Execute or resume an existing plan directly with step-by-step checks, especially when tasks depend on one another. Use a different approach to create a plan.
 ---
 
-# Execução direta de um plano
+# Direct plan execution
 
-Leia o plano completo e a especificação referida. Confronte-os com o pedido atual, o checkout, as mudanças locais e os pré-requisitos reais. Confirme evidências anteriores antes de pular tarefas. Preserve mudanças concorrentes.
+Read the entire plan and the referenced specification. Check them against the current request, checkout, local changes, and actual prerequisites. Confirm previous evidence before skipping tasks. Preserve concurrent changes.
 
-Execute em lotes coerentes, respeitando dependências. Acompanhe em andamento, verificado ou bloqueado. Ao fim de cada lote, rode a verificação prevista e compare com o resultado esperado. Adapte passos obsoletos com justificativa.
+Work in coherent batches that respect dependencies. Track work as in progress, verified, or blocked. At the end of each batch, run the planned check and compare the result with expectations. Explain any adjustments to outdated steps.
 
-Se uma verificação falhar, isole a causa e suspenda só as etapas afetadas. Continue o trabalho independente. Reavalie o plano quando a premissa mudar. Não repita a mesma tentativa sem nova informação.
+If a check fails, isolate the cause and pause only the affected steps. Continue independent work. Reassess the plan when an assumption changes. Do not repeat the same attempt without new information.
 
-Confira a integração final e indique o que falta. Ações Git seguem a autorização vigente. Veja [retomada e falhas de execução](references/retomada.md) para planos desatualizados ou interrompidos.
+Check final integration and identify remaining work. Git actions must stay within the current authorization. For outdated or interrupted plans, see [resuming work and handling execution failures](references/retomada.md).

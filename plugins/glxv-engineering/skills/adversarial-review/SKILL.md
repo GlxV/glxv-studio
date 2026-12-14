@@ -1,14 +1,14 @@
 ---
 name: adversarial-review
-description: "Procure regressões, concorrência, perdas de dados e falsos positivos em implementações ou testes com risco concreto."
+description: "Look for regressions, concurrency issues, data loss, and false positives in implementations or tests with concrete risks."
 ---
 
-# Revisão adversarial
+# Adversarial Review
 
-Reconstrua o contrato pelo chamador e pelos dados persistidos. Tente refutá-lo com entrada de limite, cancelamento, interleaving ou falha parcial plausível. Siga aquisição e liberação de recursos nas saídas excepcionais. Confira se permissões, logs e dados ficam limitados ao necessário.
+Reconstruct the contract from the caller and persisted data. Try to disprove it with boundary input, cancellation, an interleaving of operations, or a plausible partial failure. Trace resource acquisition and release on exceptional exits. Check that permissions, logs, and data are limited to what is necessary.
 
-Para cada achado informe impacto, precondição, caminho e linha, evidência reproduzível e como verificar a correção. Separe risco não reproduzido. Quando houver autorização e independência útil, entregue ao revisor contrato e diff sem sua conclusão. Reproduza antes de aceitar. Sem achados, explicite cobertura e risco residual.
+For each finding, report impact, preconditions, file path and line, reproducible evidence, and how to verify the fix. Report unreproduced risks separately. When authorized and an independent review would help, give the reviewer the contract and diff without your conclusion. Reproduce findings before accepting them. If there are no findings, state coverage and residual risk.
 
-[Matriz de falhas e eficácia dos testes](references/field.md)
+[Failure matrix and test effectiveness](references/field.md)
 
-**Exemplo** — Revise o exportador concorrente e demonstre se uma falha parcial pode substituir o último arquivo válido.
+**Example** — Review the concurrent exporter and show whether a partial failure can overwrite the last valid file.

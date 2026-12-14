@@ -1,8 +1,8 @@
-# Cena e render
+# Scene setup and rendering
 
-## Executar a miniatura em PowerShell
+## Run the miniature scene in Windows PowerShell
 
-A partir da pasta da skill, use um Blender 4.5 LTS já verificado. Ajuste `$bl` ao ambiente. Os caminhos de saída são relativos ao diretório de trabalho. Escolha diretórios novos, fora da instalação da skill.
+Start in the skill directory with a verified installation of Blender 4.5 LTS. Adjust `$bl` for your environment. Relative output paths resolve from the working directory. Choose new directories outside the skill installation.
 
 ```powershell
 $bl = (Get-Command blender -CommandType Application -ErrorAction Stop).Source
@@ -11,24 +11,24 @@ $flags = @('-b','--factory-startup','--disable-autoexec','--offline-mode','--pyt
 $scene = (Resolve-Path '.\scripts\moongarden.py').Path
 $test = Join-Path $env:TEMP ('moon-' + [guid]::NewGuid())
 & $bl @flags --python $scene -- --out "$test\preview" --width 720 --samples 6 --preview
-if ($LASTEXITCODE) { throw 'Falha ao renderizar prévia' }
+if ($LASTEXITCODE) { throw 'Preview render failed' }
 ```
 
-Depois de inspecionar enquadramento e luz, use a mesma seed nas duas passagens.
+After checking the framing and lighting, use the same seed for both passes.
 
 ```powershell
 & $bl @flags --python $scene -- --out "$test\master" --width 2160 --samples 64 --seed 218
-if ($LASTEXITCODE) { throw 'Verifique o primeiro erro do Blender' }
+if ($LASTEXITCODE) { throw 'Check the first Blender error' }
 ```
 
-`--` separa os argumentos do script. Defina `--python-exit-code` antes de `--python` para que a exceção chegue ao processo chamador. `--disable-autoexec` restringe automatismos do arquivo aberto. O código passado explicitamente ainda é executado. Falhas depois da exportação podem deixar uma entrega parcial. Confira os três arquivos e execute de novo em uma pasta nova se necessário.
+`--` separates the script arguments from Blender options. Set `--python-exit-code` before `--python` so the calling process receives an error on exception. `--disable-autoexec` restricts automatic execution in the file you open. Code you explicitly supply still runs. Failures after export may leave a partial deliverable. Check all three files and rerun in a new directory if necessary.
 
-## Construção que admite revisão
+## Build for revision
 
-- Fixe a escala e o recorte da câmera antes de subdividir. Em projeção ortográfica, ajuste `ortho_scale` e a direção do olhar. Em perspectiva, afaste ou aproxime a câmera para mudar as relações entre planos, depois ajuste a lente para reenquadrar. Em resolução reduzida, procure contornos que se tocam acidentalmente.
-- Para sólidos repetidos, componha posições e índices em lotes com `mesh.from_pydata` e um objeto por conjunto editável. Para repetição interativa, use Geometry Nodes. Exponha densidade, escala e seed com `node_group.interface.new_socket`. Ligue pontos a `Instance on Points`, varie rotação e escala por ID estável, realize instâncias apenas quando o consumidor precisar de malha explícita. Verifique se o domínio do atributo sobrevive à conversão.
-- Ao varrer um perfil por uma curva, transporte o eixo anterior projetando-o no plano normal à nova tangente. Trate trechos de comprimento zero e inversões antes de calcular o produto vetorial. Inspecione normais, vértices duplicados e a costura em curvas fechadas. No exemplo, `Part` separa conjuntos e `tube` atende trechos regulares.
-- Para valores RGB de paleta, converta sRGB para linear antes de preencher os sockets de cor. Reserve dados sem transformação de cor para máscaras, normais e rugosidade. Combine uma fonte ampla para ler volumes com uma luz de recorte. Verifique altas luzes e material escuro sob o mesmo gerenciamento de cor. Uma emissão pequena pode precisar de uma luz local para iluminar o entorno.
-- Se a prévia estiver escura, confira câmera ativa, visibilidade, escala das luzes e exposição antes de aumentar amostras. Em reflexos ruidosos, teste a área das fontes, rugosidade e denoise com um recorte. Compare a composição ligada e desligada. Para desempenho, separe preparação da geometria, render, denoise e gravação. Grave a versão e o dispositivo medidos.
+- Set the scale and camera framing before subdividing. For orthographic projection, adjust `ortho_scale` and the viewing direction. For perspective, move the camera closer or farther away to change the relationship between depth planes, then adjust the lens to reframe. Look for unintended tangencies at reduced resolution.
+- For repeated solids, batch positions and indices with `mesh.from_pydata` and use one object per editable group. For interactive repetition, use Geometry Nodes. Expose density, scale and seed with `node_group.interface.new_socket`. Connect points to `Instance on Points`, vary rotation and scale by stable ID and realize instances only when the receiving application needs explicit geometry. Check that conversion preserves the attribute domain.
+- When sweeping a profile along a curve, transport the previous axis by projecting it onto the plane perpendicular to the new tangent. Handle zero-length segments and reversals before computing the cross product. Inspect normals, duplicate vertices and the seam on closed curves. In the example, `Part` separates groups and `tube` handles regular segments.
+- Convert palette RGB values from sRGB to linear before assigning them to color sockets. Use non-color data for masks, normals and roughness. Combine a broad source that reveals volume with a rim light. Check highlights and dark materials under the same color management settings. A small emitter may need a local light to illuminate its surroundings.
+- If the preview is dark, check the active camera, visibility, light scale and exposure before raising the sample count. For noisy reflections, test light source area, roughness and denoising on a crop. Compare results with compositing on and off. To measure performance, time geometry preparation, rendering, denoising and writing separately. Record the version and device used.
 
-O exemplo usa Cycles em CPU, composição com brilho e uma câmera ortográfica. Alterar `--seed` varia distribuição de flores, pedras e partículas. Para outra direção de arte, adapte uma cópia das funções de construção, dos materiais e da câmera.
+The example uses Cycles on the CPU, a composited glow and an orthographic camera. Changing `--seed` varies the distribution of flowers, stones and particles. To explore a different art direction, adapt a copy of the construction functions, materials and camera.

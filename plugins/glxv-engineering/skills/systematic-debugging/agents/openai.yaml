@@ -1,4 +1,4 @@
 interface:
-  display_name: "Diagnóstico orientado por evidências"
-  short_description: "Reproduza falhas e isole a primeira divergência"
-  default_prompt: "Use $systematic-debugging — Descubra por que o cache falha de forma intermitente."
+  display_name: "Evidence-based debugging"
+  short_description: "Reproduce failures and isolate the first divergence"
+  default_prompt: "Use $systematic-debugging — Find out why the cache fails intermittently."

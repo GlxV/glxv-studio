@@ -1,14 +1,14 @@
 ---
 name: context-handoff
-description: "Transfira um trabalho inacabado entre sessões, agentes ou modelos com evidências e um ponto de retomada verificável."
+description: "Transfer unfinished work between sessions, agents, or models with evidence and a verifiable point from which to resume."
 ---
 
-# Continuidade entre sessões
+# Session Handoff
 
-Registre o menor estado que permita repetir a próxima decisão. Preserve restrições do usuário, trabalho prévio alheio, alternativas rejeitadas com motivo e o que ainda está incerto. Diferencie resultado observado de intenção. Aponte para arquivos em vez de duplicar código. Evite dados sensíveis e registros privados.
+Record the minimum state needed to reproduce the next decision. Preserve user constraints, others' prior work, rejected alternatives and reasons, and remaining uncertainties. Distinguish observed results from intentions. Point to files instead of duplicating code. Avoid sensitive data and private records.
 
-Na retomada, compare checkout, revisão, alterações locais e hashes do material essencial. Não perca alterações não rastreadas. Se divergirem, reconcilie antes de executar comandos antigos. Para um checkpoint portátil de arquivos selecionados, use [checkpoint.py](scripts/checkpoint.py) no diretório do projeto.
+When resuming, compare the checkout, revision, local changes, and hashes of essential material. Preserve untracked changes. Reconcile discrepancies before running old commands. For a portable checkpoint of selected files, use [checkpoint.py](scripts/checkpoint.py) in the project directory.
 
-[Formato e recuperação de um checkpoint](references/field.md)
+[Checkpoint format and recovery](references/field.md)
 
-**Exemplo** — Prepare uma retomada do bug de áudio com a revisão testada e o próximo experimento.
+**Example** — Prepare a handoff for the audio bug with the tested revision and next experiment.

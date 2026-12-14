@@ -1,18 +1,18 @@
-# Prova mínima e lacunas frequentes
+# Minimum evidence and common gaps
 
-| Alegação | Evidência relevante | Lacuna comum |
+| Claim | Relevant evidence | Common gap |
 | --- | --- | --- |
-| Build gerado | Comando concluído e artefato esperado da revisão atual | arquivo de uma execução anterior |
-| Teste protege a regressão | mesma entrada falha pelo motivo certo e passa na correção | teste filtrado, desativado ou sem asserção útil |
-| Integração funciona | caminho entre os componentes reais e resultado persistido | um mock absorveu o efeito relevante |
-| Aplicativo utilizável | versão executada, fluxo real e estado final observado | processo vivo sem fluxo validado |
-| Compatível | matriz de versões e cenários efetivamente exercitados | uma única combinação extrapolada |
-| Mais rápido | mesma carga e condições, repetições, dispersão e métrica | impressão visual ou média isolada |
-| Pronto para integrar | diff completo, critérios atendidos e verificações da combinação pretendida | base avançou após os testes |
+| Build produced | Completed command and expected artifact from the current revision | file from an earlier run |
+| Test guards against regression | same input fails for the right reason and passes after the fix | test filtered out, disabled, or lacking a useful assertion |
+| Integration works | path through the real components and persisted result | a mock absorbed the relevant side effect |
+| Application usable | version run, real workflow, and observed final state | process alive with no validated workflow |
+| Compatible | matrix of versions and scenarios actually exercised | extrapolation from one combination |
+| Faster | same workload and conditions, repeated runs, dispersion, and metric | visual impression or a single average |
+| Ready to integrate | complete diff, criteria met, and checks on the intended combination | base advanced after testing |
 
-## Captura no PowerShell
+## Capturing output in PowerShell
 
-Com um projeto de teste Python já revisado e `$log` apontando para um arquivo novo autorizado, separe a execução do filtro de saída.
+With a previously reviewed Python test project and `$log` pointing to a new authorized file, separate execution from output filtering.
 
 ```powershell
 python -m unittest discover -s tests *> $log
@@ -21,8 +21,8 @@ Get-Content -LiteralPath $log -Tail 30
 Select-String -LiteralPath $log -Pattern 'FAILED|ERROR|skipped|Ran [0-9]+ tests'
 ```
 
-Confirme que o comando realmente iniciou. Guarde o código logo após o processo nativo. Consulte o relatório completo ao encontrar falhas, contagens incompatíveis ou saída truncada. O código zero pode acompanhar zero testes encontrados. Um processo ainda rodando não tem veredito final. Remova dados sensíveis dos trechos compartilhados.
+Confirm the command actually started. Save the exit code immediately after the native process exits. Consult the full report if you find failures, inconsistent counts, or truncated output. A zero exit code can accompany zero discovered tests. A running process has no final verdict yet. Remove sensitive data from shared excerpts.
 
-## Fechar uma entrega parcial
+## Closing out a partial delivery
 
-Relacione requisito, revisão, comando ou observação e limite. Exemplo hipotético “Na cópia local, 18 testes executados, 17 passaram e 1 foi ignorado por falta de GPU. O pacote novo abriu. A reprodução do crash em tela cheia continua pendente.” Se o pacote for substituído, repita a verificação que dependia dele.
+Link the requirement, revision, command or observation, and limitation. A hypothetical example might read “On the local copy, 18 tests ran, 17 passed, and 1 was skipped because no GPU was available. The new package opened. Reproducing the full-screen crash remains pending.” If the package is replaced, repeat the check that depended on it.

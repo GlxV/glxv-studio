@@ -1,8 +1,8 @@
-# Movimento, deformação e simulação
+# Motion, deformation and simulation
 
-## Diagnosticar um contato que escorrega
+## Diagnose sliding contact
 
-Defina o intervalo em que a pata ou sola deveria permanecer fixa. Avalie o mesmo marco anatômico em coordenadas de mundo, incluindo constraints, parentes e movimento do objeto armature. Um exemplo de leitura para um osso cuja extremidade marca o contato é
+Define the interval during which the paw or sole should stay planted. Evaluate the same anatomical landmark in world space, accounting for constraints, parent transforms and motion of the armature object. This example samples a bone whose tip marks the contact point.
 
 ```python
 def sample_contact(scene, rig, bone, frames):
@@ -17,16 +17,16 @@ def sample_contact(scene, rig, bone, frames):
         scene.frame_set(original[0], subframe=original[1])
 ```
 
-Consuma o gerador até o fim ou feche-o. Se a superfície se move, transforme o ponto pela inversa da matriz do apoio em cada quadro. Compare deslocamento tangencial e separação normal. Se o pé gira sobre a ponta, meça a ponta durante essa fase. Para pesos e deformadores, amostre vértices avaliados com topologia estável e libere qualquer `to_mesh()` com `to_mesh_clear()`.
+Exhaust the generator or close it. If the surface moves, transform the point by the inverse of the support object's matrix at each frame. Compare tangential displacement and separation along the normal. If the foot pivots on the toe, measure the toe during that phase. To assess weights and deformers, sample evaluated vertices with stable topology and release each `to_mesh()` result with `to_mesh_clear()`.
 
-## Criar o movimento
+## Create the motion
 
-Oriente os eixos e o roll em pose de repouso antes de distribuir pesos. Separe controles e ossos deformadores. Para uma perna, teste extensão quase total, flexão profunda e troca de apoio. Um alvo de polo fora do plano pretendido pode inverter o joelho. Inspecione pesos normalizados em ombros, quadris e outras dobras durante a ação.
+Set bone axes and roll in the rest pose before assigning weights. Separate controls from deform bones. For a leg, test near-full extension, deep flexion and weight transfer. A pole target outside the intended plane can flip the knee. Inspect normalized weights at the shoulders, hips and other bends during the action.
 
-Para animar por script, defina FPS e `fps_base`, use `frame_set` e grave os canais relevantes com `keyframe_insert`. Mantenha continuidade de sinal entre quaternions. Curvas com tangentes automáticas podem ultrapassar um limite mecânico. Em um ciclo, compare posição e velocidade na emenda e evite codificar duas vezes o mesmo instante.
+For scripted animation, set FPS and `fps_base`, use `frame_set` and key the relevant channels with `keyframe_insert`. Maintain sign continuity between quaternions. Curves with automatic tangents can overshoot a mechanical limit. For a loop, compare position and velocity at the seam and avoid encoding the same instant twice.
 
-## Simular sem perder o estado
+## Simulate while preserving state
 
-Isole cada bake por versão da cena, seed e faixa. Ajuste escala, colisores, espessura e passos por quadro com um trecho curto que inclua a colisão mais rápida. Atravessamento pode exigir mais subpassos ou um colisor mais espesso. Comece a avaliação no início do cache, inclua margem de estabilização e respeite dependências entre quadros. Só paralelize trechos independentes ou já congelados.
+Isolate each bake by scene version, seed and frame range. Tune scale, colliders, thickness and steps per frame on a short segment that includes the fastest collision. Tunneling may require more substeps or a thicker collider. Start evaluation at the beginning of the cache, allow time for settling and respect dependencies between frames. Parallelize only independent or already baked segments.
 
-Reabra uma cópia e renderize o primeiro, um intermediário e o último quadro. Verifique contatos, saltos e arquivos externos. Para exportar, transforme restrições e IK em chaves avaliadas quando necessário. Uma simulação com topologia variável pode exigir Alembic ou sequência renderizada. Combine o formato com o destino antes de assumir compatibilidade em glTF.
+Reopen a copy and render the first, a middle and the last frame. Check contacts, sudden jumps and external files. For export, bake constraints and IK into evaluated keyframes as needed. A simulation with changing topology may require Alembic or a rendered sequence. Agree on a format with the recipient before assuming glTF compatibility.

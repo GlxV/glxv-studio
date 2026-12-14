@@ -1,13 +1,13 @@
-# Como revisar uma proposta antes de implementá-la
+# How to review a proposal before implementation
 
-Defina o caminho normal e um contraexemplo que exponha uma decisão. Se a resposta mudar dependendo da equipe, versão ou ambiente, explicite o limite. Prefira o padrão do projeto quando atender ao pedido. Evite redesenhar componentes vizinhos por conveniência.
+Define the normal path and a counterexample that reveals a design choice. If the answer depends on the team, version, or environment, make that boundary explicit. Prefer the project's established approach when it meets the request. Avoid redesigning neighboring components for convenience.
 
-## Exemplo de decisão
+## Example decision
 
-Uma fila de exportação deve sobreviver ao reinício? A versão em memória atende a prévias descartáveis e simplifica o cancelamento. Persistir a fila recupera trabalhos longos, mas exige identificar versões do arquivo de origem e lidar com saídas parciais. Se a continuidade for requisito, recomende persistir o identificador da entrada, os parâmetros e a última etapa confirmada. Ao reabrir, valide a entrada antes de retomar. Teste com encerramento entre escrita e publicação do arquivo. A saída anterior deve continuar íntegra.
+Should an export queue survive a restart? An in-memory queue works for disposable previews and simplifies cancellation. Persisting the queue lets you recover long-running jobs but requires tracking source file versions and handling partial output. If continuity is required, recommend storing the input identifier, parameters, and last confirmed step. On reopening, validate the input before resuming. Test by stopping the process between writing and publishing the file. The previous output must remain intact.
 
-## Especificação para outra pessoa
+## Writing a specification for someone else
 
-Quando persistir, siga a convenção do repositório. Registre objetivo, exclusões, opção escolhida e alternativa descartada com a premissa que mudaria a decisão. Para cada componente indique dono do estado, contrato público, dependência, falha e recuperação observável. Identifique consumidores de contratos alterados. Divida projetos maiores em entregas que possam ser demonstradas isoladamente.
+When saving the specification, follow repository conventions. Record the goal, exclusions, chosen option, rejected alternative, and the assumption that would change the decision. For each component, identify who owns the state, the public contract, dependencies, failure modes, and observable recovery behavior. Identify consumers of changed contracts. Split larger projects into deliverables that can be demonstrated independently.
 
-Para revisar, tente implementar mentalmente a partir do texto. Aponte a seção e a consequência de cada lacuna. Procure requisitos contraditórios, termos sem medida, funções sem consumidor e comportamentos de erro indefinidos. Vincule cada critério a uma observação. Leve à decisão apenas ambiguidades que possam mudar o resultado. Um plano separado só agrega valor se houver dependências ou riscos de execução.
+To review the specification, try walking through the implementation using only the text. Cite the section and consequence of each gap. Look for conflicting requirements, unmeasurable terms, functions with no consumers, and undefined error behavior. Tie each criterion to an observation. Escalate only ambiguities that could change the outcome. A separate plan adds value only when there are dependencies or execution risks.

@@ -1,8 +1,8 @@
-# Matriz de falhas e eficácia dos testes
+# Failure matrix and test effectiveness
 
 
-- Estado concorrente — force ordem A lê, B invalida, A publica. Use barreiras com timeout e capture ordem observada. Um lock só no escritor pode deixar leitores com duas versões.
-- Durabilidade — simule falha no arquivo temporário entre flush e substituição. O último resultado válido deve sobreviver. Confira caminhos de recuperação, repetição e espaço livre.
-- Ciclo de vida — repita abrir, cancelar, reabrir. Compare threads, handles, listeners, referências e uso estabilizado após aquecimento. Pico isolado de RAM não comprova vazamento.
-- Teste verde suspeito — em cópia isolada introduza a falha conhecida. Verifique se a asserção falha pela causa certa, incluindo tarefas puladas, mocks que repetem a implementação, callbacks atrasados e exceções engolidas. Remova a mutação e confirme o estado do original.
-- Confiança — rastreie validação de caminhos, redaction e privilégios. Use casos sintéticos locais para conferir rejeição e ausência de efeitos colaterais.
+- Concurrent state — force the sequence where A reads, B invalidates, and A publishes. Use barriers with timeouts and capture the observed order. A lock held only by the writer may expose readers to two versions.
+- Durability — simulate a temporary file failure between flushing and replacement. The last valid result must survive. Check recovery paths, retries, and free space.
+- Lifecycle — repeat the open, cancel, and reopen sequence. Compare threads, handles, listeners, references, and steady-state usage after warmup. An isolated RAM spike cannot establish a leak.
+- Suspicious passing test — introduce the known fault in an isolated copy. Check that the assertion fails for the right reason. Look for skipped tasks, mocks that mirror the implementation, late callbacks, and swallowed exceptions. Remove the mutation and confirm the state of the original.
+- Trust — trace path validation, redaction, and privileges. Use local synthetic cases to verify rejection and absence of side effects.

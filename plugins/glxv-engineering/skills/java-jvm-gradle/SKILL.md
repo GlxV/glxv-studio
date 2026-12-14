@@ -1,16 +1,16 @@
 ---
 name: java-jvm-gradle
-description: Diagnosticar e implementar builds, empacotamento, compatibilidade de JDKs, dependências ou concorrência em Java com Gradle ou Maven. Use para falhas de compilação, testes, execução e classpath. Edições triviais de texto em Java dispensam esta skill.
+description: "Implement and troubleshoot Java builds, packaging, JDK compatibility, dependencies, or concurrency with Gradle or Maven. Use for compilation, test, runtime, and classpath failures. Skip this skill for trivial text edits in Java."
 ---
 
-# Java, JVM e Gradle
+# Java, JVM, and Gradle
 
-Localize a primeira etapa que diverge do esperado. Ao reproduzir um erro, guarde a tarefa, a primeira causa útil e a versão do artefato que realmente falhou. Confira a origem de wrappers, plugins e scripts antes de executar um build desconhecido, inclusive offline.
+Locate the first step that diverges from expectations. When reproducing an error, record the task, the first useful cause, and the version of the artifact that actually failed. Check the origins of wrappers, plugins, and scripts before running an unfamiliar build, even offline.
 
-- Para divergências entre IDE, CI e terminal, separe o JDK que executa o build, o compilador, o alvo de `--release` e a JVM dos testes ou da aplicação. Escolha o ajuste de menor alcance. Veja [toolchains e dependências](references/build.md).
-- Se o teste passa e o pacote falha, examine o JAR final e a ordem do classpath. `python -B scripts/jar_audit.py --release 17 app.jar lib.jar` lê cabeçalhos sem carregar classes. Código 1 indica conflitos ou versões suspeitas e 2 indica entrada inválida. Veja [empacotamento e concorrência](references/runtime.md).
-- Para travamentos ou resultados intermitentes, procure a relação de sincronização ausente ou a espera circular. Preserve o cenário concorrente na regressão.
+- For discrepancies between the IDE, CI, and terminal, distinguish the JDK running the build, the compiler, the `--release` target, and the test or application JVM. Choose the narrowest adjustment. See [toolchains and dependencies](references/build.md).
+- If tests pass but the package fails, examine the final JAR and classpath order. `python -B scripts/jar_audit.py --release 17 app.jar lib.jar` reads headers without loading classes. Exit code 1 indicates conflicts or suspicious versions and 2 indicates invalid input. See [packaging and concurrency](references/runtime.md).
+- For hangs or intermittent results, look for missing synchronization or a circular wait. Preserve the concurrent scenario in the regression test.
 
-Confirme o conserto com a menor reprodução e, quando o erro ocorrer no pacote, execute esse pacote na JVM afetada. Identifique tarefas em cache, testes ignorados e versões ainda sem execução. Uma mudança de toolchain pode mascarar dependência incompatível.
+Confirm the fix with the smallest reproduction. If the error occurs in the package, run that package on the affected JVM. Identify cached tasks, skipped tests, and versions that remain untested. A toolchain change can mask an incompatible dependency.
 
-**Exemplo** · “O build usa Java 21 e preciso distribuir para Java 17.” Verifique as APIs e dependências acessíveis ao alvo 17, compile com `--release 17` e teste a distribuição no Java 17.
+**Example** · “The build uses Java 21 and I need to ship for Java 17.” Check the APIs and dependencies available to the Java 17 target, compile with `--release 17`, and test the distribution on Java 17.

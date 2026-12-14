@@ -1,4 +1,4 @@
 interface:
-  display_name: "Mods Unreal Engine"
-  short_description: "Isole falhas de mods UE4 e UE5 em cópias de teste"
-  default_prompt: "Use $unreal-engine-modding — Isole a causa de um crash após respawn que só aparece com dois mods Lua ativos."
+  display_name: "Unreal Engine mods"
+  short_description: "Isolate UE4 and UE5 mod failures in test copies"
+  default_prompt: "Use $unreal-engine-modding — Isolate a crash after respawn that occurs only with two Lua mods enabled."

@@ -1,14 +1,14 @@
 ---
 name: audiovisual-qa
-description: "Localize defeitos visuais e sonoros com timestamps, valide integridade e diferencie inspeção amostral de reprodução contínua."
+description: "Pinpoint visual and audio defects with timestamps, verify integrity and distinguish spot checks from continuous playback."
 ---
 
-# Inspeção audiovisual
+# Audiovisual QA
 
-Defina entrega, FPS pretendido e eventos sincronizáveis. Se a sessão realmente aceitar vídeo com áudio, use o arquivo compatível. Caso contrário, combine decodificação local, análise temporal e amostras densas perto dos eventos. Declare se viu frames, ouviu trechos ou assistiu ao fluxo completo. A identificação do modelo não comprova acesso ao vídeo.
+Define the deliverable, intended frame rate and events you can use to check sync. If the session actually supports video with audio, use a compatible file. Otherwise, combine local decoding, temporal analysis and dense sampling around events. State whether you inspected frames, listened to excerpts or watched the entire stream. The model identifier alone cannot establish video access.
 
-Execute [scan.py](scripts/scan.py) para triagem de preto, congelamento, silêncio e clipping digital candidato no primeiro par de streams. Compare alertas com pausas intencionais e movimento esperado. Registre tempo, evidência, gravidade, possível causa e correção. Se couber no pedido, renderize de novo e repita tanto o trecho quanto a validação final.
+Run [scan.py](scripts/scan.py) to screen the first video and audio streams for black frames, freezes, silence and possible digital clipping. Compare alerts with intentional pauses and expected motion. Record the time, evidence, severity, possible cause and fix. If the request allows, render again and repeat both the segment check and final validation.
 
-[Inspeção temporal e limites dos detectores](references/field.md)
+[Temporal inspection and detector limitations](references/field.md)
 
-**Exemplo** — Investigue um congelamento no meio da animação e áudio que termina antes do vídeo.
+**Example** — Investigate a freeze midway through the animation and audio that ends before the video.

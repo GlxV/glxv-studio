@@ -1,26 +1,26 @@
-# Camadas, tempo e validação
+# Layers, timing and validation
 
-## Reproduzir em Windows
+## Reproduce the example on Windows
 
-Na pasta da skill, use Python com NumPy e PySide6 6.10 ou superior. A API [QPainterPath](https://doc.qt.io/qt-6/qpainterpath.html) ganhou `trimmed` e `setCachingEnabled` em 6.10. O exemplo usa QImage em memória, sem abrir janelas. Para vídeo, localize uma distribuição confiável de FFmpeg com libx264 e FFprobe.
+From the skill directory, use Python with NumPy and PySide6 6.10 or later. The [QPainterPath](https://doc.qt.io/qt-6/qpainterpath.html) API gained `trimmed` and `setCachingEnabled` in 6.10. The example uses QImage in memory without opening windows. For video, locate a trusted FFmpeg build with libx264 and FFprobe.
 
 ```powershell
 python -B -c "import numpy, PySide6; print(numpy.__version__,PySide6.__version__)"
 Get-Command ffmpeg,ffprobe
 $job = Join-Path $env:TEMP ('carpas-' + [guid]::NewGuid())
 python -B .\scripts\koi.py --out "$job\preview" --width 800 --still-only
-if ($LASTEXITCODE) { throw 'Prévia incompleta' }
+if ($LASTEXITCODE) { throw 'Incomplete preview' }
 python -B .\scripts\koi.py --out "$job\master" --width 2400 --video-width 1440 --fps 24 --seed 334
-if ($LASTEXITCODE) { throw 'Exportação incompleta' }
+if ($LASTEXITCODE) { throw 'Incomplete export' }
 python -B .\scripts\check_replay.py "$job\master\Duas-correntes.mp4" --seed 334
-if ($LASTEXITCODE) { throw 'O vídeo divergiu da reprodução' }
+if ($LASTEXITCODE) { throw 'Video differs from replay' }
 ```
 
-O caminho do executável também pode ser informado com `--ffmpeg` e, na validação, `--ffprobe`. Para testar rápido, use vídeo de largura 400 a 8 fps. Em proporção 4:5, largura múltipla de 8 mantém as duas dimensões pares. Use destinos novos. Havendo falha na codificação, o SVG e o PNG já gravados podem ser examinados separadamente.
+You can also supply executable paths with `--ffmpeg` and, during validation, `--ffprobe`. For a quick test, use a video 400 pixels wide at 8 fps. At a 4:5 aspect ratio, a width divisible by 8 keeps both dimensions even. Use fresh destinations. If encoding fails, you can inspect the previously saved SVG and PNG separately.
 
-## Adaptar o registro de desenho
+## Adapt the drawing log
 
-Em uma cópia de trabalho junto de `drawbook.py`, este fragmento cria um estudo vetorial mínimo. O traço de construção permanece acessível no grupo oculto.
+In a working copy alongside `drawbook.py`, this snippet creates a minimal vector study. The construction stroke remains accessible in the hidden group.
 
 ```python
 from drawbook import Book, curve, oval
@@ -34,14 +34,14 @@ book.add(oval(300, 300, 20), "#FFECD2")
 book.svg("estudo.svg")
 ```
 
-`Book.add` recebe trajetória, preenchimento, tinta, espessura, opacidade, recorte e peso de tempo. Preenchimento pode ser uma cor ou `(x1,y1,x2,y2,cor1,cor2,...)`. O peso `cost` redistribui o tempo dentro de uma camada. Use rascunho, uma ou mais camadas de contorno com `trace=True` e depois uma camada normal para levantar as guias. Reserve nomes únicos válidos como IDs de SVG e destinos livres para o código de baixo nível.
+`Book.add` accepts a path, fill, ink, thickness, opacity, clipping path and timing weight. The fill can be a color or `(x1,y1,x2,y2,cor1,cor2,...)`. The `cost` weight redistributes time within a layer. Use a draft layer, one or more outline layers with `trace=True` and then a regular layer to remove the guides. Reserve unique names valid as SVG IDs and unused output paths for the low-level code.
 
-Em `Book.frames`, linhas crescem segundo o comprimento percorrido, manchas entram como operações inteiras, e o quadro final fica visível por 1,75 s. Distribua o tempo onde o espectador precisa entender uma decisão. Se uma mancha surge depressa demais, divida-a em pinceladas orientadas pela forma. Um recorte que desliza sobre uma arte pronta deve ser descrito como revelação. Para documentar uma sessão humana, preserve o registro real e seus tempos.
+In `Book.frames`, lines grow according to the distance traveled, fills appear as whole operations and the final frame stays visible for 1.75 s. Allocate time where viewers need to understand a decision. If a fill appears too quickly, split it into strokes that follow the form. Describe a moving mask over finished artwork as a reveal. To document a human drawing session, preserve the actual recording and its timing.
 
-## Interpretar a prova
+## Interpret the evidence
 
-O gerador compara o último quadro bruto com o redesenho das camadas permanentes na mesma resolução. O PNG recebe granulação de impressão separada. O SVG contém vetores e recortes, e o vídeo usa o desenho limpo para evitar cintilação.
+The generator compares the last raw frame with a redraw of the permanent layers at the same resolution. The PNG receives a separate print grain effect. The SVG contains vectors and clipping paths, and the video uses the clean drawing to prevent flicker.
 
-`check_replay.py` regenera o exemplo com a seed indicada, decodifica o MP4 como BGRA e compara os canais de cor numa grade móvel de 5 × 5, amostrando 1 pixel por célula em cada quadro. Testa resolução, formato, quantidade de quadros e desvio médio de cor. O limite padrão de 5 em 255 serve a este exemplo. Uma mudança de paleta, ordem ou seed exige atualizar a referência. O teste não mede qualidade artística nem detecta todo erro localizado.
+`check_replay.py` regenerates the example with the specified seed, decodes the MP4 as BGRA and compares color channels on a moving 5 × 5 grid, sampling one pixel per cell in each frame. It tests resolution, format, frame count and mean color deviation. The default threshold of 5 out of 255 applies to this example. Changing the palette, order or seed requires updating the reference. The test cannot assess artistic quality or catch every localized error.
 
-Se houver pausas, confira pesos, operações de preenchimento consecutivas e a pausa final prevista. Se a cor mudar no MP4, verifique matriz, faixa e conversão na leitura. Se houver imagem cortada ou bytes deslocados, confira [parâmetros do rawvideo](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) e a ordem dos canais. A implementação usa a disposição BGRA de `Format_RGB32` em Windows x64.
+For pauses, check weights, consecutive fill operations and the intended final hold. If colors shift in the MP4, check the matrix, range and conversion during decoding. For cropped images or misaligned bytes, check the [rawvideo parameters](https://ffmpeg.org/ffmpeg-formats.html#rawvideo) and channel order. The implementation uses the BGRA layout of `Format_RGB32` on Windows x64.

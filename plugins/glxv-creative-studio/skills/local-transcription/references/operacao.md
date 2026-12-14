@@ -1,10 +1,10 @@
-# Operação offline no Windows
+# Offline operation on Windows
 
-## Localizar o modelo
+## Locate the model
 
-O script resolve `models--Systran--faster-whisper-base\refs\main` e abre `snapshots\<revisão>` na mesma pasta. Procura a raiz do Hub em `HF_HUB_CACHE`, `HUGGINGFACE_HUB_CACHE`, depois `HF_HOME\hub` ou no cache padrão do usuário. Um link de tamanho aparente zero pode apontar para um arquivo válido. Use `Get-FileHash` no próprio link para testar a leitura.
+The script resolves `models--Systran--faster-whisper-base\refs\main` and opens `snapshots\<revision>` under the same repository directory. It looks for the Hub root in `HF_HUB_CACHE`, then `HUGGINGFACE_HUB_CACHE`, then `HF_HOME\hub` or the default user cache. A link with an apparent size of zero may point to a valid file. Run `Get-FileHash` on the link itself to test readability.
 
-Para selecionar um snapshot multilíngue confiável sem alterar o cache, passe a pasta que contém `model.bin`, `config.json`, `tokenizer.json` e `vocabulary.txt` ou `vocabulary.json`. Um arquivo Whisper `.pt` avulso não serve. A variante `small.en` só admite `--language en`.
+To select a trusted multilingual snapshot without changing the cache, pass the directory containing `model.bin`, `config.json`, `tokenizer.json` and either `vocabulary.txt` or `vocabulary.json`. A standalone Whisper `.pt` file will not work. The `small.en` variant only accepts `--language en`.
 
 ```powershell
 $repo = "$HOME\.cache\huggingface\hub\models--Systran--faster-whisper-base"
@@ -14,31 +14,31 @@ Get-FileHash -LiteralPath "$modelo\model.bin" -Algorithm SHA256
 & $py -I -B -X utf8 "$skill\scripts\transcribe.py" $entrada --output-dir $saida --model-dir $modelo
 ```
 
-## Resolver falhas
+## Troubleshooting
 
-| Sintoma | Ação |
+| Symptom | Action |
 |---|---|
-| Usuário pediu trabalho offline e faltam componentes | Verifique o ambiente e os snapshots locais. Se faltarem, indique o arquivo ou pacote ausente. Evite buscar pesos, tokens ou serviços remotos. |
-| `metadata_errors` ao passar uma mídia diretamente ao Faster Whisper | Use o script da skill. Ele abre o arquivo com PyAV, decodifica a faixa para mono a 16 kHz e entrega amostras ao modelo. |
-| Áudio ausente, silêncio ou nenhuma fala | Confira a faixa com `ffprobe -v error -select_streams a -show_entries stream=index,codec_name:stream_tags=language -of json $entrada`. Use a posição na lista de áudio, começando em zero. O filtro de voz pode omitir fala fraca. |
-| Mídia recusada | Prefira arquivos autocontidos como WAV, MP3, FLAC, MP4, M4A, MKV, WebM ou Ogg. Listas externas, URLs e caminhos UNC são recusados. Em mídia longa, a memória cresce com a duração. Divida em cópias temporárias e preserve os deslocamentos quando necessário. |
-| Descontinuidade acima de 250 ms | Confirme os PTS e normalize uma cópia com a linha do tempo correta. O script considera o atraso inicial positivo da faixa quando há PTS. |
-| Destino ocupado ou hash divergente | Preserve os originais. Gere nova versão em outra pasta e compare antes de substituir. |
+| The user requested offline work and components are missing | Check the environment and local snapshots. Identify any missing file or package. Avoid fetching weights, retrieving tokens or contacting remote services. |
+| `metadata_errors` when passing media directly to Faster Whisper | Use the skill script. It opens the file with PyAV, decodes the track to 16 kHz mono and supplies samples to the model. |
+| Missing audio, silence or no speech | Check the track with `ffprobe -v error -select_streams a -show_entries stream=index,codec_name:stream_tags=language -of json $entrada`. Use the zero-based position in the audio list. The voice activity filter can miss quiet speech. |
+| Media rejected | Prefer self-contained files such as WAV, MP3, FLAC, MP4, M4A, MKV, WebM or Ogg. External playlists, URLs and UNC paths are rejected. Memory usage grows with media duration. Split long files into temporary copies and preserve offsets as needed. |
+| Discontinuity over 250 ms | Confirm the PTS and normalize a copy with the correct timeline. The script accounts for a positive initial track delay when PTS are available. |
+| Destination in use or hash mismatch | Preserve the originals. Generate a new version in another directory and compare before replacing anything. |
 
-## Verificar
+## Verify
 
-`verify.py` relê SRT e VTT em UTF-8, compara tempos, texto, ordem, limites e hashes com o JSON e o TXT. Um código de saída diferente de zero indica falha. A comparação detecta alterações após a exportação, inclusive ajustes editoriais legítimos.
+`verify.py` rereads SRT and VTT as UTF-8 and checks timing, text, order, limits and hashes against the JSON and TXT files. A nonzero exit code indicates failure. The comparison detects changes after export, including legitimate editorial adjustments.
 
-Para áudio de teste com uma frase por bloco, acrescente `--reference roteiro.json`. Use uma lista de objetos como `[{"start":0.5,"end":3.6,"text":"O sol nasceu atrás das montanhas."}]`, em segundos. A verificação exige texto e divisão idênticos e informa a diferença em milissegundos de cada borda. Avalie essa diferença de acordo com a referência disponível.
+For test audio with one sentence per cue, add `--reference roteiro.json`. Use a list of objects such as `[{"start":0.5,"end":3.6,"text":"O sol nasceu atrás das montanhas."}]`, with times in seconds. Verification requires identical text and segmentation and reports the difference in milliseconds at each boundary. Assess the differences against the available reference.
 
-A segmentação procura manter até duas linhas de 42 caracteres e seis segundos usando tempos por palavra. Confira trechos com fala rápida, palavras extensas ou alinhamento incompleto. O JSON segue os tempos do modelo. Revise a sincronização antes de publicar.
+Segmentation uses word timestamps to aim for at most two lines of 42 characters each and six seconds per cue. Check passages with fast speech, long words or incomplete alignment. The JSON follows model timestamps. Review sync before publication.
 
-## Dependências
+## Dependencies
 
-Para reconstruir em um **novo** ambiente Python 3.13 x64 no Windows, use as 24 wheels verificadas em uma pasta local e o [arquivo de versões e hashes](requirements-win-py313.txt). Defina `$novo` como caminho ainda livre e `$wheels` como a pasta das wheels.
+To rebuild in a **new** Python 3.13 x64 environment on Windows, use the 24 verified wheels in a local directory and the [version and hash list](requirements-win-py313.txt). Set `$novo` to an unused path and `$wheels` to the wheel directory.
 
 ```powershell
-if (Test-Path -LiteralPath $novo) { throw 'Escolha uma pasta nova.' }
+if (Test-Path -LiteralPath $novo) { throw 'Choose a new folder.' }
 py -3.13 -I -B -m venv $novo
 $pythonNovo = "$novo\Scripts\python.exe"
 & $pythonNovo -I -B -m pip --isolated --disable-pip-version-check --no-cache-dir install --no-index --only-binary=:all: --require-hashes --find-links $wheels -r "$skill\references\requirements-win-py313.txt"
@@ -47,4 +47,4 @@ if ($LASTEXITCODE -eq 0) {
 }
 ```
 
-Esse inventário cobre Python e plataforma testados. Os pesos e as wheels permanecem fora do plugin. Para atualizar, valide o novo ambiente e uma transcrição de controle antes da troca. Para reverter, aponte `$py` e `--model-dir` para as versões anteriores.
+This inventory covers the tested Python version and platform. Weights and wheels remain outside the plugin. To upgrade, validate the new environment and a control transcription before switching. To roll back, point `$py` and `--model-dir` to the previous versions.

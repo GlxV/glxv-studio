@@ -1,16 +1,16 @@
 ---
 name: test-driven-development
-description: Use TDD para implementar comportamento testável, proteger lógica central e corrigir regressões. Adapte a abordagem quando a prova útil depender de integração, imagem ou execução real.
+description: Use TDD to implement testable behavior, protect core logic, and fix regressions. Adapt the approach when meaningful evidence depends on integration, images, or actual execution.
 ---
 
-# TDD pelo comportamento
+# Behavior-focused TDD
 
-Defina qual falha o usuário observaria. Escolha a menor fronteira que a exponha. Para uma refatoração, caracterize primeiro o contrato que já funciona.
+Define the failure the user would observe. Choose the smallest boundary that exposes it. For a refactor, first characterize the existing working contract.
 
-1. Escreva um teste focado com resultado calculado de forma independente. Execute e confirme a falha prevista. Se já passar, investigue a fixture, a descoberta e o caminho exercitado. Falha de ambiente não comprova a regressão.
-2. Faça a menor mudança que satisfaça o contrato. Rode o mesmo teste e os vizinhos relevantes. Explique divergências antes de flexibilizar as asserções.
-3. Refatore mantendo os testes verdes. Imagine uma mutação plausível e identifique qual teste a detectaria.
+1. Write a focused test with an independently calculated expected result. Run it and confirm the predicted failure. If it already passes, investigate the fixture, test discovery, and path exercised. An environment failure does not demonstrate the regression.
+2. Make the smallest change that satisfies the contract. Run the same test and relevant neighboring tests. Explain discrepancies before relaxing assertions.
+3. Refactor while keeping tests green. Imagine a plausible mutation and identify which test would catch it.
 
-Se o código já existir, preserve o trabalho e procure uma base isolada para demonstrar a diferença. Declare se não observou a falha anterior.
+If the code already exists, preserve the work and look for an isolated baseline to demonstrate the difference. State whether you were unable to observe the earlier failure.
 
-Consulte [exemplos, mocks e efeitos colaterais](references/testes.md) ou [testes de skills por comportamento](references/skills.md) conforme o alvo.
+Depending on the target, see [examples, mocks, and side effects](references/testes.md) or [behavioral testing of skills](references/skills.md).

@@ -1,14 +1,14 @@
 ---
 name: ffmpeg-engineering
-description: "Converta, repare ou empacote mídia com controle de qualidade, cor, timestamps e sincronismo usando FFmpeg e FFprobe."
+description: "Convert, repair or package media with FFmpeg and FFprobe while controlling quality, color, timestamps and synchronization."
 ---
 
-# FFmpeg e FFprobe
+# FFmpeg and FFprobe
 
-Verifique o caminho e versão do par instalado. Inspecione contêiner, streams, time base, rotação, início, duração, tags de cor, disposição de áudio e legendas antes de escolher o comando. Preserve a entrada e trabalhe em saída nova com -n. Se o destino aceita os codecs e não há filtro, prefira remux. Corte por cópia pode depender de keyframe.
+Verify the path and version of both installed tools. Inspect the container, streams, time base, rotation, start time, duration, color tags, audio and subtitle dispositions before choosing a command. Preserve the input and write to a new output with `-n`. Prefer remuxing when the destination accepts the codecs and no filtering is needed. Stream copy cuts may depend on keyframes.
 
-Mapeie as trilhas explicitamente. Use [inspect_media.py](scripts/inspect_media.py) para inventário, decode integral de vídeo e áudio e análise opcional de PTS. Compare o resultado com a intenção, incluindo sincronia em dois pontos distantes, orientação, cor e tamanho em bytes. Guarde stderr e rejeite saída truncada. Decodificar localmente não prova aceitação pela plataforma.
+Map tracks explicitly. Use [inspect_media.py](scripts/inspect_media.py) to inventory streams, fully decode video and audio and optionally analyze PTS. Compare the result with the intended output, including sync at two widely separated points, orientation, color and size in bytes. Keep stderr and reject truncated output. Local decoding cannot establish platform acceptance.
 
-[Decisões de codificação e comandos Windows](references/field.md)
+[Encoding decisions and Windows commands](references/field.md)
 
-**Exemplo** — Confira se este MOV pode virar MP4 sem recodificar e verifique a saída.
+**Example** — Check whether this MOV can become an MP4 without re-encoding and verify the output.

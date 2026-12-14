@@ -10,6 +10,9 @@ import subprocess
 import sys
 import tempfile
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
+
 MAX_BYTES = 8 * 1024 * 1024
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*)$")
@@ -110,7 +113,7 @@ def write_new(path, data, ledger=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser = argparse.ArgumentParser(description=("Crie um espaço de trabalho local, extraia tarefas e prepare um pacote de revisão do commit." if _PT else __doc__), allow_abbrev=False)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--run-id", default="default")

@@ -1,14 +1,14 @@
 ---
 name: requesting-code-review
-description: Prepare uma revisão de mudanças relevantes antes de integrar, após uma correção sensível ou ao pedir uma segunda leitura do diff. Dispense em alterações mecânicas de baixo risco.
+description: Prepare a review of significant changes before integration, after a sensitive fix, or when requesting a second look at a diff. Skip low-risk mechanical changes.
 ---
 
-# Pedir uma revisão focada
+# Request a focused review
 
-Delimite a revisão pelo pedido, critérios de aceitação, arquivos e versões reais. Inclua as decisões que afetam compatibilidade e os testes realizados. Separe alterações locais das já registradas. O último commit pode representar apenas parte da entrega.
+Scope the review using the request, acceptance criteria, actual files, and versions. Include decisions that affect compatibility and the tests performed. Separate local changes from committed ones. The latest commit may represent only part of the deliverable.
 
-Use uma leitura independente quando autorizada, disponível e proporcional ao risco. Caso contrário, faça a revisão local e identifique-a como tal. Dê contexto suficiente para avaliar o resultado sem induzir o veredito. Peça somente leitura e achados demonstráveis.
+Use an independent review when authorized, available, and proportionate to the risk. Otherwise, review locally and label the review accordingly. Provide enough context to assess the result without steering the verdict. Request a read-only review and demonstrable findings.
 
-Confira requisito por requisito, depois regressões, efeitos nos consumidores e lacunas dos testes. Confirme achados graves antes de avançar. Após ajustes, revise a diferença desde a leitura anterior e revalide a integração afetada.
+Check each requirement, then regressions, effects on consumers, and gaps in testing. Confirm serious findings before proceeding. After adjustments, review the changes since the previous pass and revalidate the affected integration.
 
-Use o [modelo de pedido e seleção do diff](references/revisor.md) para múltiplos commits, trabalho parcial ou riscos de compatibilidade.
+Use the [request template and diff selection guide](references/revisor.md) for multiple commits, partial work, or compatibility risks.

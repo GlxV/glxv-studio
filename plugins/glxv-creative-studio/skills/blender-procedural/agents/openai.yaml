@@ -1,4 +1,4 @@
 interface:
-  display_name: "Blender Procedural"
-  short_description: "Modelagem, render e exportação 3D com Blender e Python"
-  default_prompt: "Use $blender-procedural para construir uma cena original, renderizar e validar o GLB."
+  display_name: "Procedural Blender"
+  short_description: "Model, render and export 3D scenes with Blender and Python"
+  default_prompt: "Use $blender-procedural to build an original scene, render it and validate the GLB."

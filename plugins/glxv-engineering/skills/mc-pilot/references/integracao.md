@@ -1,11 +1,11 @@
-# Escolha conforme a dúvida
+# Choose a skill based on the question
 
-| Dúvida | Skill relevante e evidência |
+| Question | Relevant skill and evidence |
 |---|---|
-| É o cliente correto? | minecraft-multiversion, confirme a linha exata da matriz e o hash do JAR |
-| Funcionou de verdade? | real-runtime-validation, compare estado e observação visual ou de servidor |
-| Onde falhou? | systematic-debugging, rastreie da transição ausente ao primeiro evento divergente |
-| Quem consome o tempo? | performance-profiling, correlacione clocks de JFR ou GPU com a ação |
-| A mudança melhorou? | benchmark-methodology, repita a cena com e sem captura e reporte a dispersão |
+| Is this the right client? | minecraft-multiversion — confirm the exact matrix row and JAR hash |
+| Did it actually work? | real-runtime-validation — compare state with visual or server observations |
+| Where did it fail? | systematic-debugging — trace the missing transition back to the first divergent event |
+| Where is the time going? | performance-profiling — correlate JFR or GPU timestamps with the action |
+| Did the change help? | benchmark-methodology — repeat the scene with and without capture and report the spread |
 
-Use só a especialidade que fechar a lacuna. O pacote npm @kzheart_/mc-pilot 0.20.2 gerencia sua própria cópia local. Não execute instalação ou limpeza global para diagnosticar o jogo.
+Use only the specialty needed to close the evidence gap. The npm package @kzheart_/mc-pilot 0.20.2 manages its own local copy. Do not run global installation or cleanup commands to diagnose the game.

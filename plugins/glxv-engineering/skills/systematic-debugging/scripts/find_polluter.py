@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
 
 def emit(status, **data):
     print(json.dumps({"status": status, **data}, ensure_ascii=True), flush=True)
@@ -29,12 +31,12 @@ def relative(value):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("target", help="Expected absent before the first test")
-    parser.add_argument("pattern", help="Quoted glob, e.g. tests/**/test_*.py")
+    parser = argparse.ArgumentParser(description=("Localize o primeiro processo após o qual surge um arquivo. Por padrão, apenas exibe o plano." if _PT else __doc__), allow_abbrev=False)
+    parser.add_argument("target", help=("Deve estar ausente antes do primeiro teste" if _PT else "Expected absent before the first test"))
+    parser.add_argument("pattern", help=("Padrão entre aspas, como tests/**/test_*.py" if _PT else "Quoted glob, e.g. tests/**/test_*.py"))
     parser.add_argument("--run", action="store_true",
-                        help="Run trusted tests. Append -- executable [args] {test}")
-    parser.add_argument("--timeout", type=float, default=120, help="Seconds per test process")
+                        help=("Execute testes confiáveis. Acrescente -- executável [args] {test}" if _PT else "Run trusted tests. Append -- executable [args] {test}"))
+    parser.add_argument("--timeout", type=float, default=120, help=("Segundos por processo de teste" if _PT else "Seconds per test process"))
     separator = argv.index("--") if "--" in argv else len(argv)
     options = parser.parse_args(argv[:separator])
     command = argv[separator + 1:]

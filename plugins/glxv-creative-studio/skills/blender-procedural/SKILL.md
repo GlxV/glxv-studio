@@ -1,18 +1,18 @@
 ---
 name: blender-procedural
-description: "Crie, adapte, renderize ou inspecione cenas 3D no Blender por Python e CLI. Use para modelagem procedural, Geometry Nodes, materiais, câmera, rig, simulação, animação ou entrega de malha GLB/glTF. Para recodificar um vídeo pronto, use ferramentas de vídeo."
+description: "Create, adapt, render or inspect 3D scenes in Blender using Python and the CLI. Use for procedural modeling, Geometry Nodes, materials, cameras, rigging, simulation, animation or GLB/glTF mesh delivery. Use video tools to re-encode a finished video."
 ---
 
-# Blender procedural
+# Procedural Blender
 
-Identifique primeiro o produto que precisa funcionar. Um render pode depender de luzes e composição que o importador de um jogo jamais verá. Para um modelo, defina também unidades, origem, orientação, orçamento de triângulos e recursos do destino quando relevantes.
+First identify what the deliverable needs to do. A render may rely on lights and compositing that a game importer will never see. For a model, also define units, origin, orientation, triangle budget and target capabilities where relevant.
 
-Use o Blender disponível com `bpy` integrado. Para automação local, prefira um processo em segundo plano, isolado do projeto aberto. Inspecione scripts e origem dos assets antes de executar. Trabalhe em uma cópia ao editar arquivos existentes. Os exemplos abaixo inicializam uma cena vazia.
+Use the available Blender installation with its bundled `bpy`. For local automation, prefer a background process isolated from the open project. Inspect scripts and asset provenance before execution. Work on a copy when editing existing files. The examples below start with an empty scene.
 
-- Para gerar uma miniatura, dirigir a câmera, trabalhar luz, material e instâncias ou diagnosticar o render, consulte [Cena e render](references/cena.md). [moongarden.py](scripts/moongarden.py) é um exemplo parametrizado com prévia, cena editável e GLB.
-- Para rig, curvas, restrições e simulação, consulte [Movimento e cache](references/movimento.md) apenas quando necessário.
-- Para intercâmbio e verificação em outro processo, consulte [Exportação e reimportação](references/intercambio.md). [check_glb.py](scripts/check_glb.py) testa malhas em um GLB autocontido.
+- To generate a miniature, direct the camera, work with lighting, materials and instances or troubleshoot a render, see [Scene setup and rendering](references/cena.md). [moongarden.py](scripts/moongarden.py) is a parameterized example that produces a preview, an editable scene and a GLB.
+- For rigging, curves, constraints and simulation, consult [Motion and caching](references/movimento.md) only as needed.
+- For interchange and checks in a separate process, see [Export and reimport](references/intercambio.md). [check_glb.py](scripts/check_glb.py) tests meshes in a self-contained GLB.
 
-Para “gere um jardim e entregue o GLB”, inspecione uma prévia, refine a cena e reimporte a exportação. Para “descubra por que o personagem desliza”, compare os pontos de apoio avaliados em coordenadas de mundo nos quadros do contato. Evite reconstruir o projeto para responder a uma dúvida pontual.
+For “generate a garden and deliver the GLB,” inspect a preview, refine the scene and reimport the export. For “find out why the character slides,” compare evaluated contact points in world space during contact frames. Avoid rebuilding the project to answer a narrow question.
 
-Entregue o que foi pedido com versão, parâmetros que afetam reprodução, evidências e limites. Diferencie render no Blender, reabertura do projeto, reimportação de geometria e teste no aplicativo de destino.
+Deliver the requested output with the version, parameters needed to reproduce it, evidence and limitations. Distinguish rendering in Blender, reopening the project, reimporting geometry and testing in the target application.

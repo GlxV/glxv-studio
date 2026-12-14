@@ -1,14 +1,14 @@
 ---
 name: windows-native-engineering
-description: "Diagnostique crashes, ABI, DLLs, concorrência e empacotamento em Win32, C++, Rust ou Tauri no Windows."
+description: "Diagnose crashes, ABI, DLL resolution, concurrency and packaging in Win32, C++, Rust or Tauri."
 ---
 
-# Windows nativo
+# Native Windows engineering
 
-Fixe build, arquitetura real do processo, versão do Windows, módulos e símbolos correspondentes. Separe falha de resolução da DLL, contrato ABI e defeito de execução. Capture GetLastError imediatamente após a chamada que sinalizou falha quando a API o definir. Preserve o HRESULT ou NTSTATUS original.
+Pin the build, process architecture, Windows version, modules and matching symbols. Separate DLL resolution, ABI mismatches and runtime defects. Capture GetLastError immediately after a failure when the API documents it. Preserve the original HRESULT or NTSTATUS.
 
-Reduza a falha a um programa próprio ou cópia de teste. Trace propriedade e duração de cada ponteiro, handle e callback até a liberação, inclusive cancelamento e encerramento. Verifique o pacote instalado fora do ambiente do compilador. Dumps podem conter dados privados, guarde localmente só o necessário.
+Reduce the issue to your own program or an authorized test copy. Trace ownership and lifetime of pointers, handles and callbacks through cancellation and shutdown. Exercise the installed package outside the build environment. Dumps can contain private data. Keep only what is needed locally.
 
-[Diagnóstico de fronteiras nativas](references/field.md)
+[Native boundary diagnosis](references/field.md)
 
-**Exemplo** — Investigue o crash na saída da versão empacotada de um aplicativo Tauri com DLL própria.
+**Example** — Investigate an exit crash in a packaged Tauri app with its own DLL.

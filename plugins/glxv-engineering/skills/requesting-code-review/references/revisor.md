@@ -1,6 +1,6 @@
-# Delimitar o diff que o revisor deve ver
+# Defining the diff the reviewer should see
 
-Para trabalho linear, guarde o SHA anterior ao início da tarefa. Para uma branch que divergiu, confirme a base pretendida e encontre o ancestral comum. Se houver múltiplas bases ou histórico raso, explique a ambiguidade antes de tratar uma comparação como completa. Use referências confiáveis já resolvidas em hashes de commits.
+For linear work, save the SHA from before the task began. For a divergent branch, confirm the intended base and find the common ancestor. If there are multiple merge bases or the history is shallow, explain the ambiguity before treating a comparison as complete. Use trusted references already resolved to commit hashes.
 
 ```powershell
 git merge-base --all $base $ponta
@@ -12,14 +12,14 @@ git diff --no-ext-diff --no-textconv --cached --
 git diff --no-ext-diff --no-textconv --
 ```
 
-Confira o retorno de cada chamada. Defina `$inicio` pelo recorte escolhido. Os últimos três comandos cobrem o estado local atual. Arquivos novos sem rastreamento exigem leitura específica. Compare com o estado inicial para não atribuir alterações de outras pessoas. Verifique separadamente binários, submódulos e arquivos gerados relevantes. Redija informações sensíveis antes de compartilhar qualquer pacote.
+Check the return code of each call. Set `$inicio` according to the selected range. The last three commands cover the current local state. New untracked files require separate inspection. Compare with the initial state to avoid misattributing other people's changes. Check relevant binaries, submodules, and generated files separately. Redact sensitive information before sharing any bundle.
 
-## Exemplo de pedido
+## Example request
 
-> Revise em modo de leitura o leitor de perfis entre os dois SHAs fornecidos e a alteração local de `menu.py`. O requisito é manter a ordem ao abrir um perfil antigo em Windows. Confira o contrato em `docs/perfis.md`, o fluxo de erro e os testes indicados no relatório. Não altere arquivos, índice, branch ou HEAD. Trabalhe diretamente, sem delegação. Informe o que ficou fora da análise.
+> Perform a read-only review of the profile reader between the two supplied SHAs and the local change to `menu.py`. The requirement is to preserve order when opening a legacy profile on Windows. Check the contract in `docs/perfis.md`, the error path, and the tests listed in the report. Do not modify files, the index, the branch, or HEAD. Work directly without delegation. State what the review excluded.
 
-Peça localização, entrada que dispara o problema, consequência, evidência, gravidade e verificação sugerida. Classifique por impacto. Um risco concreto de perda de dados pode bloquear a integração. Falta de teste crítico exige explicar a regressão possível. Preferência de estilo é sugestão. Diferencie problema no requisito, desvio de implementação e hipótese ainda sem prova.
+Ask for the location, triggering input, consequence, evidence, severity, and suggested check. Rank findings by impact. A concrete risk of data loss can block integration. For a missing critical test, explain the possible regression. A style preference is a suggestion. Distinguish a requirements problem, an implementation deviation, and an unproven hypothesis.
 
-## Exemplo de retorno útil
+## Example of useful feedback
 
-“Importante em `menu.py`, linha 47. Abrir B, A resulta em A, B porque o consumidor ordena a lista depois da leitura. O teste do leitor passa antes dessa transformação. Cubra a lista exibida com o perfil antigo.” Se não houver achados, declare o alcance e o risco residual. O parecer sobre integração depende também do que foi exercitado.
+“Important issue in `menu.py`, line 47. Opening B, A produces A, B because the consumer sorts the list after reading it. The reader test passes before this transformation. Test the displayed list with the legacy profile.” If there are no findings, state the scope and residual risk. The integration recommendation also depends on what was exercised.

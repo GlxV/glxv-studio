@@ -1,14 +1,14 @@
 ---
 name: minecraft-multiversion
-description: "Investigue incompatibilidades entre versões, loaders, mods, mappings e bridges de cliente ou servidor Minecraft."
+description: "Investigate incompatibilities across Minecraft versions, mappings, mods, client or server bridges and loaders."
 ---
 
-# Minecraft multiversão
+# Minecraft across versions
 
-Identifique o checkout e artefato efetivamente carregado. Monte só as linhas afetadas de uma matriz Minecraft × loader/API × Java × mappings × lado. Compare o contrato da bridge com o ciclo de vida de cada versão. Preserve a implementação que funciona como controle. Em modpack, fixe hashes, configurações e dependências obrigatórias antes de isolar conflitos.
+Identify the actual checkout and loaded artifact. Build only affected rows of Minecraft × loader/API × Java × mappings × side. Compare each bridge contract against its version lifecycle. Retain the working implementation as a control. Pin modpack hashes, settings and required dependencies.
 
-Compile o artefato distribuível, confira recursos, remapeamento e descoberta do mod. Execute a versão afetada em perfil de teste autorizado. Registre launch log, eventos e observação do jogador ou servidor. Se só houver teste da bridge, limite a conclusão ao contrato. Use mc-pilot para inspeção quando conectado.
+Build the distributable, inspect resources, remapping and discovery, then exercise the target in an authorized test profile. Record startup logs, events and player or server observation. Limit a bridge-only result to its contract. Use mc-pilot for inspection when connected.
 
-[Falhas que mudam de uma versão para outra](references/field.md)
+[Failures across versions](references/field.md)
 
-**Exemplo** — Isole por que o mesmo HUD aparece no cliente Fabric e falha no host LAN da bridge 1.16.1.
+**Example** — Isolate why the HUD works on Fabric but fails on the 1.16.1 LAN host.

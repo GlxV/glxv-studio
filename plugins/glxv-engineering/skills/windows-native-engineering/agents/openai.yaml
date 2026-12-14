@@ -1,4 +1,4 @@
 interface:
-  display_name: "Windows nativo"
-  short_description: "Diagnostique falhas nativas, ABI e DLLs no Windows"
-  default_prompt: "Use $windows-native-engineering — Investigue o crash na saída da versão empacotada de um aplicativo Tauri com DLL própria."
+  display_name: "Native Windows engineering"
+  short_description: "Diagnose Windows crashes, ABI and DLL problems"
+  default_prompt: "Use $windows-native-engineering — Investigate an exit crash in a packaged Tauri app with its own DLL."

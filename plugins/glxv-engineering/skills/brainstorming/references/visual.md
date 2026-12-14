@@ -1,20 +1,20 @@
-# Comparação local de mockups
+# Comparing mockups locally
 
-Use quando a escolha depender daquilo que o usuário verá, como densidade do HUD, hierarquia, diagrama ou posição de controles. Se já houver uma prévia adequada no ambiente, prefira-a. Para rascunhos novos, mantenha a mesma escala e conteúdo entre opções. Indique a diferença em discussão. Em uma decisão conceitual basta texto.
+Use this when the choice depends on what the user will see, such as HUD density, hierarchy, a diagram, or control placement. Prefer an existing preview in the environment if it is adequate. For new drafts, keep scale and content consistent across options. Point out the difference under discussion. Text is enough for a conceptual decision.
 
-## Exemplo de sessão
+## Example session
 
-Para comparar uma barra lateral com uma faixa superior, escreva dois arquivos HTML UTF-8 de confiança em uma pasta de trabalho autorizada. Cada um deve funcionar sozinho, com estilos locais no próprio documento e imagens incorporadas como dados, se necessárias. Evite scripts, navegação, links e recursos remotos. Não use dados privados. A prévia exibe cada documento em um iframe isolado sem scripts.
+To compare a sidebar with a top bar, write two trusted UTF-8 HTML files in an authorized working directory. Each must work on its own, with styles in the document and images embedded as data if needed. Avoid scripts, navigation, links, and remote resources. Do not use private data. The preview displays each document in an isolated iframe with scripts disabled.
 
-Com Node.js 20+ instalado, use o [comparador](../scripts/compare.cjs). No PowerShell, `$skill` aponta para esta skill.
+With Node.js 20+ installed, use the [comparison tool](../scripts/compare.cjs). In PowerShell, `$skill` points to this skill.
 
 ```powershell
 node "$skill/scripts/compare.cjs" ".\rascunhos\lateral.html" ".\rascunhos\topo.html"
 ```
 
-1. Inicie apenas quando a visualização local for pertinente e permitida. O processo em primeiro plano escuta em `127.0.0.1` numa porta temporária. A primeira linha JSON traz a URL privada da sessão. Use-a apenas na máquina local. Evite incluí-la em relatórios e logs compartilhados.
-2. Abra a prévia local no navegador autorizado. As letras A a D seguem a ordem dos arquivos. Registre a correspondência. Edite um arquivo para atualizar a tela. Uma nova revisão invalida a escolha antiga.
-3. A escolha gera uma linha JSON `choice` na saída do processo, com letra, horário e revisão. Use o último evento da versão pertinente como preferência visual. Confirme pelo diálogo se o usuário escolheu outro caminho. Uma seleção não autoriza publicar nem alterar escopo.
-4. Encerre a sua sessão com Ctrl+C ou pelo controle do processo iniciado. Ela também expira em 20 minutos. Os eventos não são gravados pelo script. Se a decisão precisar persistir, registre só a alternativa e a justificativa.
+1. Start only when local visualization is relevant and permitted. The foreground process listens on `127.0.0.1` on a temporary port. The first JSON line contains the private session URL. Use it only on the local machine. Avoid including it in shared reports and logs.
+2. Open the local preview in the authorized browser. Letters A through D follow file order. Record the mapping. Edit a file to refresh the display. A new revision invalidates the previous choice.
+3. A selection produces a `choice` JSON line in the process output with the letter, time, and revision. Use the last event for the relevant version as the visual preference. If the user chose another approach, confirm it in conversation. A selection grants no permission to publish or change scope.
+4. End your session with Ctrl+C or the controls for the process you started. It also expires after 20 minutes. The script does not save events. If the decision needs to persist, record only the chosen option and rationale.
 
-São aceitos dois a quatro arquivos `.html` de até 512 KiB cada. Verifique caminhos, codificação e possíveis links recusados. Se a sessão parar ou o navegador não alcançar o loopback, use uma prévia estática autorizada ou descreva a diferença. Não amplie o endereço de escuta. A comparação serve para decidir o desenho. Valide o comportamento no aplicativo real.
+The tool accepts two to four `.html` files of up to 512 KiB each. Check paths, encoding, and any rejected links. If the session stops or the browser cannot reach the loopback address, use an authorized static preview or describe the difference. Do not broaden the listening address. Use the comparison to choose the design. Validate behavior in the actual application.

@@ -1,15 +1,14 @@
 ---
 name: mc-pilot
-description: "Teste ou inspecione Minecraft com mct quando for preciso observar cliente, servidor, GUI, HUD ou ações de jogador em um ambiente real autorizado."
+description: "Use mct to test or inspect Minecraft when you need to observe the client, server, GUI, HUD, or player actions in an authorized live environment."
 ---
-
 
 # MC Pilot
 
-Use `mct --cli-version`, `mct schema`, `mct info` no projeto e `mct client list` antes de controlar uma instância. Confira perfil, loader, versão, lado e alvo. `mct status all` e, quando apropriado, uma consulta de estado confirmam conexão. Um perfil configurado, um cliente iniciado e um jogador dentro do mundo são estados diferentes. Em CLIENT_NOT_RUNNING declare a lacuna. Não inicialize um projeto em instalação pessoal.
+Before controlling an instance, run `mct --cli-version`, `mct schema`, `mct info` in the project, and `mct client list`. Check the profile, loader, version, side, and target. Confirm the connection with `mct status all` and, where appropriate, a state query. Distinguish between a configured profile, a running client, and a player in the world. If you get CLIENT_NOT_RUNNING, state what you could not verify. Never initialize a project in a personal installation.
 
-Para validar, defina ação, condição observável e controle. Aguarde eventos ou mudanças de estado com timeout. Registre versão da bridge, log com cursor novo, captura para HUD e confirmação do servidor para efeitos autoritativos. Em falha, correlacione último evento e log antes de repetir. Para desempenho, separe o custo do piloto e da captura com ensaios pareados e profiler.
+For validation, define the action, observable condition, and control. Wait for events or state changes with a timeout. Record the bridge version, collect logs from a fresh cursor, capture screenshots for the HUD, and obtain server confirmation for server-authoritative effects. If a check fails, correlate the last event with the log before retrying. For performance measurements, use paired trials and a profiler to isolate pilot and capture overhead.
 
-Exemplo — para testar um menu após reconexão, confirme o mundo e tela, abra o menu, aguarde o evento correto, confira slots e captura, reconecte só no ambiente de teste e repita. Limpe apenas o que iniciou. Não mude autenticação, portas, mundos, contas ou permissões pessoais.
+For example, to test a menu after reconnecting, confirm the world and current screen, open the menu, wait for the right event, and check the slots and screenshot. Reconnect only in the test environment and repeat the check. Clean up only what you started. Leave personal authentication settings, ports, worlds, accounts, and permissions unchanged.
 
-Consulte o [guia de operação](references/operacao.md) para bootstrap isolado, proxy, testes, capturas e limpeza, ou a [tabela de comandos](references/commands.md). Os exemplos Bash precisam de adaptação no PowerShell. Use o schema instalado em caso de divergência. [Integração com validação e medição](references/integracao.md).
+See the [operations guide](references/operacao.md) for isolated setup, proxies, tests, captures, and cleanup, or consult the [command reference](references/commands.md). Adapt the Bash examples for PowerShell. If the documentation differs from the installed schema, follow the schema. See [integration with validation and measurement](references/integracao.md).

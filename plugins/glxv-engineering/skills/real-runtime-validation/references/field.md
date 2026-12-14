@@ -1,11 +1,11 @@
-# Provas por plataforma e controles negativos
+# Platform-specific evidence and negative controls
 
 
-| Pergunta | Execução e evidência | Falso positivo que precisa cair |
+| Question | Execution and evidence | False positive to rule out |
 |---|---|---|
-| O HUD aparece no host? | Em cliente autorizado conectado, consulte o schema de mct, confirme mundo, tela, host e versão, capture antes/depois e evento do servidor se aplicável | Outro cliente ou versão, overlay desativado |
-| O botão salva? | Playwright no projeto de teste ou Computer Use na janela correta. Clique, reabra, confirme estado persistido e layout em escala real | Toast otimista com gravação rejeitada |
-| O instalador funciona? | Rode o pacote final fora do diretório de build com perfil temporário. Compare versão, DLLs, logs e segunda inicialização | Dependência fornecida pela IDE |
-| O vídeo está íntegro? | FFprobe, decode até EOF, amostras antes e após cada corte, áudio e relógios | Duração plausível e frame inicial correto com fim truncado |
+| Does the HUD appear on the host? | In an authorized, connected client, check the mct schema, confirm the world, screen, host, and version, and capture before and after states and the server event if applicable | Wrong client or version, disabled overlay |
+| Does the button save changes? | Use Playwright in the test project or Computer Use in the correct window. Click, reopen, and verify persisted state and layout at actual scale | Optimistic success toast despite a rejected write |
+| Does the installer work? | Run the final package outside the build directory with a temporary profile. Compare the version, DLLs, logs, and second launch | Dependency supplied by the IDE |
+| Is the video intact? | Use FFprobe, decode to EOF, sample before and after each cut, and check audio and clocks | Plausible duration and correct first frame despite a truncated ending |
 
-Use as ferramentas de automação que a sessão expõe e que o usuário autorizou. Não reutilize cookies nem altere mundos pessoais. Guarde localmente a menor evidência útil com dados privados ocultos. Se o defeito depender de tempo, salve o intervalo e a frequência de amostragem.
+Use automation tools exposed by the session and authorized by the user. Never reuse cookies or modify personal worlds. Store the smallest useful evidence locally with private data redacted. If the defect depends on timing, save the interval and sampling frequency.

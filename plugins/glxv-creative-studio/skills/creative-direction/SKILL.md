@@ -1,14 +1,14 @@
 ---
 name: creative-direction
-description: "Defina linguagem visual, narrativa e direção de movimento para uma peça, storyboard, identidade ou sequência de cenas."
+description: "Define the visual language, narrative and motion direction for a piece, storyboard, identity or sequence of scenes."
 ---
 
-# Direção criativa
+# Creative direction
 
-Extraia do pedido público, sensação, formato e a ideia que deve sobreviver sem explicação. Se faltar uma escolha reversível, assuma uma direção concreta e mostre um quadro representativo. Resolva silhueta, contraste, ponto focal e percurso do olhar antes de encher a cena. Use referências autorizadas para identificar qualidades de luz, ritmo ou textura.
+Identify the audience, intended feeling, format and idea that should come across without explanation. If a reversible choice is unspecified, pick a concrete direction and show a representative frame. Resolve silhouette, contrast, focal point and the viewer's eye path before filling the scene. Use authorized references to identify qualities of light, rhythm or texture.
 
-No storyboard marque intenção, duração, escala do plano, direção de tela, câmera, ação, som e transição motivada. Preserve modelo de personagem, proporção, cor e eixo entre planos. Julgue a composição em miniatura e em resolução final. Veja também em movimento e sem som. Corrija primeiro a falha que muda o que o público entende.
+Mark intent, duration, shot size, screen direction, camera, action, sound and motivation for each transition on the storyboard. Maintain the character model, proportions, color and axis of action across shots. Judge the composition at thumbnail size and final resolution. Also review it in motion and with the sound off. Fix the issue that changes the audience's understanding first.
 
-[Escolha de meio e revisão de um plano](references/field.md)
+[Choosing a medium and reviewing a shot](references/field.md)
 
-**Exemplo** — Crie uma abertura de quatro segundos para uma série de cenas 3D em formato vertical.
+**Example** — Create a four-second opening for a series of vertical 3D scenes.

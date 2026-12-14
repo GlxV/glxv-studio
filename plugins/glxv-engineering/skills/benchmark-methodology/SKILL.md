@@ -1,15 +1,15 @@
 ---
 name: benchmark-methodology
-description: Planejar, executar ou interpretar benchmarks reproduzíveis, comparações A/B, regressões, percentis de latência, frametime e 1% lows. Use quando a pergunta for quanto mudou ou quão confiável é a medição. Para localizar a causa em um rastro use performance-profiling.
+description: "Design, run, or interpret reproducible benchmarks, A/B comparisons, regressions, latency percentiles, frame times, and 1% lows. Use to determine the magnitude of a change or the reliability of a measurement. Use performance-profiling to locate the cause in a trace."
 ---
 
-# Benchmarks reproduzíveis
+# Reproducible Benchmarks
 
-Defina a decisão, a unidade independente e a diferença relevante antes de olhar os números. Preserve uma saída funcional verificável e a mesma quantidade de trabalho. Mantenha resultados brutos por execução e registre versões, máquina, configuração, ordem e fatores sem controle.
+Define the decision, independent unit, and meaningful difference before looking at the numbers. Preserve verifiable functional output and the same amount of work. Keep raw results for each run and record versions, machine, configuration, order, and uncontrolled factors.
 
-- Para escolher repetições, aquecimento, pareamento ou JMH, consulte [desenho experimental](references/design.md).
-- Para resumir CSV por lote ou intervalos de frames, consulte [métricas e formato](references/metrics.md). Com Python 3.10+, rode `python -B scripts/measurements.py bench.csv` ou `python -B scripts/measurements.py frames.csv --frames-ms MsBetweenPresents`.
+- For repetitions, warmup, pairing, or JMH, see [experimental design](references/design.md).
+- To summarize CSV data by batch or frame interval, see [metrics and format](references/metrics.md). With Python 3.10+, run `python -B scripts/measurements.py bench.csv` or `python -B scripts/measurements.py frames.csv --frames-ms MsBetweenPresents`.
 
-Compare dispersão entre execuções, tendência no tempo e caudas. Preserve outliers e só apresente uma análise filtrada se indicar o critério, os descartes e o resultado integral. Se faltou controle ou repetição, reporte a observação e a incerteza. Uma única variante estabelece uma referência local.
+Compare variability across runs, trends over time, and distribution tails. Retain outliers. Present a filtered analysis only if you disclose the criterion, excluded observations, and full result. If controls or repetitions were insufficient, report the observation and uncertainty. A single variant establishes a local baseline.
 
-**Exemplo** · “O patch melhorou o 1% low?” Reproduza a mesma rota, alterne as versões, confirme qual intervalo o CSV mede e compare pares de execuções. Se a coleta misturou menus e jogo em proporções diferentes, refaça a janela antes de atribuir a mudança ao patch.
+**Example** · “Did the patch improve the 1% low?” Reproduce the same route, alternate versions, confirm which interval the CSV measures, and compare paired runs. If the capture mixed menus and gameplay in different proportions, recapture the measurement window before attributing the change to the patch.

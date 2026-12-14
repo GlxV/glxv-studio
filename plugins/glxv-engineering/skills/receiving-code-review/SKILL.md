@@ -1,14 +1,14 @@
 ---
 name: receiving-code-review
-description: Avalie sugestões de revisão já recebidas antes de aplicá-las, principalmente quando são ambíguas, discordantes ou afetam compatibilidade. Pule comentários mecânicos inequívocos.
+description: Evaluate review suggestions already received before applying them, especially when ambiguous, conflicting, or affecting compatibility. Skip unambiguous mechanical comments.
 ---
 
-# Responder à revisão com evidências
+# Respond to review with evidence
 
-Leia o conjunto e localize cada comentário na revisão atual. Separe o problema apontado da solução sugerida. Confira o requisito, os consumidores, as versões suportadas e o motivo do comportamento anterior.
+Read the entire set and locate each comment in the current revision. Separate the reported problem from the proposed solution. Check the requirement, consumers, supported versions, and reason for the previous behavior.
 
-Agrupe itens dependentes. Resolva ambiguidades que mudam a implementação antes de editar o grupo. Continue itens independentes autorizados, priorizando riscos concretos. Para cada ponto, aplique e teste, explique a divergência com evidência ou explicite a condição que impede decidir.
+Group dependent items. Resolve ambiguities that affect implementation before editing the group. Continue independent authorized items, prioritizing concrete risks. For each point, apply and test the change, explain the disagreement with evidence, or identify the condition preventing a decision.
 
-Verifique o resultado combinado. Se uma objeção sua estiver errada, corrija a premissa e o código. Relate o efeito e a prova, sem concordância automática. Respostas externas exigem autorização.
+Verify the combined result. If your objection was wrong, correct the assumption and the code. Report the effect and evidence without automatically agreeing. External replies require authorization.
 
-Para comentários conflitantes ou desatualizados, veja [triagem e exemplos](references/triagem.md).
+For conflicting or outdated comments, see [triage and examples](references/triagem.md).

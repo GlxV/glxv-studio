@@ -1,8 +1,18 @@
-# Decisões com dependências e sinais de parada
+# Routing decisions and stopping conditions
 
+A typo in CLI help calls for checking the emitted line. For possible export corruption, save a copy, reproduce, distinguish muxing from playback and decode a fresh export to the end. File size and extension do not determine risk.
 
-Um typo em ajuda da CLI → confira a linha produzida. Um relatório de corrupção após exportação → congele uma cópia, reproduza, localize se o erro está no mux ou no player e valide uma nova saída até o fim. A extensão do arquivo alterado não mede o risco.
+## Discovery and coordination
 
-Separe partes independentes por entradas, arquivos que podem mudar e critério de aceitação. Delegar só com autorização e ganho líquido depois de fornecer o contexto, esperar e integrar. Se tudo depende do primeiro diagnóstico, faça-o localmente. Se há trabalho independente, dê ao outro agente um pacote de evidências sem induzir a conclusão. Una os resultados e teste a fronteira comum.
+Codex supports explicit selection and model selection. From CLI 0.176.0 the initial list normally omits descriptions. Use the actual picker or an explicit mention such as `$glxv-engineering:real-runtime-validation` when the intent is ambiguous. Do not guess paths, enable plugins or load the whole catalog.
 
-Pare quando o pedido tiver evidência adequada e nenhum risco material novo. Uma dúvida de documentação sobre Java não exige iniciar o jogo. Um pedido para atestar HUD em LAN exige evidência naquela sessão.
+| Signal | First action | Escalate only if |
+|---|---|---|
+| Request for a Java fact | Inspect the relevant declaration | Behavior differs at runtime |
+| Intermittent failure | systematic-debugging isolates the first bad state | A race needs an adversarial interleaving |
+| FPS claim | benchmark-methodology establishes a comparable trace | performance-profiling can distinguish a bottleneck |
+| LAN HUD change | minecraft-multiversion identifies the target row | A connected test client allows mc-pilot to collect evidence |
+
+For a handoff, provide the observed failure, input revision, writable files, expected result and remaining uncertainty. Delegate only when authorized and independent work saves more time than context transfer, waiting and integration cost. Keep blocking diagnosis local. Give reviewers reproducible inputs without suggesting a conclusion. Verify the shared boundary after integration. Stop when the promised outcome is supported and no new material risk remains.
+
+[Codex · Skills](https://developers.openai.com/codex/skills) · [Codex · Plugins](https://developers.openai.com/codex/plugins/build)

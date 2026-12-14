@@ -6,6 +6,8 @@ import math
 from pathlib import Path
 from statistics import fmean, median
 
+_locale = Path(__file__).resolve().parent / "../../../locale.txt"
+_PT = _locale.is_file() and _locale.read_text(encoding="utf-8").strip() == "pt-br"
 
 def distribution(values):
     ordered = sorted(values)
@@ -79,9 +81,9 @@ def summarize(stream, frames=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=("Resuma lotes fixos ou uma coluna de intervalos entre quadros em ms. Sem pacotes externos." if _PT else __doc__))
     parser.add_argument("csv_path", type=Path)
-    parser.add_argument("--frames-ms", metavar="COLUMN", help="one homogeneous frame capture, interval column in ms")
+    parser.add_argument("--frames-ms", metavar="COLUMN", help=("uma captura homogênea, coluna de intervalos em ms" if _PT else "one homogeneous frame capture, interval column in ms"))
     args = parser.parse_args()
     try:
         with args.csv_path.open(encoding="utf-8-sig", newline="") as data:

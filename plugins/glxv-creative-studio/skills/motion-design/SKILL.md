@@ -1,14 +1,14 @@
 ---
 name: motion-design
-description: Escolha ritmo, peso, easing e coreografia quando uma transição ou sequência animada exigir direção de movimento.
+description: Choose timing, weight, easing, and choreography when a transition or animated sequence needs motion direction.
 license: MIT
 metadata:
-  author: "LottieFiles, adaptação local GLXV"
+  author: "LottieFiles / GLXV"
   version: "1.0.0"
 ---
 
 # Motion Design
 
-Escolha a função do movimento. Para feedback, comece pela resposta ao gesto. Para narrativa, marque antecipação, ação principal e acomodação. Faça o movimento secundário acompanhar o peso e a hierarquia sem atrasar a leitura. Use os tempos do [guia original LottieFiles](guia-lottiefiles.md) como referência inicial e consulte a seção File Reference para os casos específicos. Os recursos externos citados pelo autor são opcionais. Nenhum MCP é requisito da adaptação.
+Decide what the motion should accomplish. For feedback, start with the response to the gesture. For storytelling, map out anticipation, the main action, and settling. Use secondary motion to convey weight and hierarchy without delaying comprehension. Start with the timings in the [original LottieFiles guide](guia-lottiefiles.md) and consult the File Reference section for specific cases. The external resources cited by the author are optional. This adaptation requires no MCP server.
 
-Exemplo — em uma pilha de cartões, faça a ação principal resolver primeiro, sobreponha entradas secundárias e verifique o atraso total no último cartão. Confira a trajetória quadro a quadro e na velocidade final, colisões, legibilidade e interrupção. Se a coreografia parecer lenta, reduza o atraso acumulado antes de acelerar todas as curvas. Para uma interface, preserve uma alternativa com movimento reduzido.
+For example, in a stack of cards, let the main action resolve first, overlap secondary entrances, and check the cumulative delay on the last card. Review the path frame by frame and at full speed. Check for collisions, legibility, and how the sequence handles interruptions. If the choreography feels slow, reduce the cumulative delay before speeding up every curve. For interfaces, preserve a reduced-motion alternative.

@@ -1,22 +1,22 @@
-# Onde o dado divergiu pela primeira vez
+# Where the data first diverged
 
-Parta da exceção mais próxima da falha original, seguindo causas encadeadas e logs anteriores ao erro final. Anote o valor inválido, seu produtor e o último valor correto. Suba pela pilha até a primeira transição errada. Em filas e processos, correlacione pedido, produtor, consumidor, versão e ordem dos eventos. Relógios de máquinas diferentes podem divergir.
+Start with the exception closest to the original failure, following chained causes and logs preceding the final error. Note the invalid value, its producer, and the last correct value. Walk up the stack to the first incorrect transition. Across queues and processes, correlate the request, producer, consumer, version, and event order. Clocks on different machines may disagree.
 
-## Exemplo de configuração
+## Configuration example
 
-O build encontra uma biblioteca e o aplicativo falha ao carregá-la. Compare o artefato resolvido, o empacotado e o efetivamente carregado por nome, versão e hash. Se os dois primeiros coincidem, teste iniciar a mesma cópia com um caminho de carga controlado. Evite reconstruir tudo antes de preservar o artefato que falhou. Uma exceção secundária na limpeza pode ocultar o primeiro erro.
+The build finds a library and the application fails to load it. Compare the resolved, packaged, and actually loaded artifacts by name, version, and hash. If the first two match, try starting the same copy with a controlled load path. Preserve the failing artifact before attempting a full rebuild. A secondary exception during cleanup can hide the first error.
 
-## Exemplo de efeito no disco
+## Example of a disk side effect
 
-Um teste grava na raiz do projeto. Antes da escrita, capture a pilha, o identificador do teste e se o destino estava ausente, vazio ou relativo. Registre só informações necessárias e sem segredos. Verifique se um inicializador leu uma fixture antes de ela receber diretório temporário. Um caminho vazio resolvido contra o diretório atual parece válido depois da normalização.
+A test writes to the project root. Before the write, capture the stack, test identifier, and whether the destination was missing, empty, or relative. Record only necessary information and exclude secrets. Check whether an initializer read a fixture before it was assigned a temporary directory. An empty path resolved against the current directory looks valid after normalization.
 
-Escolha camadas com funções distintas.
+Choose layers with distinct responsibilities.
 
-1. Rejeite valores ausentes ou vazios na entrada antes da normalização.
-2. Na operação, confirme o destino autorizado, resolvendo o caminho real do ancestral existente e examinando links ou junctions.
-3. Na fixture, dê a cada teste uma raiz exclusiva. Restrinja efeitos à cópia descartável.
-4. Teste o caminho negativo, confirme a ausência de escrita fora da raiz e retire a instrumentação transitória.
+1. Reject missing or empty input values before normalization.
+2. During the operation, confirm the authorized destination by resolving the real path of the existing ancestor and inspecting links or junctions.
+3. In the fixture, give each test a unique root. Confine side effects to the disposable copy.
+4. Test the negative path, confirm that no writes occurred outside the root, and remove temporary instrumentation.
 
-## Se a falha não reaparecer
+## If the failure does not recur
 
-Registre o denominador, as variações tentadas e o que permanece plausível. Sob urgência, uma reversão autorizada pode restaurar o serviço sem identificar a causa. Preserve evidência para a próxima ocorrência. Só repita operações idempotentes com prazo e limite definidos. Um timeout não informa se o outro lado já aplicou uma escrita.
+Record the total number of attempts, variations tried, and remaining plausible explanations. In an emergency, an authorized rollback can restore service without identifying the cause. Preserve evidence for the next occurrence. Retry only idempotent operations with a defined deadline and attempt limit. A timeout cannot tell you whether the other side has already applied a write.

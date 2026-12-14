@@ -1,14 +1,14 @@
 ---
 name: unreal-engine-modding
-description: "Diagnostique mods locais autorizados de UE4 ou UE5, UE4SS, Lua, Blueprints, assets e saves."
+description: "Diagnose authorized local UE4 or UE5 mods involving UE4SS, Lua, Blueprints, assets or saves."
 ---
 
-# Mods Unreal Engine
+# Unreal Engine mods
 
-Identifique versão da engine, build real do jogo, versão UE4SS, ordem e método de implantação dos mods. Preserve configuração e saves. Confira se a pasta implantada e staging são hardlinks antes de editar. Crie cópia isolada e estabeleça o último cenário funcional.
+Identify the engine version, game build, UE4SS version, mod order and deployment method. Preserve settings and saves. Check whether deployed files and staging are hardlinked before editing. Use an isolated copy and establish the last working scenario.
 
-Correlacione crash log, log Lua e evento do jogo. Separe falha de montagem de asset, símbolo refletido ausente e referência inválida após troca de mapa. Reproduza sem o mod suspeito, com ele sozinho e no conjunto necessário. Restaure o estado de teste. Sem reproduzir a sequência original, declare o alcance limitado do resultado.
+Correlate the crash log, Lua log and game event. Distinguish asset mounting failures, missing reflected symbols and stale references after map travel. Compare without the suspect mod, with it alone and with the necessary set. Restore test state. Limit conclusions if the original sequence cannot be reproduced.
 
-[Isolamento de crashes de ciclo de vida](references/field.md)
+[Isolating lifecycle crashes](references/field.md)
 
-**Exemplo** — Isole a causa de um crash após respawn que só aparece com dois mods Lua ativos.
+**Example** — Isolate a crash after respawn that occurs only with two Lua mods enabled.

@@ -1,14 +1,14 @@
 ---
 name: persistent-engineering
-description: "Conduza trabalhos longos, retomáveis ou em Persistent Mode com critérios mensuráveis, reavaliação e encerramento."
+description: "Manage long-running, resumable, or Persistent Mode work with measurable criteria, reassessment, and clear stopping conditions."
 ---
 
-# Execução prolongada
+# Long-Running Work
 
-Defina resultado observável, limites e condição de parada. Comece por uma fatia que teste a maior incerteza. Em cada marco registre estado recuperável, mudança de hipótese, evidência e próxima decisão. Verifique a integração antes de ampliar a execução.
+Define an observable outcome, boundaries, and a stopping condition. Start with a small portion that tests the biggest uncertainty. At each milestone, record recoverable state, changes to the hypothesis, evidence, and the next decision. Verify integration before expanding the run.
 
-Se repetir uma falha, identifique qual nova informação uma próxima tentativa pode trazer. Sem progresso, mude a variável decisiva ou isole o bloqueio e avance nas partes independentes. Em operações não idempotentes confira o efeito anterior antes de repetir. Finalize quando o critério estiver satisfeito ou quando o restante depender de autorização ou recurso indisponível.
+If a failure recurs, identify what new information another attempt could provide. If progress stalls, change the decisive variable or isolate the blocker and advance independent work. For non-idempotent operations, check the previous effect before retrying. Finish when the criterion is met or when remaining work depends on authorization or an unavailable resource.
 
-[Recuperação e limites do runtime](references/field.md)
+[Recovery and runtime limits](references/field.md)
 
-**Exemplo** — Retome este lote de conversões, processe só os trechos pendentes e pare quando todos decodificarem.
+**Example** — Resume this conversion batch, process only pending segments, and stop when all segments decode successfully.

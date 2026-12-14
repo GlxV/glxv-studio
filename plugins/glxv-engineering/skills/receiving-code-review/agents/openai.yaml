@@ -1,4 +1,4 @@
 interface:
-  display_name: "Responder à revisão com evidências"
-  short_description: "Avalie tecnicamente cada observação de revisão"
-  default_prompt: "Use $receiving-code-review — Confronte os comentários da revisão com o código atual."
+  display_name: "Respond to review with evidence"
+  short_description: "Evaluate the technical merits of each review comment"
+  default_prompt: "Use $receiving-code-review — Check the review comments against the current code."

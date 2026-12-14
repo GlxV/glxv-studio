@@ -1,6 +1,6 @@
 # Third-party notices
 
-GLXV Studio 1.0.0 includes the following MIT-licensed material. The original copyright and permission notices are included with the relevant plugin. The GLXV license applies to the original contributions.
+GLXV Studio 1.1.0 includes the following MIT-licensed material. The original copyright and permission notices are included with the relevant plugin. The GLXV license applies to the original contributions.
 
 ## GLXV Engineering
 
@@ -12,7 +12,7 @@ Eleven workflows adapt local derivatives of [v5.0.7](https://github.com/obra/sup
 
 ## GLXV Creative Studio
 
-**[Motion Design Skill](https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb)** · Copyright (c) 2025 LottieFiles. [Full MIT text](plugins/glxv-creative-studio/licenses/LottieFiles-MIT.txt). Includes the original 1.0.0 guide and reference materials with a GLXV entry point. Hosted export services mentioned in the upstream guide are optional. No external service is configured by installation.
+**[Motion Design Skill](https://github.com/LottieFiles/motion-design-skill/tree/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb)** · Copyright (c) 2025 LottieFiles. [Full MIT text](plugins/glxv-creative-studio/licenses/LottieFiles-MIT.txt). Includes localized adaptations of the 1.0.0 guide and references with a GLXV entry point. Hosted export services mentioned in the upstream guide are optional. No external service is configured by installation.
 
 ## External tools
 

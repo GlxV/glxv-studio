@@ -1,16 +1,16 @@
 ---
 name: skill-router
-description: "Escolha o fluxo mínimo quando há várias especialidades plausíveis, dependências ou risco desigual. Dispense a triagem para ajustes óbvios."
+description: "Choose a small workflow when specialties overlap, work has dependencies or risks differ. Skip triage for obvious edits."
 ---
 
-# Seleção de skills
+# Skill selection
 
-Use só as descrições já oferecidas pelo runtime. Se há uma tarefa inequívoca, comece direto. A skill orienta uma decisão, não intercepta prompts, ativa hooks ou importa outras skills.
+Use the names and paths exposed by this session. Descriptions may be absent. Respect explicit mentions. This guide cannot intercept requests, invoke other skills or enforce a sequence.
 
-- Confira o estado relevante (diff local, falha observada, teste e ferramentas disponíveis). Uma alteração local reversível com causa clara pede um teste focado. Em causa incerta, reproduza e isole a primeira divergência antes de ampliar o escopo.
-- Identifique o que pode quebrar, quem seria afetado e quanto custa reverter. Migrações, concorrência, dados únicos ou APIs compartilhadas justificam evidência negativa, ensaio de reversão e revisão orientada a risco.
-- Use um especialista se mudar a ação ou a qualidade da prova. Só carregue o próximo ao surgir uma lacuna, respeite invocações explícitas e mantenha a lista de leituras já feitas. Se um recurso faltar, reduza a alegação ao que conseguiu observar.
+Identify the next uncertainty that changes the outcome. Check the current diff, available tools, test surface and cost of undoing the change. A reversible edit with an obvious cause needs a focused check. For an unexplained regression, reproduce the first divergence. For shared state, migrations or concurrency, add a negative control, rollback rehearsal or independent review where justified.
 
-[Decisões com dependências e sinais de parada](references/field.md)
+Consult a specialist only if it changes the next action or the evidence. Reuse decisions and avoid recursive routing. If a capability is missing, narrow the claim. Follow the user's language regardless of the package locale.
 
-**Exemplo** — Escolha como validar uma alteração de HUD que também afeta o host LAN.
+[Routing decisions and stopping conditions](references/field.md)
+
+**Example** — Choose checks for a HUD change that affects the LAN host.

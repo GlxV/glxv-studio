@@ -1,15 +1,15 @@
 ---
 name: performance-profiling
-description: Investigar com perfis e rastros a causa de lentidão, stutter, latência, contenção, uso de CPU/GPU, memória ou I/O em Java e programas nativos. Use para localizar gargalos. Para desenhar uma comparação estatística entre versões use benchmark-methodology.
+description: "Use profiles and traces to investigate slowdowns, stutter, latency, contention, CPU/GPU usage, memory, or I/O in Java and native programs. Use to locate bottlenecks. For statistical comparisons between versions, use benchmark-methodology."
 ---
 
-# Diagnóstico de desempenho
+# Performance Diagnostics
 
-Defina o sintoma observável, o trecho da execução e a unidade. Escolha uma captura curta que inclua o problema e um intervalo saudável. Verifique ferramenta, permissões, relógio, filtros e carga extra da coleta antes de atribuir causa.
+Define the observable symptom, execution window, and unit of measurement. Choose a short capture that includes the problem and a healthy interval. Check the tool, permissions, clock, filters, and collection overhead before assigning a cause.
 
-- JVM com gravação local autorizada → [JFR, alocação, JIT e bloqueios](references/jvm.md). Um JDK 17+ pode executar `java scripts/JfrDigest.java perfil.jfr` para contar eventos e listar métodos no topo das pilhas amostradas.
-- Aplicação nativa, GPU ou travadas na apresentação → [Windows, frames e recursos](references/windows.md). Escolha um rastro segundo a hipótese, sem iniciar coletores globais por rotina.
+- JVM with an authorized local recording → [JFR, allocation, JIT, and locks](references/jvm.md). With JDK 17+, run `java scripts/JfrDigest.java perfil.jfr` to count events and list methods at the top of sampled stacks.
+- Native application, GPU, or presentation stalls → [Windows, frames, and resources](references/windows.md). Choose a trace based on the hypothesis. Avoid starting system-wide collectors by default.
 
-Relacione o caminho crítico ao intervalo ruim. Uma thread quente pode estar fora desse caminho. Registre o que a ferramenta não observa e qual medição diferencia as hipóteses restantes. Após qualquer correção, repita a carga e valide a métrica percebida com a coleta pesada desligada.
+Correlate the critical path with the slow interval. A busy thread may lie outside that path. Record what the tool cannot observe and which measurement distinguishes the remaining hypotheses. After any fix, repeat the workload and validate the user-facing metric with heavy collection disabled.
 
-**Exemplo** · “O p99 de frame piora ao carregar mapas.” Sincronize as pausas e leituras com os frames lentos. Se os eventos estiverem desabilitados ou sem amostras suficientes, informe a lacuna e escolha uma captura melhor antes de ajustar o heap.
+**Example** · “P99 frame time gets worse when loading maps.” Align pauses and reads with slow frames. If events are disabled or samples are insufficient, report the gap and choose a better capture before tuning the heap.

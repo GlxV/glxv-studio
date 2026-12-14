@@ -1,10 +1,10 @@
-# Separar tempo, ordem e resíduo
+# Separating timing, order, and residual state
 
-Fixe versão, semente, agendamento e grau de paralelismo quando possível. Compare a frequência por tentativas equivalentes, incluindo as falhas. Teste o caso isolado, depois em ordem invertida e novamente com concorrência. Se só falha em conjunto, reduza o prefixo preservando a ordem e execute o suspeito seguido da vítima numa nova cópia. Um efeito dependente de dois testes pode escapar à investigação individual.
+Fix the version, seed, scheduling, and degree of parallelism where possible. Compare frequencies across equivalent attempts, including failures. Test the case in isolation, then in reverse order, and again with concurrency. If it fails only in a group, shorten the preceding sequence while preserving order and run the suspect followed by the affected test in a fresh copy. Investigating tests individually can miss effects that depend on two tests.
 
-## Esperar uma condição
+## Waiting for a condition
 
-Prefira assinar eventos antes da ação. Se só houver leitura, use relógio monotônico, prazo limitado e estado atualizado. Filtre pelo identificador da operação para descartar eventos antigos. Exemplo em JavaScript para um leitor síncrono rápido que devolve o histórico atual.
+Prefer subscribing to events before the action. If you can only read state, use a monotonic clock, a bounded deadline, and fresh state. Filter by operation identifier to discard stale events. This JavaScript example uses a fast synchronous reader that returns the current history.
 
 ```js
 async function aguardar(ler, corresponde, minimo = 1, prazoMs = 2000) {
@@ -14,17 +14,17 @@ async function aguardar(ler, corresponde, minimo = 1, prazoMs = 2000) {
     encontrados = ler().filter(corresponde)
     if (encontrados.length >= minimo) return encontrados
     const restante = fim - performance.now()
-    if (restante <= 0) throw new Error('Eventos observados ' + encontrados.length + '/' + minimo)
+    if (restante <= 0) throw new Error('Observed events ' + encontrados.length + '/' + minimo)
     await new Promise(resolve => setTimeout(resolve, Math.min(20, restante)))
   }
 }
 ```
 
-Por exemplo, filtre `e => e.id === id && e.tipo === 'quadro'` e espere dois eventos. Se o histórico for descartável, acumule os eventos na assinatura e solte o ouvinte em `finally`. Se a duração for o comportamento testado, sincronize o início antes de avançar um relógio virtual ou medir o intervalo real com margem justificada.
+For example, filter with `e => e.id === id && e.tipo === 'quadro'` and wait for two events. If history can be discarded, accumulate events in the subscription and remove the listener in `finally`. If duration is the behavior under test, synchronize the start before advancing a virtual clock or measuring the real interval with a justified tolerance.
 
-## Qual teste criou o arquivo?
+## Which test created the file?
 
-O [auxiliar Python](../scripts/find_polluter.py) observa uma criação persistente entre processos. Use Python 3.10+ em raiz descartável, sem escritores concorrentes. Exemplo PowerShell, com `$skill` apontando para esta skill.
+The [Python helper](../scripts/find_polluter.py) detects file creation that persists across processes. Use Python 3.10+ in a disposable root directory with no concurrent writers. This PowerShell example assumes `$skill` points to this skill.
 
 ```powershell
 python -I "$skill/scripts/find_polluter.py" 'temp/estado.json' 'tests/**/test_*.py'
@@ -32,6 +32,6 @@ python -I "$skill/scripts/find_polluter.py" 'temp/estado.json' 'tests/**/test_*.
 $LASTEXITCODE
 ```
 
-A primeira chamada só lista. Antes da segunda, revise o executor e os testes. Use um executável confiável, de preferência por caminho absoluto. O argumento `{test}` ocupa uma posição inteira e recebe um caminho relativo à raiz. Ajuste o executor para aceitar um arquivo por chamada. O script não cria uma sandbox, não apaga o resíduo e não controla descendentes deixados pelo executor.
+The first call only lists matches. Before the second, review the runner and tests. Use a trusted executable, preferably by absolute path. The `{test}` argument occupies a whole argument position and receives a path relative to the root. Configure the runner to accept one file per invocation. The script provides no sandbox, leaves residual state in place, and does not control descendants left behind by the runner.
 
-O código 1 indica que o alvo surgiu, inclusive se o teste falhou. Confira também `returncode`. Zero com `clean` cobre apenas os processos selecionados. Zero com `preview` indica simulação. Código 2 indica falha de execução, tempo excedido, seleção vazia ou estado inicial inadequado. Um arquivo transitório, alteração em memória ou contaminação entre testes no mesmo processo exige instrumentar o executor. Confirme o suspeito em uma cópia nova, com e sem o teste.
+Exit code 1 means the target appeared, even if the test failed. Check `returncode` as well. Zero with `clean` covers only the selected processes. Zero with `preview` indicates a dry run. Code 2 indicates execution failure, timeout, an empty selection, or unsuitable initial state. A transient file, in-memory change, or cross-test contamination within one process requires instrumenting the runner. Confirm the suspect in a fresh copy, with and without the test.

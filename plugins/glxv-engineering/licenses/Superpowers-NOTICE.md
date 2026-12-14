@@ -1,15 +1,15 @@
-# Atribuição de Superpowers
+# Superpowers attribution
 
-O núcleo GLXV Engineering em português adapta as onze skills locais derivadas de [Superpowers](https://github.com/obra/superpowers), de Jesse Vincent. A comparação usou o [código da tag v5.0.7](https://github.com/obra/superpowers/tree/1f20bef3f59b85ad7b52718f822e37c4478a3ff5/skills) e a cópia do plugin Codex 6.3.0 identificada localmente por `31d70cc1`.
+The Portuguese-language GLXV Engineering core adapts eleven local skills derived from Jesse Vincent’s [Superpowers](https://github.com/obra/superpowers). The comparison used the [source at tag v5.0.7](https://github.com/obra/superpowers/tree/1f20bef3f59b85ad7b52718f822e37c4478a3ff5/skills) and the copy of the Codex 6.3.0 plugin identified locally by `31d70cc1`.
 
-Copyright (c) 2025 Jesse Vincent. A [licença MIT original](Superpowers-MIT.txt) acompanha estas adaptações. Preserve o aviso e o texto integral da licença ao redistribuir as partes correspondentes.
+Copyright (c) 2025 Jesse Vincent. The [original MIT license](Superpowers-MIT.txt) accompanies these adaptations. Retain the notice and the full license text when redistributing the relevant portions.
 
-## Abrangência
+## Scope
 
-- `brainstorming`, `writing-plans`, `executing-plans` e `verification-before-completion` incorporam técnicas de desenho, planejamento, retomada e verificação.
-- `systematic-debugging` e `test-driven-development` adaptam o rastreamento de causa, espera por condição, detecção de resíduos e desenho de testes. Os ensaios de instruções aproveitam princípios de `writing-skills`.
-- `subagent-driven-development`, `requesting-code-review` e `receiving-code-review` integram técnicas de revisão e os critérios de `dispatching-parallel-agents`.
-- `using-git-worktrees` e `finishing-a-development-branch` aproveitam as práticas de isolamento, reconhecimento do checkout e integração.
-- Os três auxiliares `compare.cjs`, `find_polluter.py` e `coordination.py` foram reimplementados para este pacote. Recuperam funções do companheiro visual, de `find-polluter.sh` e dos utilitários `sdd-workspace`, `task-brief` e `review-package`.
+- `brainstorming`, `writing-plans`, `executing-plans`, and `verification-before-completion` incorporate techniques for design, planning, resuming work, and verification.
+- `systematic-debugging` and `test-driven-development` adapt techniques for root cause tracing, condition-based waiting, detecting residual state, and test design. Instruction tests draw on principles from `writing-skills`.
+- `subagent-driven-development`, `requesting-code-review`, and `receiving-code-review` incorporate review techniques and the criteria from `dispatching-parallel-agents`.
+- `using-git-worktrees` and `finishing-a-development-branch` draw on practices for isolation, checkout identification, and integration.
+- The three helpers `compare.cjs`, `find_polluter.py`, and `coordination.py` were reimplemented for this package. They reproduce functionality from the visual companion, `find-polluter.sh`, and the `sdd-workspace`, `task-brief`, and `review-package` utilities.
 
-A seleção proporcional e a consulta às ferramentas disponíveis substituem a ativação geral de `using-superpowers`. Os arquivos de configuração de outras plataformas, a identidade visual original, os hooks e os processos de inicialização do Superpowers não fazem parte desta distribuição.
+Proportional skill selection and checks for available tools replace the blanket activation of `using-superpowers`. This distribution excludes configuration files for other platforms, the original visual identity, hooks, and Superpowers startup processes.

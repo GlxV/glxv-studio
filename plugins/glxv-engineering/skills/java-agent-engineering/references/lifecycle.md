@@ -1,26 +1,26 @@
-# Entrada, visibilidade e ciclo de vida
+# Entry points, visibility, and lifecycle
 
-Para a inicialização, confira `Premain-Class` na seção principal do manifesto e `public static void premain(String, Instrumentation)` ou a forma de um argumento. `Agent-Class` refere-se à entrada dinâmica. A exceção não tratada durante `premain` pode abortar a JVM. A falha de um transformer pode deixar a aplicação rodando sem a alteração.
+For startup, check `Premain-Class` in the main section of the manifest and look for `public static void premain(String, Instrumentation)` or its single-argument form. `Agent-Class` specifies the dynamic entry point. An uncaught exception during `premain` can abort the JVM. A transformer failure can leave the application running unchanged.
 
-O [leitor de manifesto](../scripts/agent_manifest.py) verifica nome, atributos duplicados, continuação de linhas, presença e magic da classe base no próprio JAR. Rejeita cabeçalhos ambíguos ou manifestos acima de 1 MiB. Pacotes que dependem de entrada externa ou apenas versionada exigem inspeção própria. Ele não atesta assinatura, método, dependências, integridade completa ou confiança.
+The [manifest reader](../scripts/agent_manifest.py) checks the name, duplicate attributes, line continuations, and the presence and magic number of the base class in the JAR itself. It rejects ambiguous headers and manifests larger than 1 MiB. Inspect packages that rely on an external or versioned-only entry point separately. The reader cannot establish signature validity, method availability, dependency completeness, overall integrity, or trustworthiness.
 
 ```powershell
 & "$jdk/bin/javap.exe" -classpath probe.jar -p -s glxv.probe.DemoAgent
 & "$jdk/bin/java.exe" -Xverify:all -javaagent:probe.jar=demo -cp "demo.jar;asm-9.9.jar" glxv.demo.Demo smoke
 ```
 
-O segundo comando pressupõe os JARs verificados da demonstração na pasta atual. No Windows as aspas preservam o separador de classpath. Quando o caminho contém espaços, passe a opção inteira como um argumento, por exemplo `"-javaagent:$probe=demo"`.
+The second command assumes the verified demo JARs are in the current directory. On Windows, the quotes preserve the classpath separator. If a path contains spaces, pass the entire option as one argument, for example `"-javaagent:$probe=demo"`.
 
-## Carregadores
+## Class loaders
 
-A identidade da classe inclui o carregador que a define. Delimite alvo por nome interno, loader, módulo quando necessário e origem esperada. Trate `loader == null` como bootstrap. Evite carregar a própria classe em transformação ou resolver recursivamente dependências por reflexão ou logging no callback. Código inserido resolve símbolos no contexto da classe transformada. Um helper visível ao agente pode ficar invisível para o alvo.
+Class identity includes the defining loader. Narrow the target by internal name, loader, module when necessary, and expected origin. Treat `loader == null` as the bootstrap loader. Avoid loading the class being transformed or recursively resolving dependencies through reflection or logging in the callback. Inserted code resolves symbols in the context of the transformed class. A helper visible to the agent may be invisible to the target.
 
-Se houver `LinkageError`, registre a primeira causa, as origens e os loaders dos dois lados. Investigue versões incompatíveis de ASM, descritores ausentes, pacotes duplicados e acesso entre módulos. Isole dependências quando necessário e respeite licenças. Não abra módulos em massa para esconder uma incompatibilidade.
+For `LinkageError`, record the first cause, origins, and loaders on both sides. Investigate incompatible ASM versions, missing descriptors, duplicate packages, and cross-module access. Isolate dependencies when necessary and respect licenses. Avoid opening modules in bulk to mask an incompatibility.
 
-## Apenas quando a classe já estiver carregada
+## Only if the class is already loaded
 
-Avalie reinício controlado antes de alterar uma JVM viva. Para retransformation, confira `Can-Retransform-Classes`, `isRetransformClassesSupported()` e `isModifiableClass(type)`. Um transformer que precisa rodar novamente deve ter sido registrado com a capacidade apropriada. A JVM reutiliza a saída anterior dos incapazes de retransformation. A entrada pode ter pool de constantes reorganizado e já incorporar outros agentes.
+Consider a controlled restart before modifying a live JVM. For retransformation, check `Can-Retransform-Classes`, `isRetransformClassesSupported()`, and `isModifiableClass(type)`. A transformer that needs to run again must have been registered with the appropriate capability. The JVM reuses the previous output of transformers that lack retransformation support. The input may have a reordered constant pool and already include changes from other agents.
 
-Mantenha compatibilidade estrutural, sem criar/remover membros, trocar assinaturas ou hierarquia durante a retransformation. Teste duas passagens e procure duplicação da sonda. Frames em execução podem concluir com código anterior. `removeTransformer` interrompe registros futuros, sujeito a callbacks em trânsito, e não desfaz bytecode já instalado. Planeje restauração autorizada ou reinício e confira a saída após a reversão.
+Maintain structural compatibility during retransformation. Do not add or remove members or change signatures or the class hierarchy. Test two passes and check for duplicate probes. Active frames may finish running the previous code. `removeTransformer` unregisters the transformer for future calls, subject to in-flight callbacks, and leaves installed bytecode in place. Plan an authorized restoration or restart and check the output after rollback.
 
-Fontes · [Pacote java.lang.instrument](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html), [Instrumentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/Instrumentation.html) e [ClassFileTransformer](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/ClassFileTransformer.html).
+Sources · [java.lang.instrument package](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html), [Instrumentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/Instrumentation.html), and [ClassFileTransformer](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/ClassFileTransformer.html).

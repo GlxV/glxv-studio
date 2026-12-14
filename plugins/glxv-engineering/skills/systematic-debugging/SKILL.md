@@ -1,15 +1,15 @@
 ---
 name: systematic-debugging
-description: Investigue falhas sem causa demonstrada, regressões, crashes, builds quebrados ou testes intermitentes. Dispense a investigação extensa quando causa e correção já forem evidentes.
+description: Investigate failures with no demonstrated cause, regressions, crashes, broken builds, or flaky tests. Skip extended investigation when both cause and fix are already clear.
 ---
 
-# Diagnóstico orientado por evidências
+# Evidence-based debugging
 
-Capture o sintoma exato, a primeira falha relevante e o cenário mínimo. Registre versão, entrada, frequência e diferenças frente a um caso que funciona. Compare alterações recentes, configuração e dependências.
+Capture the exact symptom, first relevant failure, and minimal scenario. Record the version, input, frequency, and differences from a working case. Compare recent changes, configuration, and dependencies.
 
-Siga o dado ou estado incorreto de volta à origem. Em cada fronteira, compare o que saiu de uma camada com o que chegou à próxima. Formule uma hipótese falsificável e mude uma variável. Se o resultado contrariar a previsão, revise a hipótese antes de editar mais código.
+Trace incorrect data or state back to its source. At each boundary, compare what left one layer with what reached the next. Form a falsifiable hypothesis and change one variable. If the result contradicts the prediction, revise the hypothesis before editing more code.
 
-Crie um caso de regressão, corrija a origem e repita o cenário inicial e um controle vizinho. Após falhas sucessivas, especialmente três hipóteses rejeitadas, reavalie o modelo do sistema, o isolamento e o próprio teste. Se persistir incerteza, separe causa, mitigação e observação ainda necessária.
+Create a regression case, fix the root cause, and rerun the original scenario and a closely related control. After repeated failures, especially three rejected hypotheses, reassess your model of the system, isolation, and the test itself. If uncertainty remains, distinguish the cause, mitigation, and observations still needed.
 
-- Para [rastrear a origem e distribuir validações](references/origem.md), inclusive entre processos.
-- Para [corridas, esperas e testes que deixam resíduos](references/intermitencia.md), com exemplos e auxiliar de diagnóstico em Windows.
+- See [tracing the source and distributing validation checks](references/origem.md), including across processes.
+- See [race conditions, waits, and tests that leave residual state](references/intermitencia.md) for examples and a Windows diagnostic helper.

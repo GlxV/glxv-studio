@@ -1,26 +1,20 @@
-# Contributing to GLXV Studio
+# Contributing
 
-For a bug report, include the plugin version, Codex surface, operating system, a minimal prompt, the observed behavior and the behavior you expected. Replace private paths and data with small fixtures. Never attach credentials, personal logs, game saves or copyrighted assets you cannot share.
+Report the version, operating system, minimal prompt, expected and observed behavior. Replace private inputs with fixtures. Use a private channel for sensitive reports.
 
-## Making a change
+## Keep the editions together
 
-1. Fork the repository and create a branch from main. Keep each pull request focused on one observable improvement.
-2. Treat the skill description as a discovery contract. Give one prompt that should activate it and a nearby one that should stay lightweight. Move specialist details into a linked reference. Keep deterministic operations in small helpers with explicit input and output paths.
-3. Use a disposable workspace. Run the checks relevant to the change. Include the command, runtime version, result, any skipped steps and one failure case. For a visual change, include an authorized before/after sample.
-4. Update the catalog for changes to names or counts. Preserve upstream notices and document new dependencies, their licenses and why they are needed. By submitting original contributions you agree to provide them under the MIT license.
+1. Keep two sibling checkouts named after the branches. For wording corrections, edit only the affected language. For behavior changes, prepare linked pull requests targeting both branches. Copy the same script, asset or workflow to its counterpart. Translate descriptions, prompts and examples in place. Preserve commands, limits, evidence requirements, safety conditions, credits and the user's response language.
+2. Update the [catalog](docs/skills.md), both plugin versions and changelogs together for a release. Keep locale.txt specific to each language. Compare the proposed checkouts locally. CI compares against the current opposite branch. Paired changes can show drift until both commits land. Maintainers can push both reviewed tips atomically where permitted. Rerun checks on both tips before tagging.
+3. Review meaning manually. Checks compare paths, local link targets, metadata, versions, scripts and assets. They cannot establish translation accuracy. Include positive and negative examples, evidence and skipped checks. For discovery changes use a new session in a disposable profile.
 
-## Checks
+## Offline checks
 
-From the repository root, use Python 3.11 or newer and PyYAML for the structure check. The cache fixture uses only the Python standard library. The media fixture requires FFmpeg and FFprobe with H.264 and AAC encoders.
+From `en`, with Python 3.13, PyYAML and Node.js, run the following. From `pt-br`, replace the peer with `../en`. Original contributions are MIT licensed. Document dependencies and permissions.
 
 ```sh
-python tools/validate.py
-python -B -m unittest discover -s examples/cache -v
-python tools/test_media.py
+python tools/validate.py --peer ../pt-br
+python -B -m unittest discover -s examples/cache
+python -B -m unittest discover -s examples/jvm -p test_tools.py
+python -B -m unittest discover -s tools -p test_validate.py
 ```
-
-For a discovery change, install the checkout in a separate Codex profile and start a new session. Check both a matching request and an unrelated one. A manifest check cannot demonstrate runtime behavior.
-
-## Sensitive reports
-
-Avoid posting sensitive material in public issues. Use GitHub private vulnerability reporting if the repository offers it. Otherwise ask the maintainer for a private channel without disclosing technical details publicly.

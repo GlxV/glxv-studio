@@ -1,14 +1,14 @@
 ---
 name: using-git-worktrees
-description: Crie ou reutilize um worktree Git para isolar branches, preservar alterações locais ou testar em paralelo quando o isolamento for pedido ou útil. Dispense em edições pequenas sem conflito.
+description: Create or reuse a Git worktree to isolate branches, preserve local changes, or test in parallel when isolation is requested or useful. Skip small edits without conflicts.
 ---
 
-# Isolar um checkout
+# Isolate a checkout
 
-Confirme raiz, repositório dono, branch ou HEAD destacado, estado local e worktrees registrados. Distinga submódulo de checkout vinculado. Reutilize o isolamento existente se atender à tarefa.
+Confirm the root, owning repository, branch or detached HEAD, local state, and registered worktrees. Distinguish a submodule from a linked checkout. Reuse existing isolation if it meets the task's needs.
 
-Respeite o local e o vínculo com a sessão exigidos pelo ambiente. Na ausência de regra, considere a convenção do projeto. Em destino interno, confirme que o caminho exato é ignorado. Valide base, nome livre e destino novo antes da criação. Nunca force reutilização nem mude a branch de outro checkout.
+Respect the location and session linkage required by the environment. If there is no rule, consider project conventions. For an internal destination, confirm that the exact path is ignored. Validate the base, unused name, and new destination before creation. Never force reuse or switch the branch of another checkout.
 
-Confirme caminho, HEAD e registro final. Prepare só o necessário após revisar scripts e dependências. Estabeleça uma linha de base e separe falhas preexistentes. Se a criação ou o vínculo falhar, inspecione o estado parcial antes de repetir.
+Confirm the path, HEAD, and final registration. Prepare only what is needed after reviewing scripts and dependencies. Establish a baseline and separate preexisting failures. If creation or linking fails, inspect the partial state before retrying.
 
-Veja [comandos e exceções no Windows](references/isolamento.md), inclusive para submódulos e diretórios com espaços.
+See [Windows commands and exceptions](references/isolamento.md), including submodules and directories with spaces.

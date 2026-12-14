@@ -1,4 +1,4 @@
 interface:
-  display_name: "Contexto e esforço"
-  short_description: "Reduza leituras e meça o uso de contexto"
-  default_prompt: "Use $reasoning-budget — Encontre a causa da falha neste log de 80 MB e indique quais trechos sustentam o diagnóstico."
+  display_name: "Context and effort"
+  short_description: "Reduce rereads and account for context usage"
+  default_prompt: "Use $reasoning-budget — Find the first causal failure in an 80 MB log and cite the relevant lines."

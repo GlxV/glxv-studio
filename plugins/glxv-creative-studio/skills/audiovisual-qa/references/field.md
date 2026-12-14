@@ -1,5 +1,6 @@
-# Inspeção temporal e limites dos detectores
+# Temporal inspection and detector limitations
 
+In PowerShell, replace `<skill>` with the skill directory before running the commands. If the path contains spaces, quote the entire script path. Use a fresh output directory with a copy of `entrega.mp4`.
 
 ```powershell
 python <skill>/scripts/scan.py entrega.mp4 --minimum 0.25
@@ -7,9 +8,9 @@ ffmpeg -n -i entrega.mp4 -ss 00:00:02.200 -t 0.4 -fps_mode passthrough frame-%04
 ffmpeg -n -i entrega.mp4 -ss 2 -t 1 -vn -c:a pcm_s16le trecho.wav
 ```
 
-Os filtros indicam candidatos com base no relógio do stream. Em gravações longas recorte janelas com sobreposição, registre o deslocamento e preserve os PTS. Conferir o arquivo inteiro por decode é diferente de rever toda a animação. A contagem de pixels pretos pode incluir fades. Silêncio pode ser pausa. Pico próximo de 0 dBFS pede conferir forma de onda e distorção audível. Dois frames iguais podem ser uma pose sustentada.
+The filters flag potential issues using the stream clock. For long recordings, extract overlapping windows, record the offset and preserve presentation timestamps (PTS). Decoding the entire file checks its integrity. Reviewing the full animation requires watching it. Black pixel counts can include fades. Silence might be a pause. If a peak approaches 0 dBFS, inspect the waveform and listen for distortion. Two identical frames may represent a held pose.
 
-- Cadência — compare deltas de PTS, duração e número de frames. Em panorâmica, siga contornos em quadros consecutivos e diferencie jitter de câmera, flicker de luz e aliasing de padrões finos. Use crops 1:1 para ringing, blocos e banding.
-- Corpo — compare centro de massa e trajetória das juntas, contato do pé com ponto fixo do chão, volume, oclusão e penetração em poses extremas. Uma câmera em movimento exige referência de cena.
-- Som — procure caudas truncadas, estalos e deriva entre transientes e ação no começo e fim. Verifique cada idioma e canal importante. Faça leitura em tamanho de destino para legendas, tipografia, margens e tempo em tela.
-- Reteste — confirme desaparecimento do defeito e preservação da intenção nos dois lados da emenda. [Filtros FFmpeg](https://ffmpeg.org/ffmpeg-filters.html)
+- Cadence — Compare PTS differences, duration and frame count. During a pan, track contours across consecutive frames to distinguish camera jitter, light flicker and aliasing in fine patterns. Use 1:1 crops to check for ringing, blocking and banding.
+- Body mechanics — Compare the center of mass and joint trajectories, foot contact with a fixed point on the ground, volume, occlusion and interpenetration at extreme poses. A moving camera requires a reference point in the scene.
+- Sound — Check for cut-off tails, clicks and drift between transients and on-screen action at the start and end. Check each relevant language and channel. Review subtitles, typography, margins and reading time at the intended display size.
+- Retesting — Confirm that the defect is gone and the intended effect survives on both sides of the edit. [FFmpeg filters](https://ffmpeg.org/ffmpeg-filters.html)

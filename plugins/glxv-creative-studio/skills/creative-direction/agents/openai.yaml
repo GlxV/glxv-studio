@@ -1,4 +1,4 @@
 interface:
-  display_name: "Direção criativa"
-  short_description: "Defina o ritmo e a linguagem visual da peça"
-  default_prompt: "Use $creative-direction — Crie uma abertura de quatro segundos para uma série de cenas 3D em formato vertical."
+  display_name: "Creative Direction"
+  short_description: "Define the pacing and visual language of a piece"
+  default_prompt: "Use $creative-direction to create a four-second opening for a series of vertical 3D scenes."

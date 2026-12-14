@@ -5,9 +5,11 @@ const crypto = require('node:crypto');
 const http = require('node:http');
 const path = require('node:path');
 
+const locale = path.resolve(__dirname, '../../../locale.txt');
+const pt = fs.existsSync(locale) && fs.readFileSync(locale, 'utf8').trim() === 'pt-br';
 const args = process.argv.slice(2);
 if (args[0] === '--help' || args.length < 2 || args.length > 4) {
-  console.error('Usage: node compare.cjs first.html second.html [third.html] [fourth.html]');
+  console.error(pt ? 'Uso: node compare.cjs a.html b.html [c.html] [d.html]' : 'Usage: node compare.cjs first.html second.html [third.html] [fourth.html]');
   process.exit(args[0] === '--help' ? 0 : 2);
 }
 const files = args.map(f => path.resolve(f));
@@ -20,7 +22,7 @@ function snapshot() {
   const screens = files.map(f => {
     const info = fs.lstatSync(f);
     if (!f.toLowerCase().endsWith('.html') || !info.isFile() ||
-        info.size < 1 || info.size > 512 * 1024) throw Error('Invalid HTML file');
+        info.size < 1 || info.size > 512 * 1024) throw Error(pt ? 'Arquivo HTML inválido' : 'Invalid HTML file');
     return new TextDecoder('utf-8', {fatal: true}).decode(fs.readFileSync(f));
   });
   const revision = crypto.createHash('sha256').update(JSON.stringify(screens)).digest('hex');
@@ -35,14 +37,14 @@ function escapeAttribute(value) {
 function render({screens, revision}, nonce) {
   const panels = screens.map((html, i) => `
     <article>
-      <h2>Alternativa ${letters[i]}</h2>
-      <iframe sandbox referrerpolicy="no-referrer" title="Alternativa ${letters[i]}"
+      <h2>${pt ? 'Alternativa' : 'Option'} ${letters[i]}</h2>
+      <iframe sandbox referrerpolicy="no-referrer" title="${pt ? 'Alternativa' : 'Option'} ${letters[i]}"
         srcdoc="${escapeAttribute(html)}"></iframe>
-      <button type="button" aria-pressed="false" value="${letters[i]}">Escolher ${letters[i]}</button>
+      <button type="button" aria-pressed="false" value="${letters[i]}">${pt ? 'Escolher' : 'Select'} ${letters[i]}</button>
     </article>`).join('');
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${pt ? 'pt-BR' : 'en'}"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GLXV Studio · Comparação</title>
+  <title>GLXV Studio · ${pt ? 'Comparação' : 'Comparison'}</title>
   <style>
     *{box-sizing:border-box}body{margin:0;background:#101319;color:#eef4ff;font:16px system-ui}
     main{max-width:1550px;margin:auto;padding:clamp(16px,3vw,46px)}
@@ -56,8 +58,8 @@ function render({screens, revision}, nonce) {
     button:hover,button[aria-pressed=true]{background:#1552cc}button:focus-visible{outline:3px solid #82dfff}
     p{color:#bed0e6}
   </style></head><body>
-  <main><header>GLXV STUDIO / DESIGN</header><h1>Compare as alternativas</h1>
-  <p id="status" role="status">Confira as prévias e escolha uma opção. A seleção pode ser alterada.</p>
+  <main><header>GLXV STUDIO / DESIGN</header><h1>${pt ? 'Compare as alternativas' : 'Compare options'}</h1>
+  <p id="status" role="status">${pt ? 'Confira as prévias e escolha uma opção. A seleção pode ser alterada.' : 'Review the previews and choose an option. You can change your selection.'}</p>
   <section>${panels}</section></main>
   <script nonce="${nonce}">
     const current = '${revision}';
@@ -72,9 +74,9 @@ function render({screens, revision}, nonce) {
         if (response.status === 409) return location.reload();
         if (!response.ok) throw Error();
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-        statusLine.textContent = 'Seleção registrada nesta versão: ' + button.value + '.';
+        statusLine.textContent = '${pt ? 'Seleção registrada nesta versão: ' : 'Choice recorded for this revision: '}' + button.value + '.';
       } catch {
-        statusLine.textContent = 'Seleção sem confirmação. Verifique a sessão local.';
+        statusLine.textContent = '${pt ? 'Seleção sem confirmação. Verifique a sessão local.' : 'Choice unconfirmed. Check the local session.'}';
       } finally { busy = false; }
     };
     async function watch() {
@@ -84,7 +86,7 @@ function render({screens, revision}, nonce) {
         if (response.headers.get('X-Revision') !== current) return location.reload();
         setTimeout(watch, 2500);
       } catch {
-        statusLine.textContent = 'Prévia indisponível. Confira os arquivos e recarregue a página.';
+        statusLine.textContent = '${pt ? 'Prévia indisponível. Confira os arquivos e recarregue a página.' : 'Preview unavailable. Check the files and reload the page.'}';
       }
     }
     setTimeout(watch, 2500);
@@ -92,7 +94,7 @@ function render({screens, revision}, nonce) {
 }
 
 try { snapshot(); } catch {
-  console.error('Use 2 to 4 readable UTF-8 .html files, 1 byte to 512 KiB each. No file links.');
+  console.error(pt ? 'Use de 2 a 4 arquivos .html UTF-8 legíveis de 1 byte a 512 KiB cada, sem links simbólicos.' : 'Use 2 to 4 readable UTF-8 .html files, 1 byte to 512 KiB each. No file links.');
   process.exit(2);
 }
 const server = http.createServer((req, res) => {

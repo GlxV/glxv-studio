@@ -1,24 +1,24 @@
-# Exemplo de plano verificável
+# Example of a verifiable plan
 
-Exemplo hipotético de extensão de um leitor de perfis. Use os nomes comprovados no projeto. Para extração automática, ponha as regras comuns antes da primeira tarefa e use títulos Markdown numerados como abaixo. Mantenha anexos fora da última tarefa se não pertencerem a ela.
+This hypothetical example extends a profile reader. Use names verified in the project. For automatic extraction, place shared rules before the first task and use numbered Markdown headings as shown below. Keep appendices outside the last task unless they belong to it.
 
-**Objetivo** — Ler perfis antigos sem perder a ordem das entradas. A especificação fica em `docs/perfis.md`.
+**Goal** — Read legacy profiles without losing entry order. The specification is in `docs/perfis.md`.
 
-**Restrições globais** — Python 3.11 no Windows. Sem novas dependências. Arquivo do usuário somente para leitura. UTF-8 com ou sem BOM.
+**Global constraints** — Python 3.11 on Windows. No new dependencies. Read-only access to the user's file. UTF-8 with or without a BOM.
 
-## Tarefa 1 — Leitor compatível
+## Task 1 — Compatible reader
 
-- Responsável pelo formato altera `app/perfis.py` e `tests/test_perfis.py`. Sem dependências da interface.
-- Consome `pathlib.Path` e expõe `ler(caminho: Path) -> list[str]`. Arquivo ausente propaga `FileNotFoundError`.
-- [ ] Com fixture de bytes `EF BB BF 42 0A 41`, espere `["B", "A"]`. Rode `python -m unittest tests.test_perfis` e confirme que a marca aparece indevidamente em B.
-- [ ] Trate a codificação na leitura e repita incluindo arquivo sem marca e caminho inexistente. Verifique também os bytes originais.
+- The format owner changes `app/perfis.py` and `tests/test_perfis.py`. No UI dependencies.
+- Accepts `pathlib.Path` and exposes `ler(caminho: Path) -> list[str]`. A missing file propagates `FileNotFoundError`.
+- [ ] With the byte fixture `EF BB BF 42 0A 41`, expect `["B", "A"]`. Run `python -m unittest tests.test_perfis` and confirm that the marker incorrectly appears in B.
+- [ ] Handle encoding when reading and repeat with additional cases for a file without a marker and a nonexistent path. Check the original bytes as well.
 
-## Tarefa 2 — Integração no seletor
+## Task 2 — Selector integration
 
-- Depende da tarefa 1. Responsável pela interface altera `app/menu.py` e `tests/test_menu.py`. Carregar via `ler`, exibir na ordem retornada e mostrar o erro sem substituir a lista anterior se o caminho sumir.
-- [ ] Rode `python -m unittest tests.test_menu` e abra o seletor com a mesma fixture. A ordem esperada é B, A. Renomeie apenas a cópia de teste e recarregue. A lista deve permanecer.
-- [ ] Rode `python -m unittest discover`. Em regressão, restaure o consumidor anterior apenas nas próprias mudanças e preserve a entrada.
+- Depends on task 1. The UI owner changes `app/menu.py` and `tests/test_menu.py`. Load via `ler`, display entries in the returned order, and show the error without replacing the previous list if the path disappears.
+- [ ] Run `python -m unittest tests.test_menu` and open the selector with the same fixture. Expect B, A in that order. Rename only the test copy and reload. The list must remain.
+- [ ] Run `python -m unittest discover`. If a regression occurs, restore the previous consumer by undoing only your own changes and preserve the input.
 
-## Como auditar o exemplo
+## How to audit the example
 
-O teste de bytes comprova a leitura. Só o segundo passo demonstra o estado visível. Um plano que manda ordenar no menu contradiria o requisito inicial. Verifique o ponto exato dessa divergência e atualize os testes afetados. Em execução por terceiros, inclua as restrições compartilhadas na entrega. Registre a última tarefa verificada e a evidência, sem impor commits.
+The byte test verifies reading. Only the second step demonstrates visible state. A plan that calls for sorting in the menu would contradict the initial requirement. Pinpoint the discrepancy and update affected tests. When handing off execution to others, include shared constraints. Record the last verified task and the evidence without requiring commits.

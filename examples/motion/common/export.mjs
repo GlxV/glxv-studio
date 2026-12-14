@@ -1,3 +1,5 @@
+import {readFileSync as readLocale} from 'node:fs';
+const pt = readLocale(new URL('../../locale.txt', import.meta.url), 'utf8').trim() === 'pt-br';
 import {join, resolve} from 'node:path';
 import {existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -5,8 +7,8 @@ import {spec} from './scene.mjs';
 import {compose, rate} from './sound.mjs';
 
 export function prepare(name) {
-  const chrome = resolve(process.env.GLXV_CHROME || '../shell/chrome-headless-shell.exe');
-  if (!existsSync(chrome)) throw Error('Defina GLXV_CHROME com o caminho de chrome-headless-shell.exe.');
+  const chrome = resolve(process.env.GLXV_CHROME || (process.platform === 'win32' ? '../shell/chrome-headless-shell.exe' : '../shell/chrome-headless-shell'));
+  if (!existsSync(chrome)) throw Error((pt ? 'Defina GLXV_CHROME com o caminho de chrome-headless-shell.' : 'Set GLXV_CHROME to the Chrome Headless Shell executable.'));
   const root = resolve('build');
   mkdirSync(root, {recursive: true});
   const dir = mkdtempSync(join(root, 'take-'));
@@ -23,12 +25,12 @@ export function prepare(name) {
 export function finish({dir, frames, name}) {
   const input = readdirSync(frames).filter(x=>x.endsWith('.png')).sort();
   const match = input[0]?.match(/^([a-z_-]+)(\d+)\.png$/i);
-  if (!match || input.length !== spec.frames) throw Error('Sequência PNG incompleta.');
+  if (!match || input.length !== spec.frames) throw Error((pt ? 'Sequência PNG incompleta.' : 'Incomplete PNG sequence.'));
   const [,prefix,num] = match;
   const start = Number(num);
   for (const [i,file] of input.entries()) {
     const expected = prefix + String(i+start).padStart(num.length,'0') + '.png';
-    if (file !== expected) throw Error('Quadro ausente ' + expected);
+    if (file !== expected) throw Error((pt ? 'Quadro ausente ' : 'Missing frame ') + expected);
   }
   const pattern = join(frames, prefix + '%0' + num.length + 'd.png');
   const audio = join(dir, 'Aurora.s16le');
@@ -54,7 +56,7 @@ export function finish({dir, frames, name}) {
       +v.nb_read_frames !== spec.frames || v.avg_frame_rate !== spec.fps + '/1' ||
       a?.codec_name !== 'aac' || +a.sample_rate !== rate || a.channels !== 2 ||
       Math.abs(+a.duration-spec.frames/spec.fps) > .022) {
-    throw Error('Confira streams, duração e contagem dos quadros.');
+    throw Error((pt ? 'Confira streams, duração e contagem dos quadros.' : 'Check streams, duration and frame count.'));
   }
   console.log('MP4', mp4);
 }

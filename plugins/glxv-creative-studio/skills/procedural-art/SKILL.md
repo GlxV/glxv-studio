@@ -1,14 +1,14 @@
 ---
 name: procedural-art
-description: "Desenhe ilustrações originais por código com curvas, formas, pincéis ou camadas vetoriais e anime a construção real de um desenho. Use especialmente para arte sem geradores de imagem, SVG autoral ou timelapse programático. Um pedido de montagem de vídeo ou de edição fotográfica isolada não requer este fluxo."
+description: "Draw original illustrations in code with curves, shapes, brushes or vector layers and animate the actual drawing process. Use especially for art without image generators, original SVG artwork or programmatic time-lapse. Video assembly or photo editing alone does not require this workflow."
 ---
 
-# Arte procedural
+# Procedural art
 
-Parta do gesto, da silhueta e das massas de luz que identificam o motivo no tamanho final. Escolha o meio em função da entrega. SVG facilita edição, pintura raster resolve bordas e pigmento, um registro de operações permite animar o processo. Respeite as restrições de ferramentas e a proveniência dos materiais.
+Start with the gesture, silhouette and masses of light that make the subject recognizable at final size. Choose the medium to suit the deliverable. SVG makes editing easy, raster painting gives control over edges and pigment, and a log of operations lets you animate the process. Respect tool restrictions and the provenance of materials.
 
-- Para pose, anatomia, perspectiva, pincel e acabamento, leia [Construção visual](references/desenho.md) conforme o motivo.
-- Para criar um timelapse ou reutilizar os scripts, consulte [Camadas, tempo e validação](references/processo.md). [drawbook.py](scripts/drawbook.py) registra marcas, renderiza e exporta SVG. [koi.py](scripts/koi.py) demonstra duas carpas. [check_replay.py](scripts/check_replay.py) compara o vídeo desse exemplo com uma nova execução.
-- Para “desenhe uma garça em três cores”, construa e teste o gesto e o recorte da ave antes de detalhar penas. Para “anime o desenho do cartaz”, preserve os estudos, a ordem das marcas e as correções. Se só existe uma imagem final, identifique uma eventual reconstrução como tal.
+- For pose, anatomy, perspective, brushwork and finishing, read [Visual construction](references/desenho.md) as appropriate for the subject.
+- To create a time-lapse or reuse the scripts, see [Layers, timing and validation](references/processo.md). [drawbook.py](scripts/drawbook.py) records marks, renders and exports SVG. [koi.py](scripts/koi.py) demonstrates two carp. [check_replay.py](scripts/check_replay.py) compares the example video with a fresh run.
+- For “draw a heron in three colors,” build and test the bird's gesture and silhouette before detailing the feathers. For “animate the drawing of the poster,” preserve the studies, mark order and corrections. If only a final image exists, label any reconstruction as such.
 
-Visualize a peça reduzida e em detalhe. Verifique recortes, tangências e legibilidade. Para vídeo, examine a passagem entre fases, a estabilidade da textura e o quadro final. Diga se houve construção por algoritmo, registro de uma sessão ou apenas revelação de material existente. Identifique diferenças intencionais entre arquivo editável, impressão e filme.
+View the piece at reduced size and in detail. Check clipping, tangencies and legibility. For video, examine transitions between stages, texture stability and the final frame. State whether the work was constructed algorithmically, recorded during a session or simply revealed from existing material. Identify intentional differences between the editable file, print and film.

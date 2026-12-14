@@ -1,14 +1,14 @@
 ---
 name: reasoning-budget
-description: "Ajuste o uso de contexto em logs extensos, sessões caras ou decisões sobre esforço de raciocínio e delegação."
+description: "Manage context in long logs or expensive sessions and advise on reasoning effort and delegation."
 ---
 
-# Contexto e esforço
+# Context and effort
 
-Comece pela pergunta que muda a próxima decisão. Em logs, obtenha volume, primeiro erro causal, cadeia de exceções e janela de eventos do mesmo processo. Preserve o original. Guarde localizadores (arquivo, linhas, hash, build) e releia só se o estado, ambiente ou hipótese mudar.
+Start with the question that would change your next decision. In logs, get the volume, earliest causal failure, exception chain and nearby events from the same process. Keep the original. Save file, line, hash and build locators. Reopen only if the state, environment or hypothesis changes.
 
-Estime dificuldade pela ambiguidade, irreversibilidade e custo de uma conclusão falsa. Recomende esforço baixo para transformação conhecida, médio para investigação delimitada e alto para interações difíceis de reproduzir, se a superfície oferecer esses níveis. Não mude modelo ou configuração. Mantenha a evidência que contradiz a hipótese mesmo sob pressão de contexto.
+Consider ambiguity, reversibility and the cost of a false conclusion. Suggest low effort for a known transformation, medium for a bounded investigation and high for hard interactions if those levels exist. Do not change model or settings. Keep evidence against your hypothesis even when space is tight.
 
-[Leitura seletiva e contabilidade](references/field.md)
+[Selective reading and usage accounting](references/field.md)
 
-**Exemplo** — Encontre a causa da falha neste log de 80 MB e indique quais trechos sustentam o diagnóstico.
+**Example** — Find the first causal failure in an 80 MB log and cite the relevant lines.

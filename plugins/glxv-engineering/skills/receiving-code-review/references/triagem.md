@@ -1,15 +1,15 @@
-# Triar comentários sem perder dependências
+# Triaging comments while tracking dependencies
 
-Identifique a revisão original e o trecho equivalente no estado atual. Classifique o item como vigente, já resolvido, divergente ou inconclusivo. Uma linha que mudou pode ter levado o mesmo defeito para outra função. Faça um teste ou siga o caminho completo até o efeito observável.
+Identify the original revision and the equivalent section in the current state. Classify the item as still applicable, already resolved, divergent, or inconclusive. A changed line may have moved the same defect into another function. Run a test or trace the entire path to the observable effect.
 
-## Três decisões
+## Three decisions
 
-**Compatibilidade.** O revisor sugere substituir uma função antiga por uma API exclusiva do JDK 21. A aplicação ainda distribui builds para Java 17. Confira os alvos efetivos do compilador e do runtime, incluindo variantes. Mantenha o contrato de 17 e avalie a correção por uma API disponível nas duas versões. Se só verificou a compilação para 17, informe que a execução segue pendente.
+**Compatibility.** The reviewer suggests replacing an old function with an API exclusive to JDK 21. The application still ships builds for Java 17. Check actual compiler and runtime targets, including variants. Preserve the Java 17 contract and evaluate a fix using an API available in both versions. If you only checked compilation for 17, report that runtime verification is pending.
 
-**Escopo.** Uma sugestão pede persistência para um endpoint sem chamadas no repositório. Procure usos dinâmicos, plugins, documentação e clientes externos antes de concluir que pode removê-lo. Decisões de produto e expansão do escopo pertencem ao usuário. Corrija o defeito comprovado no contrato atual se possível.
+**Scope.** A suggestion calls for persistence for an endpoint with no callers in the repository. Look for dynamic uses, plugins, documentation, and external clients before concluding that you can remove it. Product decisions and scope expansion belong to the user. Fix the demonstrated defect within the current contract if possible.
 
-**Conflito.** Um comentário pede remover a validação do leitor, outro recomenda exibir o erro específico no menu. Descubra onde o erro nasce e quem o consome. Se a variante antiga ainda chamar o leitor diretamente, preservar a validação na origem pode atender às duas necessidades. Exercite os dois consumidores antes de encerrar os itens.
+**Conflict.** One comment asks to remove validation from the reader, another recommends displaying the specific error in the menu. Find where the error originates and who consumes it. If the legacy variant still calls the reader directly, keeping validation at the source may meet both needs. Exercise both consumers before closing the items.
 
-## Retorno
+## Response
 
-“Eu havia considerado apenas o menu novo. A variante antiga também lê esse arquivo e reproduziu a falha. Mantive a validação no leitor e adicionei o caso de regressão.” Relate somente o que observou. Se autorizado a responder na plataforma, mantenha a resposta junto ao comentário original e identifique a revisão testada. Evite encerrar discussões pendentes ou prometer resultados ainda não verificados.
+“I had only considered the new menu. The legacy variant also reads this file and reproduced the failure. I kept validation in the reader and added the regression case.” Report only what you observed. If authorized to reply on the platform, keep the response with the original comment and identify the tested revision. Avoid closing unresolved discussions or promising unverified results.

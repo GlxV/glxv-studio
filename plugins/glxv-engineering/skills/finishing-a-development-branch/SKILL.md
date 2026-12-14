@@ -1,14 +1,14 @@
 ---
 name: finishing-a-development-branch
-description: Avalie como integrar ou preservar uma branch ao concluir uma implementação. Se o usuário já escolheu a operação Git, siga essa decisão sem novo menu.
+description: Assess how to integrate or preserve a branch when completing an implementation. If the user already selected the Git operation, follow that decision without presenting another menu.
 ---
 
-# Encerrar trabalho em uma branch
+# Finish work on a branch
 
-Confira a base pretendida, o estado do checkout, a origem do worktree e a revisão testada. Verifique também arquivos novos, ignorados importantes e mudanças sem commit que uma integração deixaria de fora.
+Check the intended base, checkout state, worktree origin, and tested revision. Also check for new files, important ignored files, and uncommitted changes that integration would leave out.
 
-Se faltar decisão, explique as opções relevantes de integração local, publicação com PR ou preservação. Mantenha o trabalho até haver autorização para a ação correspondente. Trate descarte apenas sob pedido explícito com perdas identificadas.
+If a decision is missing, explain the relevant options for local integration, publishing with a PR, or preservation. Retain the work until the corresponding action is authorized. Consider discarding work only on explicit request and identify what would be lost.
 
-Teste o resultado integrado antes de declarar sucesso. Em conflito, push recusado ou teste quebrado, preserve os estados recuperáveis e investigue. Mantenha o worktree para revisão de PR. Limpeza só no alvo comprovado, autorizado e seguro.
+Test the integrated result before declaring success. If a conflict, rejected push, or broken test occurs, preserve recoverable states and investigate. Keep the worktree for PR review. Clean up only when the target is verified, authorization is in place, and removal is safe.
 
-Para HEAD destacado, divergências e remoção, veja [fechamento seguro](references/integracao.md).
+For detached HEAD, divergence, and removal, see [safe completion](references/integracao.md).

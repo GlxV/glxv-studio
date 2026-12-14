@@ -1,7 +1,6 @@
-# Leitura seletiva e contabilidade
+# Selective reading and usage accounting
 
-
-PowerShell, para um log local já autorizado:
+For a local log you have permission to inspect, start with a bounded PowerShell query.
 
 ```powershell
 Get-Item .\client.log | Select-Object Length,LastWriteTimeUtc
@@ -9,6 +8,12 @@ Select-String -Path .\client.log -Pattern 'Caused by:|Exception|FATAL' -Context 
 Get-Content .\client.log -Tail 60
 ```
 
-Correlacione PID, relógios e id da tentativa antes de juntar trechos. Redija segredos antes de compartilhar. Saída repetida ou que perde a primeira falha é sinal de que vale resumir por assinatura. Evite reabrir toda a árvore ou transmitir o histórico completo a revisores.
+Correlate PID, clock source and attempt ID. Redact secrets before sharing. Group repeating signatures without discarding the first failure. Avoid rereading the whole tree or sending complete histories to reviewers.
 
-Uma medição útil declara modelo solicitado e efetivo quando confirmado, esforço, tarefas, tempo, chamadas, entrada, saída e cache conforme relatados. Não some tokens em cache a uma entrada que já os inclui. Preço de API exige tabela vigente e modalidade. Quota da assinatura só pode ser informada pelo próprio produto. Conte caracteres em disco como caracteres.
+## Reading usage correctly
+
+Record task, requested and confirmed model if known, effort, wall time, calls, input, cached input and output as exposed by the runtime. If 12,000 input tokens include 8,000 cached tokens, 4,000 were uncached. Do not add cached input again or double count reasoning already included in output. Missing usage means unknown. File size is not token usage.
+
+A cache hit is an observation about one request. For an API comparison keep a stable prefix, model, tools, evidence and output criteria. Alternate run order and separate cold and warm samples. Price requires the applicable API rates. Only the product can report subscription quota. Before delegating a 40 MB log, send a small redacted failure window and its locator, then expand only if the causal event lies outside it.
+
+[OpenAI · Reasoning](https://developers.openai.com/api/docs/guides/reasoning) · [OpenAI · Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)

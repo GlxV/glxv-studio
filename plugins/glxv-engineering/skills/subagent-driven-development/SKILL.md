@@ -1,15 +1,15 @@
 ---
 name: subagent-driven-development
-description: Coordene tarefas separáveis de um plano ou investigações independentes em paralelo quando a delegação estiver autorizada, disponível e trouxer ganho concreto. Dispense em trabalho pequeno ou acoplado.
+description: Coordinate separable tasks in a plan or parallel independent investigations when delegation is authorized, available, and offers concrete benefits. Skip small or tightly coupled work.
 ---
 
-# Delegação com responsabilidade definida
+# Delegation with clear ownership
 
-Verifique as ferramentas reais da sessão. Sem delegação adequada, execute diretamente. Mantenha local o próximo passo que desbloqueia o restante. Agrupe edições repetitivas. Antes de paralelizar, compare arquivos, contratos e estado compartilhado, inclusive recursos de teste.
+Check the tools actually available in the session. If suitable delegation is unavailable, execute directly. Keep the next step that unblocks the rest local. Group repetitive edits. Before parallelizing, compare files, contracts, and shared state, including test resources.
 
-Para cada tarefa defina dono, base inicial, escopo de escrita, restrições globais, interfaces, prova esperada e retorno curto. Evite repassar a conversa inteira. Acompanhe decisões e progresso por plano. Em retomadas, reconcilie o registro com a árvore atual e os agentes ainda ativos antes de redistribuir.
+For each task, define the owner, starting baseline, write scope, global constraints, interfaces, expected evidence, and a brief report. Avoid forwarding the entire conversation. Track decisions and progress by plan. When resuming, reconcile the record with the current working tree and any active agents before reassigning work.
 
-Confira primeiro o requisito e depois a qualidade no diff real. Corrija desvios com uma nova hipótese e revisão focada. Teste o conjunto integrado e declare lacunas em aberto.
+Check the actual diff for compliance with requirements first, then for quality. Address deviations with a new hypothesis and focused review. Test the integrated result and disclose remaining gaps.
 
-- [Separação, atribuição, bloqueios e revisão](references/coordenacao.md) inclui modelos de mensagens e critérios de parada.
-- [Arquivos de trabalho e pacotes Git](references/arquivos.md) explica como preparar recortes reproduzíveis em tarefas longas.
+- [Separation, assignment, blockers, and review](references/coordenacao.md) includes message templates and stopping criteria.
+- [Working files and Git review bundles](references/arquivos.md) explains how to prepare reproducible task briefs for long-running work.

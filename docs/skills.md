@@ -1,0 +1,22 @@
+# Skill catalog
+
+## GLXV Engineering
+
+| Workflow | Skills |
+|:---|:---|
+| Choose a workflow | [skill-router](../plugins/glxv-engineering/skills/skill-router/SKILL.md) · [reasoning-budget](../plugins/glxv-engineering/skills/reasoning-budget/SKILL.md) · [persistent-engineering](../plugins/glxv-engineering/skills/persistent-engineering/SKILL.md) |
+| Design and deliver | [brainstorming](../plugins/glxv-engineering/skills/brainstorming/SKILL.md) · [writing-plans](../plugins/glxv-engineering/skills/writing-plans/SKILL.md) · [executing-plans](../plugins/glxv-engineering/skills/executing-plans/SKILL.md) · [subagent-driven-development](../plugins/glxv-engineering/skills/subagent-driven-development/SKILL.md) |
+| Diagnose and verify | [systematic-debugging](../plugins/glxv-engineering/skills/systematic-debugging/SKILL.md) · [test-driven-development](../plugins/glxv-engineering/skills/test-driven-development/SKILL.md) · [verification-before-completion](../plugins/glxv-engineering/skills/verification-before-completion/SKILL.md) · [real-runtime-validation](../plugins/glxv-engineering/skills/real-runtime-validation/SKILL.md) · [adversarial-review](../plugins/glxv-engineering/skills/adversarial-review/SKILL.md) |
+| Review and integrate | [requesting-code-review](../plugins/glxv-engineering/skills/requesting-code-review/SKILL.md) · [receiving-code-review](../plugins/glxv-engineering/skills/receiving-code-review/SKILL.md) · [using-git-worktrees](../plugins/glxv-engineering/skills/using-git-worktrees/SKILL.md) · [finishing-a-development-branch](../plugins/glxv-engineering/skills/finishing-a-development-branch/SKILL.md) |
+| Profile and measure | [performance-profiling](../plugins/glxv-engineering/skills/performance-profiling/SKILL.md) · [benchmark-methodology](../plugins/glxv-engineering/skills/benchmark-methodology/SKILL.md) |
+| Build for the JVM | [java-jvm-gradle](../plugins/glxv-engineering/skills/java-jvm-gradle/SKILL.md) · [java-agent-engineering](../plugins/glxv-engineering/skills/java-agent-engineering/SKILL.md) |
+| Work with games and Windows | [minecraft-multiversion](../plugins/glxv-engineering/skills/minecraft-multiversion/SKILL.md) · [mc-pilot](../plugins/glxv-engineering/skills/mc-pilot/SKILL.md) · [unreal-engine-modding](../plugins/glxv-engineering/skills/unreal-engine-modding/SKILL.md) · [windows-native-engineering](../plugins/glxv-engineering/skills/windows-native-engineering/SKILL.md) |
+| Communicate and resume | [fala-reta](../plugins/glxv-engineering/skills/fala-reta/SKILL.md) · [context-handoff](../plugins/glxv-engineering/skills/context-handoff/SKILL.md) |
+
+## GLXV Creative Studio
+
+| Workflow | Skills |
+|:---|:---|
+| Direct the piece | [creative-direction](../plugins/glxv-creative-studio/skills/creative-direction/SKILL.md) · [motion-design](../plugins/glxv-creative-studio/skills/motion-design/SKILL.md) |
+| Construct the scene | [procedural-art](../plugins/glxv-creative-studio/skills/procedural-art/SKILL.md) · [blender-procedural](../plugins/glxv-creative-studio/skills/blender-procedural/SKILL.md) |
+| Finish and inspect | [ffmpeg-engineering](../plugins/glxv-creative-studio/skills/ffmpeg-engineering/SKILL.md) · [local-transcription](../plugins/glxv-creative-studio/skills/local-transcription/SKILL.md) · [audiovisual-qa](../plugins/glxv-creative-studio/skills/audiovisual-qa/SKILL.md) |
