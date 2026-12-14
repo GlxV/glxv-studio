@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transcrição local"
+  short_description: "Transcreva áudio offline e crie legendas SRT e VTT"
+  default_prompt: "Use $local-transcription para transcrever este vídeo em português e conferir as legendas SRT e VTT offline."

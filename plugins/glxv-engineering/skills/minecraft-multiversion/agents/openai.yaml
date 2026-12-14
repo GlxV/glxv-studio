@@ -1,0 +1,4 @@
+interface:
+  display_name: "Minecraft multiversão"
+  short_description: "Compare versões, loaders, bridges e lados da conexão"
+  default_prompt: "Use $minecraft-multiversion — Isole por que o mesmo HUD aparece no cliente Fabric e falha no host LAN da bridge 1.16.1."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instrumentação Java"
+  short_description: "Validar agentes, bytecode e carregadores de classes"
+  default_prompt: "Use $java-agent-engineering para testar meu agente no programa de demonstração."

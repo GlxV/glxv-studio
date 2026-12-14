@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+// run.py stages only verified local dependencies in a fresh work directory.
+def asmJar = files('deps/asm-9.9.jar')
+sourceSets {
+    agent
+}
+dependencies {
+    agentImplementation asmJar
+    testImplementation sourceSets.agent.output
+    testImplementation fileTree('deps') { include '*.jar' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+    options.compilerArgs.add('-proc:none')
+}
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+jar {
+    archiveFileName = 'demo.jar'
+    manifest.attributes('Main-Class': 'glxv.demo.Demo')
+}
+tasks.register('agentJar', Jar) {
+    from sourceSets.agent.output
+    archiveFileName = 'probe.jar'
+    manifest.attributes('Premain-Class': 'glxv.probe.DemoAgent')
+}
+assemble.dependsOn agentJar
+test {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed', 'skipped' }
+}

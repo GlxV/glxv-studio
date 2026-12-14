@@ -1,0 +1,4 @@
+interface:
+  display_name: "FFmpeg e FFprobe"
+  short_description: "Converta mídia preservando trilhas, cor e sincronismo"
+  default_prompt: "Use $ffmpeg-engineering — Confira se este MOV pode virar MP4 sem recodificar e verifique a saída."

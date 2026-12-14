@@ -1,0 +1,4 @@
+interface:
+  display_name: "Isolar um checkout"
+  short_description: "Isole alterações em um checkout Git verificado"
+  default_prompt: "Use $using-git-worktrees — Prepare um checkout isolado mantendo as alterações atuais."

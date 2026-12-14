@@ -1,0 +1,4 @@
+interface:
+  display_name: "Execução direta de um plano"
+  short_description: "Execute um plano e confira cada entrega"
+  default_prompt: "Use $executing-plans — Execute o plano aprovado, verificando as dependências."

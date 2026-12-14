@@ -1,0 +1,4 @@
+interface:
+  display_name: "TDD pelo comportamento"
+  short_description: "Prove uma regressão antes de mudar a implementação"
+  default_prompt: "Use $test-driven-development — Reproduza o erro de arredondamento com um teste e corrija."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delegação com responsabilidade definida"
+  short_description: "Coordene trabalho independente com limites claros"
+  default_prompt: "Use $subagent-driven-development — Distribua as partes independentes deste plano conforme autorizado."

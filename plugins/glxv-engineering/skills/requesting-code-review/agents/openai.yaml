@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pedir uma revisão focada"
+  short_description: "Prepare uma revisão de código bem delimitada"
+  default_prompt: "Use $requesting-code-review — Defina o escopo e os riscos para revisar este diff."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direção criativa"
+  short_description: "Defina o ritmo e a linguagem visual da peça"
+  default_prompt: "Use $creative-direction — Crie uma abertura de quatro segundos para uma série de cenas 3D em formato vertical."

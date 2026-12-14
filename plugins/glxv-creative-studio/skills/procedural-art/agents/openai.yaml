@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arte Procedural"
+  short_description: "Ilustração por código, camadas e timelapse de desenho"
+  default_prompt: "Use $procedural-art para desenhar uma ilustração autoral com curvas e animar suas etapas de construção."

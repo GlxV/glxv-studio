@@ -1,0 +1,35 @@
+{
+  "name": "glxv-engineering",
+  "version": "1.0.0",
+  "author": {
+    "name": "GLXV Studio"
+  },
+  "description": "Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.",
+  "skills": "./skills/",
+  "keywords": [
+    "glxv",
+    "java",
+    "minecraft",
+    "debugging"
+  ],
+  "interface": {
+    "displayName": "GLXV Engineering",
+    "developerName": "GLXV Studio",
+    "shortDescription": "Debug, profile and test software in its target runtime",
+    "longDescription": "Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#287CFF",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/mark.svg",
+    "defaultPrompt": [
+      "Reproduce this intermittent failure and test the fix.",
+      "Compare frame times and identify sources of benchmark noise."
+    ]
+  },
+  "license": "MIT",
+  "repository": "https://github.com/GlxV/glxv-studio"
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>GLXV · Aurora</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; background: #070413 }
+    canvas { display: block }
+  </style>
+</head>
+<body>
+  <main data-no-timeline data-composition-id="aurora" data-start="0" data-duration="{{seconds}}"
+        data-width="{{width}}" data-height="{{height}}">
+    <canvas id="screen" width="{{width}}" height="{{height}}"></canvas>
+  </main>
+  <script type="module">
+    import {makeIdent, spec} from './scene.mjs';
+    const draw = makeIdent(document.getElementById('screen'));
+    draw(0);
+    window.addEventListener('hf-seek', ({detail}) => draw(Math.round(detail.time * spec.fps)));
+  </script>
+</body>
+</html>

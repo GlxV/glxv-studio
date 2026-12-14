@@ -1,0 +1,32 @@
+{
+  "name": "glxv-studio",
+  "interface": {
+    "displayName": "GLXV Studio"
+  },
+  "plugins": [
+    {
+      "name": "glxv-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/glxv-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "glxv-creative-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugins/glxv-creative-studio"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

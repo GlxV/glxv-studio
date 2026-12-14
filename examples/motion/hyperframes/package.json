@@ -1,0 +1,8 @@
+{
+  "name": "glxv-hyperframes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "@hyperframes/producer": "0.10.43" }
+}

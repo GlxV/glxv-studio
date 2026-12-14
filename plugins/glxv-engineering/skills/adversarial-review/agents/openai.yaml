@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revisão adversarial"
+  short_description: "Teste hipóteses e encontre falhas de implementação"
+  default_prompt: "Use $adversarial-review — Revise o exportador concorrente e demonstre se uma falha parcial pode substituir o último arquivo válido."

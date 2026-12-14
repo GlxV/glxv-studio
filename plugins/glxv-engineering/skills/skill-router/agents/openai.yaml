@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seleção de skills"
+  short_description: "Selecione só as especialidades que agregam valor"
+  default_prompt: "Use $skill-router — Escolha como validar uma alteração de HUD que também afeta o host LAN."

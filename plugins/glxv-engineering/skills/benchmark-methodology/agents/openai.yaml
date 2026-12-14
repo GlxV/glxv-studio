@@ -1,0 +1,4 @@
+interface:
+  display_name: "Benchmarks reproduzíveis"
+  short_description: "Planejar medições e comparar tempos e variabilidade"
+  default_prompt: "Use $benchmark-methodology para comparar as latências das duas versões."

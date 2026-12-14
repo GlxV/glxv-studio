@@ -1,0 +1,4 @@
+interface:
+  display_name: "Responder à revisão com evidências"
+  short_description: "Avalie tecnicamente cada observação de revisão"
+  default_prompt: "Use $receiving-code-review — Confronte os comentários da revisão com o código atual."

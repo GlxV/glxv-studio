@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java, JVM e Gradle"
+  short_description: "Diagnosticar builds, dependências e execução Java"
+  default_prompt: "Use $java-jvm-gradle para investigar por que o JAR falha no JDK 17."

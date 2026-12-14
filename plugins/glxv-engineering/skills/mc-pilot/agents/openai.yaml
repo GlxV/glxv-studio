@@ -1,0 +1,4 @@
+interface:
+  display_name: "MC Pilot"
+  short_description: "Teste o cliente Minecraft e inspecione o servidor"
+  default_prompt: "Use $mc-pilot — Confirme o estado do cliente e valide o HUD no mundo de teste conectado."

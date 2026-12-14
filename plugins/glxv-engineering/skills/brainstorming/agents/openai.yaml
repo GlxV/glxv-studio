@@ -1,0 +1,4 @@
+interface:
+  display_name: "Da ideia ao desenho verificável"
+  short_description: "Explore alternativas antes de decisões de projeto"
+  default_prompt: "Use $brainstorming — Compare duas soluções para preservar o estado após reinício."

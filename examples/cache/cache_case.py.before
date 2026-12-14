@@ -1,0 +1,5 @@
+# One writer can remove expired data between the checks.
+def read(d,key):
+    if key in d:
+        return True, d[key]
+    return False, None
