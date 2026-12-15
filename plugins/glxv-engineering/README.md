@@ -1,5 +1,7 @@
 [English](https://github.com/GlxV/glxv-studio/tree/en/plugins/glxv-engineering) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br/plugins/glxv-engineering)
 
+<img src="assets/logo.png" width="76" alt="">
+
 # GLXV Engineering
 
 Fluxos de engenharia para depuração, revisão de código, análise de desempenho e validação em execução com Java, Minecraft, Windows e Unreal Engine.

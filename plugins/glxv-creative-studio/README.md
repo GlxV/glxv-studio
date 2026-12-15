@@ -1,5 +1,7 @@
 [English](https://github.com/GlxV/glxv-studio/tree/en/plugins/glxv-creative-studio) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br/plugins/glxv-creative-studio)
 
+<img src="assets/logo.png" width="76" alt="">
+
 # GLXV Creative Studio
 
 Planeje e crie arte procedural, cenas no Blender e vídeos. Confira a integridade da mídia, revise o ritmo e transcreva falas localmente.

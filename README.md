@@ -1,29 +1,37 @@
 [English](https://github.com/GlxV/glxv-studio/tree/en) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br)
 
-<p align="center">
-  <img src="docs/images/aurora.jpg" alt="GLXV Creative Studio — faixa violeta e magenta da animação Aurora" width="880">
-</p>
+<img src="docs/images/banner.png" alt="GLXV Studio — Engineering / Creative Studio" width="100%">
 
 # GLXV Studio
 
 **Um ecossistema adaptável de plugins de engenharia e criação para o OpenAI Codex.**
 
-[Instalar](#instalação) · [33 skills](docs/skills.md) · [Exemplos](docs/examples.md) · [Novidades](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md)
+[Instalar](#instalação) · [Demonstrações](#aurora) · [33 skills](docs/skills.md) · [Exemplos](docs/examples.md) · [Novidades](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md)
 
-| Adaptável · Adaptive | Verificável · Verifiable | Extensível · Extensible |
-|---|---|---|
-| Comece pela menor verificação capaz de mudar uma decisão. | Distinga o sucesso da compilação de um efeito observado no jogo. | Escolha um ou dois plugins e consulte referências sob demanda. |
+### <img src="plugins/glxv-engineering/assets/logo.png" width="36" alt=""> [GLXV Engineering](plugins/glxv-engineering/) · 26 skills
 
-| | Plugin | Quando usar |
-|---|---|---|
-| <img src="plugins/glxv-engineering/assets/logo.png" width="52" alt=""> | **[GLXV Engineering](plugins/glxv-engineering/)** · 26 skills | Isolar uma condição de corrida, inspecionar bytecode Java, validar uma ponte no Minecraft ou medir tempos de quadro. |
-| <img src="plugins/glxv-creative-studio/assets/logo.png" width="52" alt=""> | **[GLXV Creative Studio](plugins/glxv-creative-studio/)** · 7 skills | Dirigir uma sequência, criar cenas no Blender, desenhar com código, gerar legendas locais ou detectar congelamentos. |
+Isolar uma condição de corrida, inspecionar bytecode Java, validar uma ponte no Minecraft ou medir tempos de quadro.
+
+### <img src="plugins/glxv-creative-studio/assets/logo.png" width="36" alt=""> [GLXV Creative Studio](plugins/glxv-creative-studio/) · 7 skills
+
+Dirigir uma sequência, criar cenas no Blender, desenhar com código, gerar legendas locais ou detectar congelamentos.
+
+<details>
+<summary>Princípios de uso</summary>
+
+- **Adaptável · Adaptive** — Comece pela menor verificação capaz de mudar uma decisão.
+- **Verificável · Verifiable** — Distinga o sucesso da compilação de um efeito observado no jogo.
+- **Extensível · Extensible** — Escolha um ou dois plugins e consulte referências sob demanda.
+
+</details>
+
+<a id="aurora"></a>
 
 ## Aurora · Uma cena, dois renderizadores
 
 [![Seis quadros da vinheta Aurora](docs/images/sequence.jpg)](examples/motion/)
 
-[Assistir Remotion ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-Remotion.mp4) · [Assistir HyperFrames ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-HyperFrames.mp4) · [Explorar os dois adaptadores](examples/motion/)
+[Imagem da animação](docs/images/aurora.jpg) · [Assistir Remotion ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-Remotion.mp4) · [Assistir HyperFrames ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-HyperFrames.mp4) · [Explorar os dois adaptadores](examples/motion/)
 
 Dois adaptadores renderizaram sete segundos em 1920 × 1080 a 30 fps. Os 210 quadros decodificados coincidiram nesta composição. A cena e a trilha são compartilhadas. O resultado não demonstra equivalência geral entre os motores.
 
