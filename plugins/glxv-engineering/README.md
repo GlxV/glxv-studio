@@ -1,5 +1,7 @@
 [English](https://github.com/GlxV/glxv-studio/tree/en/plugins/glxv-engineering) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br/plugins/glxv-engineering)
 
+<img src="assets/logo.png" width="76" alt="">
+
 # GLXV Engineering
 
 Engineering workflows for debugging, code review, profiling and runtime validation across Java, Minecraft, Windows and Unreal Engine.

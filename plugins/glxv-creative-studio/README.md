@@ -1,5 +1,7 @@
 [English](https://github.com/GlxV/glxv-studio/tree/en/plugins/glxv-creative-studio) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br/plugins/glxv-creative-studio)
 
+<img src="assets/logo.png" width="76" alt="">
+
 # GLXV Creative Studio
 
 Plan and build procedural art, Blender scenes and video. Verify media integrity, inspect timing and transcribe speech locally.

@@ -1,29 +1,37 @@
 [English](https://github.com/GlxV/glxv-studio/tree/en) · [Português (Brasil)](https://github.com/GlxV/glxv-studio/tree/pt-br)
 
-<p align="center">
-  <img src="docs/images/aurora.jpg" alt="GLXV Creative Studio — a luminous violet and magenta ribbon from the Aurora animation" width="880">
-</p>
+<img src="docs/images/banner.png" alt="GLXV Studio — Engineering / Creative Studio" width="100%">
 
 # GLXV Studio
 
 **An adaptive engineering and creative plugin ecosystem for OpenAI Codex.**
 
-[Install](#installation) · [33 skills](docs/skills.md) · [Examples](docs/examples.md) · [Release notes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+[Install](#installation) · [Demos](#aurora) · [33 skills](docs/skills.md) · [Examples](docs/examples.md) · [Release notes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
-| Adaptive | Verifiable | Extensible |
-|---|---|---|
-| Start with the smallest check that could change a decision. | Distinguish a successful build from behavior observed in the game. | Pick one plugin or both. Load specialist references on demand. |
+### <img src="plugins/glxv-engineering/assets/logo.png" width="36" alt=""> [GLXV Engineering](plugins/glxv-engineering/) · 26 skills
 
-| | Plugin | What you can ask it to do |
-|---|---|---|
-| <img src="plugins/glxv-engineering/assets/logo.png" width="52" alt=""> | **[GLXV Engineering](plugins/glxv-engineering/)** · 26 skills | Isolate a race, inspect Java bytecode, validate a Minecraft bridge, profile frame time or hand a verified checkpoint to another session. |
-| <img src="plugins/glxv-creative-studio/assets/logo.png" width="52" alt=""> | **[GLXV Creative Studio](plugins/glxv-creative-studio/)** · 7 skills | Direct a sequence, build a Blender scene, draw with code, generate local captions or locate a frozen section of a video. |
+Isolate a race, inspect Java bytecode, validate a Minecraft bridge, profile frame time or hand a verified checkpoint to another session.
+
+### <img src="plugins/glxv-creative-studio/assets/logo.png" width="36" alt=""> [GLXV Creative Studio](plugins/glxv-creative-studio/) · 7 skills
+
+Direct a sequence, build a Blender scene, draw with code, generate local captions or locate a frozen section of a video.
+
+<details>
+<summary>Working principles</summary>
+
+- **Adaptive** — Start with the smallest check that could change a decision.
+- **Verifiable** — Distinguish a successful build from behavior observed in the game.
+- **Extensible** — Pick one plugin or both. Load specialist references on demand.
+
+</details>
+
+<a id="aurora"></a>
 
 ## Aurora · One scene, two renderers
 
 [![Six frames of the Aurora ident](docs/images/sequence.jpg)](examples/motion/)
 
-[Watch Remotion ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-Remotion.mp4) · [Watch HyperFrames ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-HyperFrames.mp4) · [Explore both adapters](examples/motion/)
+[Animation still](docs/images/aurora.jpg) · [Watch Remotion ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-Remotion.mp4) · [Watch HyperFrames ↗](https://github.com/GlxV/glxv-studio/releases/download/v1.0.0/Aurora-HyperFrames.mp4) · [Explore both adapters](examples/motion/)
 
 Two independent adapters rendered the same seven-second composition at 1920 × 1080 and 30 fps. The 210 decoded frames matched in this example. Both adapters share the scene and soundtrack. This checks the timing of this composition, without establishing general equivalence between the engines.
 

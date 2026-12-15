@@ -22,7 +22,7 @@
       "Read",
       "Write"
     ],
-    "brandColor": "#287CFF",
+    "brandColor": "#FF344E",
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/mark.svg",
     "defaultPrompt": [
