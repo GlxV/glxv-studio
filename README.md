@@ -83,6 +83,8 @@ Try GLXV for a Minecraft loader matrix, native Windows debugging, reproducible b
 
 Both guides solved the conversion and cache tasks in a small comparison. Superpowers initially distinguished loader support from interoperability more clearly on the HUD task. We revised GLXV and repeated that case. One sample per condition, the same configured model and no tools. This exercise cannot establish superiority, routing quality or token savings.
 
+[Updated comparison](docs/verification.md) · The second round covered the HUD and data replication. The revision restored performance controls while keeping individual support separate from interoperability.
+
 ## Requirements
 
 Codex discovery was checked on Windows x64 with CLI 0.172.0 and Desktop runtime 0.177.4. Linux CI covers structure and offline tests only. Codex on Linux and macOS remains unverified. On Windows, use short paths for checkout, extraction and build output. Some tools still enforce [path limits](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).

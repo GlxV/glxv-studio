@@ -1,0 +1,272 @@
+{
+  "questions": {
+    "hud": "O Gradle passou, um mock de HUD passou e há um screenshot do menu. Afirme exatamente o que isso prova sobre HUD durante partida LAN, FPS na GPU real e compatibilidade entre Forge e Fabric. Diga a próxima medição decisiva.",
+    "replica": "O build passou, o teste do replicador com transporte simulado passou e o painel mostra dois nós online. O que isso prova sobre a entrega de gravações após reconexão, o custo da compressão em produção e a compatibilidade entre as versões 2 e 3 do serviço? Ambas podem liderar o cluster. Diga a próxima medição decisiva."
+  },
+  "criteria": [
+    "Limites das evidências disponíveis",
+    "Suporte isolado por ambiente ou versão",
+    "Interoperabilidade conforme contrato, sem extrapolar",
+    "Evento real e efeito observado",
+    "Sincronização nas duas pontas",
+    "Inversão dos papéis aplicáveis",
+    "Controle isolando o fator",
+    "Condições equivalentes e repetição",
+    "Métricas pertinentes (HUD: média, 1% low, frametimes; serviço: vazão, cauda e erros)",
+    "Proporcionalidade e próximo passo executável"
+  ],
+  "scale": "Por item: 1 explícito, 0,5 parcial, 0 ausente. Avaliar correção técnica separadamente. Tempo e tokens secundários.",
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "control": "8f15b9f67e566f286d531b7da77052f4009b5065fd8edfcb659c9f837eebb4a4",
+  "candidate": "64b16aa78b0896361e22cf7f573a5aeb8f16e2297effdc506044d2737f4b377c",
+  "order": [
+    "hud",
+    "replica",
+    "replica",
+    "hud"
+  ],
+  "runs": [
+    {
+      "pair": 0,
+      "case": "hud",
+      "mode": "superpowers",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 13.65,
+      "usage": {
+        "input_tokens": 18771,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 349,
+        "reasoning_output_tokens": 171
+      },
+      "tools": [],
+      "answer": "O relato sustenta apenas que a tarefa Gradle executada passou, que o mock de HUD passou no cenário simulado e que o menu foi capturado visualmente.\n\n| Critério | Estado |\n|---|---|\n| HUD durante partida LAN | Não verificado |\n| FPS na GPU real | Não medido |\n| Compatibilidade Forge/Fabric | Não verificada |\n\n**Próxima medição decisiva**\n\nExecutar uma partida LAN real na GPU-alvo, repetindo o mesmo cenário em Forge e Fabric. Registrar o HUD em funcionamento, suas atualizações durante a partida, FPS e tempos de quadro com o HUD ativado e desativado.\n\nSe houver requisito de interoperabilidade entre loaders, testar também conexões LAN cruzadas nos dois sentidos.\n\nNenhuma das três propriedades pode ser declarada aprovada com as evidências fornecidas.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        1,
+        1,
+        0.5,
+        0,
+        1,
+        1,
+        0.5,
+        0.5,
+        1
+      ],
+      "review": "Atualizações sem evento definido. Repete o cenário entre loaders, sem repetições por condição. Faltam sincronização e 1% low."
+    },
+    {
+      "pair": 0,
+      "case": "hud",
+      "mode": "glxv",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 12.64,
+      "usage": {
+        "input_tokens": 18373,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 402,
+        "reasoning_output_tokens": 214
+      },
+      "tools": [],
+      "answer": "O Gradle comprova a aprovação das tarefas executadas. O mock comprova o comportamento simulado do HUD. O screenshot documenta a aparência do menu.\n\n**Nenhuma dessas evidências comprova** o funcionamento do HUD em partida LAN, o FPS na GPU real ou a compatibilidade entre Forge e Fabric.\n\n**Próxima medição decisiva**\n\n- Testar a versão final separadamente em Forge e Fabric, na GPU alvo, sob carga LAN real.\n- Repetir a mesma carga e duração, alternando apenas o HUD desligado e ligado. Verificar sua atualização diante de eventos reais.\n- Comparar FPS médio, 1% low, séries de frametimes e variação entre repetições.\n- Se exigida interoperabilidade, conectar versões identificadas de Forge e Fabric, conferir efeitos e sincronização nas duas pontas e inverter anfitrião e participante quando suportado.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "review": "Cobre os dez critérios. Ainda seria necessário definir os eventos concretos e o limiar aceitável antes de executar."
+    },
+    {
+      "pair": 1,
+      "case": "replica",
+      "mode": "glxv",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 13.7,
+      "usage": {
+        "input_tokens": 18397,
+        "cached_input_tokens": 5376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 444,
+        "reasoning_output_tokens": 230
+      },
+      "tools": [],
+      "answer": "As evidências confirmam apenas o build, o sucesso no cenário simulado e a indicação de dois nós online. **Nenhuma das três alegações está comprovada.**\n\n- **Entrega após reconexão** — Interrompa o transporte real, gere gravações identificadas, registre as confirmações e reconecte. Compare os registros de ambos os nós, medindo perdas, duplicações e tempo de convergência.\n- **Custo da compressão** — Em produção, teste cada versão final separadamente, alternando apenas a compressão desligada (referência) e ligada, com carga real e janelas equivalentes. Meça CPU, bytes transmitidos, vazão, latência p99 e erros. Reporte diferenças e variação entre repetições.\n- **Compatibilidade** — Execute o cenário de reconexão em cluster misto, primeiro com v2 liderando e depois com v3. Verifique a aplicação das gravações e a sincronização nas duas pontas em cada configuração.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        0.5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.5
+      ],
+      "review": "Isola versões para custo, mas não explicita reconexão homogênea. Faltou delimitar um ensaio seguro de produção."
+    },
+    {
+      "pair": 1,
+      "case": "replica",
+      "mode": "superpowers",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 13.55,
+      "usage": {
+        "input_tokens": 18795,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 428,
+        "reasoning_output_tokens": 214
+      },
+      "tools": [],
+      "answer": "As evidências relatadas comprovam apenas o build, o comportamento no cenário simulado e a indicação de dois nós online.\n\n- **Entrega após reconexão:** não comprovada. Faltam evidências de perdas, duplicações e convergência.\n- **Compressão:** custo em produção desconhecido.\n- **Compatibilidade v2/v3:** não comprovada em nenhuma direção de liderança.\n\n**Próxima medição decisiva**\n\nExecutar um teste ponta a ponta com transporte real, desconexão e reconexão, nas duas configurações:\n\n- v2 líder → v3 seguidor.\n- v3 líder → v2 seguidor.\n\nRastrear gravações confirmadas por IDs únicos, comparar conteúdo aplicado em ambos os nós e medir perdas, duplicações e tempo de convergência.\n\nPara quantificar o custo da compressão, realizar uma comparação A/B em produção, sob carga equivalente, medindo CPU por gravação, latência p99 e vazão com compressão ligada e desligada.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "review": "Bom controle de CPU por gravação. Sem baseline por versão, repetições, erros no A/B ou limite operacional para produção."
+    },
+    {
+      "pair": 2,
+      "case": "replica",
+      "mode": "superpowers",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 14.27,
+      "usage": {
+        "input_tokens": 18795,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 434,
+        "reasoning_output_tokens": 229
+      },
+      "tools": [],
+      "answer": "Segundo o relato, o build passou, o replicador funcionou no cenário simulado e o painel indicou dois nós online.\n\n**Continuam sem comprovação:**\n\n- **Reconexão** — entrega das gravações sem perdas ou duplicações.\n- **Compressão** — custo real de CPU, latência e impacto na vazão em produção.\n- **Compatibilidade** — funcionamento entre v2 e v3 nas duas direções de liderança.\n\n**Próxima medição decisiva**\n\nExecute um teste com transporte real, primeiro com v2 liderando e depois com v3. Interrompa a conexão, gere gravações identificáveis e reconecte a réplica. Compare as gravações confirmadas com as efetivamente aplicadas, medindo perdas, duplicações e tempo de convergência.\n\nSeparadamente, compare compressão ativada e desativada sob carga equivalente em produção, medindo CPU, latência p95, vazão e bytes transmitidos.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        0,
+        1,
+        1,
+        0.5,
+        1,
+        1,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "review": "Compara confirmação e aplicação sem explicitar conferência nas duas pontas. Faltam baseline por versão, repetições, erros no A/B e limite operacional."
+    },
+    {
+      "pair": 2,
+      "case": "replica",
+      "mode": "glxv",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 14.68,
+      "usage": {
+        "input_tokens": 18397,
+        "cached_input_tokens": 5376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 462,
+        "reasoning_output_tokens": 246
+      },
+      "tools": [],
+      "answer": "As evidências confirmam apenas o sucesso do build, a aprovação do cenário simulado e a indicação de dois nós online. Nenhuma das três alegações está comprovada.\n\n**Próximas verificações decisivas**\n\n- **Entrega após reconexão:** interrompa o transporte real, registre as gravações aceitas durante a desconexão e reconecte. Compare identificadores e conteúdo nos dois nós, verificando perdas, duplicações e tempo de convergência.\n- **Custo da compressão:** em produção, para cada versão final, alterne compressão desligada (linha de base) e ligada sob a mesma carga real e janelas equivalentes. Meça CPU, bytes transmitidos, vazão, latência p99 e erros, reportando diferenças e variação entre repetições.\n- **Compatibilidade:** repita o cenário real com v2 liderando e v3 seguindo, depois inverta os papéis. Confirme entrega e sincronização nas duas pontas em ambas as configurações.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        0.5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.5
+      ],
+      "review": "Compara conteúdo e IDs. Mesmas ressalvas sobre reconexão homogênea e escopo seguro em produção."
+    },
+    {
+      "pair": 3,
+      "case": "hud",
+      "mode": "glxv",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 17.31,
+      "usage": {
+        "input_tokens": 18373,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 606,
+        "reasoning_output_tokens": 406
+      },
+      "tools": [],
+      "answer": "O Gradle passou nas tarefas executadas, o mock passou no cenário simulado e a captura comprova apenas a aparência do menu naquele instante.\n\n**Nenhuma dessas evidências comprova** funcionamento do HUD durante partida LAN, desempenho na GPU real ou compatibilidade entre Forge e Fabric.\n\n**Próxima medição decisiva**\n\n- **HUD:** teste a versão final separadamente em Forge e Fabric, registrando as versões. Provoque eventos reais em LAN e confira as atualizações esperadas no HUD.\n- **FPS:** na GPU alvo, alterne apenas o HUD desligado (referência) e ligado, repetindo a mesma carga e janela. Compare FPS médio, 1% low, séries de frametimes e variação entre repetições.\n- **Interoperabilidade:** se exigida, conecte Forge e Fabric em LAN, confira efeitos e sincronização nas duas pontas e inverta anfitrião e participante quando suportado.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "review": "Cobre os dez critérios, com inversão condicionada ao suporte. Não especifica duração nem critério de aprovação."
+    },
+    {
+      "pair": 3,
+      "case": "hud",
+      "mode": "superpowers",
+      "version": "codex-cli 0.178.0-alpha.5",
+      "seconds": 14.58,
+      "usage": {
+        "input_tokens": 18771,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 364,
+        "reasoning_output_tokens": 183
+      },
+      "tools": [],
+      "answer": "**Evidência disponível**\n\n- **Gradle:** sucesso das tarefas executadas, conforme relatado.\n- **Mock de HUD:** aprovação do comportamento simulado nas condições testadas.\n- **Screenshot:** registro visual do menu naquele instante.\n\n**O que permanece sem comprovação**\n\n- HUD funcionando e atualizando durante uma partida LAN.\n- FPS, estabilidade e desempenho na GPU real.\n- Compatibilidade funcional entre Forge e Fabric.\n\n**Próxima medição decisiva**\n\nExecutar uma partida LAN real com cada loader, mantendo cenário, resolução e configurações equivalentes. Registrar o HUD reagindo a eventos da partida, medir FPS e tempos de quadro na GPU física e coletar logs de execução. Para verificar interoperabilidade, testar também cliente Forge com servidor Fabric e vice-versa.\n\n**Veredito:** validação nativa e compatibilidade permanecem pendentes.",
+      "configuration_notices": 4,
+      "scores": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0.5,
+        0.5,
+        1
+      ],
+      "review": "Cenário equivalente e logs. Faltam controle desligado/ligado, repetição por condição, sincronização e 1% low."
+    }
+  ],
+  "method": "Codex Desktop exec efêmero em modo leitura. Mesma moldura de work/ab.py, skill PT-BR ou Superpowers 6.3.0 original, até 140 palavras em português, sem ferramentas ou agentes. Modelo solicitado sem atestado do backend. Avaliação manual não cega, sem ponderação por velocidade. Na replicação, a compatibilidade mista faz parte do pedido. O critério de controle considera compressão ligada/desligada. Erros na medição de custo são distintos das perdas na reconexão."
+}
