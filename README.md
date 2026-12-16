@@ -83,6 +83,8 @@ Experimente o GLXV para montar uma matriz de loaders do Minecraft, depurar códi
 
 Em uma comparação pequena, ambos resolveram os casos de conversão e cache. No caso do HUD, o Superpowers inicialmente distinguiu melhor suporte a cada loader e interoperabilidade. Revisamos o GLXV e repetimos esse caso. Houve uma amostra por condição, com o mesmo modelo configurado e sem ferramentas. O exercício não comprova superioridade, qualidade de roteamento ou economia de tokens.
 
+[Comparação atualizada](docs/verification.md) · A segunda rodada avaliou o HUD e a replicação de dados. A revisão recuperou controles de desempenho e manteve a distinção entre suporte individual e operação conjunta.
+
 ## Requisitos
 
 A descoberta no Codex foi verificada em Windows x64 com a CLI 0.172.0 e o runtime Desktop 0.177.4. A CI em Linux cobre apenas estrutura e testes offline. O Codex em Linux e macOS continua sem validação. No Windows, prefira caminhos curtos para o clone, a extração e a compilação. Algumas ferramentas ainda aplicam [limites de caminho](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation).
