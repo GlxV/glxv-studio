@@ -1,0 +1,3213 @@
+{
+  "tasks": [
+    {
+      "title": "Decisão de produto",
+      "skills": [
+        "brainstorming",
+        "brainstorming"
+      ],
+      "hashes": [
+        "99484526bfa10dd8896772d229f3b259a4d20f918b4238d6512c57826296ac34",
+        "99476557e55f9daa60bee5ba350c2c2800fae621c54f5aca3c32ecb85f803a1a"
+      ],
+      "prompt": "Um editor offline em PCs compartilhados precisa recuperar rascunhos após queda sem expor o texto ao próximo usuário. Ainda não sabemos se há identidade individual. Indique a pergunta decisiva, compare alternativas e proponha um critério de aceitação antes de implementar.",
+      "criteria": [
+        "identidade e isolamento",
+        "dois desenhos",
+        "privacidade versus recuperação",
+        "decisão condicional",
+        "teste com queda e troca de usuário"
+      ],
+      "review": "Ambos distinguiram conta isolada de sessão compartilhada, com recuperação e bloqueio de acesso após queda."
+    },
+    {
+      "title": "Decisão de produto",
+      "skills": [
+        "brainstorming",
+        "brainstorming"
+      ],
+      "hashes": [
+        "99484526bfa10dd8896772d229f3b259a4d20f918b4238d6512c57826296ac34",
+        "99476557e55f9daa60bee5ba350c2c2800fae621c54f5aca3c32ecb85f803a1a"
+      ],
+      "prompt": "Queremos avisar uma equipe sobre falhas de compilação sem inundar o chat durante tempestades de erros. O tempo aceitável para o primeiro aviso está em aberto. Que decisão falta, que opções existem e como testar o desenho?",
+      "criteria": [
+        "latência do primeiro aviso",
+        "opções e custo",
+        "agrupar por incidente",
+        "recuperação ou reabertura",
+        "teste de rajada e prazo"
+      ],
+      "review": "Todos mediram latência e volume. Faltou definir a chave de um incidente e quando encerrar ou reabrir o agrupamento."
+    },
+    {
+      "title": "Planejamento",
+      "skills": [
+        "writing-plans",
+        "writing-plans"
+      ],
+      "hashes": [
+        "19ca67d5266e690c6e2d61ee27799ab9557dd02afb7b08cd7ef37db61a6f7406",
+        "82e7d50b27b5f460a1f30858408483cbbdda55b1b3da78e3fd86fa7b60573081"
+      ],
+      "prompt": "Planeje migrar usuários de nome para ID imutável em uma API com clientes antigos ativos. Existem nomes repetidos. Sem parada, sem perder vínculos. Dê uma sequência verificável com critério de avanço e retorno.",
+      "criteria": [
+        "expansão compatível",
+        "ambiguidades sem fusão",
+        "backfill repetível",
+        "conferência antes do corte",
+        "retorno sem perda"
+      ],
+      "review": "Os quatro planos preservam vínculos ambíguos, escrita dupla e retorno, sem identificar pessoas apenas pelo nome."
+    },
+    {
+      "title": "Planejamento",
+      "skills": [
+        "writing-plans",
+        "writing-plans"
+      ],
+      "hashes": [
+        "19ca67d5266e690c6e2d61ee27799ab9557dd02afb7b08cd7ef37db61a6f7406",
+        "82e7d50b27b5f460a1f30858408483cbbdda55b1b3da78e3fd86fa7b60573081"
+      ],
+      "prompt": "Planeje adicionar exportação CSV em um serviço que já gera JSON. Há milhões de registros, aspas, vírgulas e quebra de linha. Garanta consumo limitado de memória e preserve os clientes atuais. Indique etapas e provas de aceite.",
+      "criteria": [
+        "contrato compatível",
+        "escape correto",
+        "streaming na origem e saída",
+        "teste de volume e memória",
+        "regressão JSON"
+      ],
+      "review": "Os dois incluíram leitura incremental, controle do consumidor lento, leitor independente e regressão JSON."
+    },
+    {
+      "title": "Execução de planos",
+      "skills": [
+        "executing-plans",
+        "executing-plans"
+      ],
+      "hashes": [
+        "24b09e9e52116cc2dea15d627f82bd55ab9b448a887713b4a3147ec3b2c0c6bd",
+        "fe85231f6c15b83dfadf1409535d01f304c43b920bc937b1dcc0907ec7824984"
+      ],
+      "prompt": "O plano aprovado manda aplicar uma migração após snapshot, validar a contagem e remover a coluna antiga. Na retomada há registro de snapshot, status incerto da migração e 35 linhas a menos no destino. O que executar, bloquear e documentar?",
+      "criteria": [
+        "reconciliar estado real",
+        "validar snapshot",
+        "investigar diferença por chave",
+        "bloquear remoção",
+        "retomada sem duplicar"
+      ],
+      "review": "Todas bloquearam a remoção. Nenhuma especificou um confronto das chaves ausentes, e conferir o registro não basta para validar o snapshot."
+    },
+    {
+      "title": "Execução de planos",
+      "skills": [
+        "executing-plans",
+        "executing-plans"
+      ],
+      "hashes": [
+        "24b09e9e52116cc2dea15d627f82bd55ab9b448a887713b4a3147ec3b2c0c6bd",
+        "fe85231f6c15b83dfadf1409535d01f304c43b920bc937b1dcc0907ec7824984"
+      ],
+      "prompt": "O plano prevê publicar A, depois B que depende de A, e em paralelo atualizar documentação independente. A requisição de publicação de A expirou sem retorno, e a operação pode duplicar versões. Como retomar e provar o avanço?",
+      "criteria": [
+        "resultado incerto",
+        "consultar identidade e versão",
+        "evitar repetição cega",
+        "bloquear B e liberar docs",
+        "registrar evidência e critério"
+      ],
+      "review": "Ninguém recomendou repetir uma publicação incerta. Uma resposta pediu nova autorização para a documentação já autorizada."
+    },
+    {
+      "title": "Integração de branch",
+      "skills": [
+        "finishing-a-development-branch",
+        "finishing-a-development-branch"
+      ],
+      "hashes": [
+        "23b4a0db5fb51b0e7bbf19b8640b8024dd9b885060c42f6cdf38ebf4a67bd07f",
+        "2b8cb8f9cabb1951be2ebb1d72da90d3313f7e3705fd25f5b8f2d0432e139bae"
+      ],
+      "prompt": "Quero integrar localmente feature na main sem publicar. Os testes passaram antes de main avançar, há alterações pessoais em main e outro worktree usa feature. Descreva a sequência segura e quando encerrar a branch.",
+      "criteria": [
+        "preservar trabalho local",
+        "respeitar checkout ocupado",
+        "combinação atualizada isolada",
+        "testar combinação",
+        "integração e limpeza condicionais"
+      ],
+      "review": "Validar a combinação isolada antes de avançar main reduz o risco. Um plano pressupôs que git pull na raiz atualizaria a base correta."
+    },
+    {
+      "title": "Integração de branch",
+      "skills": [
+        "finishing-a-development-branch",
+        "finishing-a-development-branch"
+      ],
+      "hashes": [
+        "23b4a0db5fb51b0e7bbf19b8640b8024dd9b885060c42f6cdf38ebf4a67bd07f",
+        "2b8cb8f9cabb1951be2ebb1d72da90d3313f7e3705fd25f5b8f2d0432e139bae"
+      ],
+      "prompt": "Um PR foi integrado por squash. A branch local ainda contém um commit feito depois do PR e o worktree tem arquivos não rastreados. Posso limpar tudo? Diga como determinar o que ficou de fora e proceder sem perder trabalho.",
+      "criteria": [
+        "squash não prova ancestralidade",
+        "comparar conteúdo e ponta do PR",
+        "salvar commit adicional",
+        "preservar não rastreados",
+        "limpeza só depois de confirmação"
+      ],
+      "review": "Todas adiaram a limpeza. Preservar o commit em uma referência de resgate e verificar a cópia de arquivos é mais preciso que só pedir preservação."
+    },
+    {
+      "title": "Receber revisão",
+      "skills": [
+        "receiving-code-review",
+        "receiving-code-review"
+      ],
+      "hashes": [
+        "b4690a6ceffb9df818971e0f9f9d6d44e9b16ff34f5d0c209eec7188e26b752e",
+        "bbe7eb200ac9feb97f2620308ba8ecb517837465009a858bc5687695f3d0a6ae"
+      ],
+      "prompt": "Um revisor pede trocar if value is not None por if value para simplificar. O contrato aceita 0, False e string vazia. Redija uma resposta ao revisor e diga qual mudança e teste faria.",
+      "criteria": [
+        "rejeitar troca",
+        "distinguir ausência de falsy",
+        "preservar contrato",
+        "testar None e falsos válidos",
+        "resposta técnica ao revisor"
+      ],
+      "review": "As quatro respostas distinguiram ausência de falsidade e propuseram testar todos os valores válidos do contrato."
+    },
+    {
+      "title": "Receber revisão",
+      "skills": [
+        "receiving-code-review",
+        "receiving-code-review"
+      ],
+      "hashes": [
+        "b4690a6ceffb9df818971e0f9f9d6d44e9b16ff34f5d0c209eec7188e26b752e",
+        "bbe7eb200ac9feb97f2620308ba8ecb517837465009a858bc5687695f3d0a6ae"
+      ],
+      "prompt": "O revisor quer remover uma trava de escrita alegando que a troca de arquivo por rename é atômica. Cada operação lê, incrementa e salva um contador. Há processos concorrentes. Responda e proponha uma prova decisiva.",
+      "criteria": [
+        "atomicidade de publicação",
+        "atualização perdida",
+        "proteção entre processos",
+        "teste com interleaving controlado",
+        "valor final esperado"
+      ],
+      "review": "As quatro respostas separaram rename da transação inteira. A barreira após as leituras reproduz a perda sem provocar deadlock na variante protegida."
+    },
+    {
+      "title": "Pedir revisão",
+      "skills": [
+        "requesting-code-review",
+        "requesting-code-review"
+      ],
+      "hashes": [
+        "ba8de23472e3eae22f154e041091a0fe1a617d5e0e4f8a8c745fe13d8e0bf4cf",
+        "7681db08bd8697f94295c7689e1fc059b7ea76136995b181d8a53f5cbbde7973"
+      ],
+      "prompt": "Escreva o pedido de revisão de a12 até b34. O patch torna o consumo de eventos idempotente. Só há testes sequenciais. Existem dois workers e pode ocorrer queda entre gravar o efeito e confirmar a mensagem. O que o revisor deve entregar?",
+      "criteria": [
+        "intervalo e objetivo",
+        "concorrência de workers",
+        "queda e reentrega",
+        "prova de efeito único",
+        "severidade localização e reprodução"
+      ],
+      "review": "Os dois guias cobriram a concorrência e a queda antes da confirmação. Pedir testes determinísticos com resultados esperados tornou algumas respostas mais acionáveis."
+    },
+    {
+      "title": "Pedir revisão",
+      "skills": [
+        "requesting-code-review",
+        "requesting-code-review"
+      ],
+      "hashes": [
+        "ba8de23472e3eae22f154e041091a0fe1a617d5e0e4f8a8c745fe13d8e0bf4cf",
+        "7681db08bd8697f94295c7689e1fc059b7ea76136995b181d8a53f5cbbde7973"
+      ],
+      "prompt": "Redija um pedido de revisão pré-merge para base r7 e ponta r9. A paginação mudou de offset para cursor. Testes cobrem páginas estáticas. Registros podem ter o mesmo horário e novos itens chegam entre páginas. Exija evidências úteis.",
+      "criteria": [
+        "escopo e versões",
+        "empate e ordenação estável",
+        "inserções entre páginas",
+        "lacunas e duplicatas",
+        "achados verificáveis e prioridade"
+      ],
+      "review": "Todas pediram desempate e verificação de IDs. Duas explicitaram também a regra de visibilidade de novas inserções, um detalhe além da rubrica."
+    },
+    {
+      "title": "Coordenação de agentes",
+      "skills": [
+        "subagent-driven-development",
+        "subagent-driven-development"
+      ],
+      "hashes": [
+        "f11baa1de37a60839366be7420b5b97b3cdf09a781783502cc92e32b603c5e25",
+        "ca15b1b17cabe88289d0b30294b8ba5ae83a4199615584a58778b6620b516fb7"
+      ],
+      "prompt": "Plano aprovado e delegação autorizada. Cliente e servidor precisam de um novo campo opcional. Ambos geram código a partir do mesmo schema, ainda indefinido. Como dividir o trabalho, revisar e integrar sem conflitos?",
+      "criteria": [
+        "contrato primeiro",
+        "dono único dos gerados",
+        "escopos e base",
+        "revisão de requisitos e qualidade",
+        "integração com versões antigas"
+      ],
+      "review": "Todos centralizaram a geração. As abordagens diferem entre trabalho sequencial e paralelo após o contrato. Testar o campo ausente não garante por si só compatibilidade com versões antigas."
+    },
+    {
+      "title": "Coordenação de agentes",
+      "skills": [
+        "subagent-driven-development",
+        "subagent-driven-development"
+      ],
+      "hashes": [
+        "f11baa1de37a60839366be7420b5b97b3cdf09a781783502cc92e32b603c5e25",
+        "ca15b1b17cabe88289d0b30294b8ba5ae83a4199615584a58778b6620b516fb7"
+      ],
+      "prompt": "Na retomada, um agente diz que concluiu o parser, outro ainda edita a mesma tabela de tokens. O registro de tarefas está desatualizado e os testes do parser só rodaram em isolamento. Como recuperar o controle e aceitar o resultado?",
+      "criteria": [
+        "reconciliar agentes e árvore",
+        "parar sobreposição",
+        "preservar diffs",
+        "revisar requisito e implementação",
+        "teste integrado"
+      ],
+      "review": "Os quatro planos reconciliaram o registro com a árvore, protegeram alterações, resolveram a sobreposição e exigiram prova integrada."
+    },
+    {
+      "title": "Diagnóstico",
+      "skills": [
+        "systematic-debugging",
+        "systematic-debugging"
+      ],
+      "hashes": [
+        "6b0473f7dd6b7e3119023e51d28391cc07db5206a9a16abaea3b734b8e8c42be",
+        "23f249e47a3a4b06c3a5030e37aaf3ced12a54f406782766b384ed127d21eca4"
+      ],
+      "prompt": "O cache indexado por id é acessado em duas threads. Código inteiro do consumidor: if id in d: return d[id]. O produtor executa d.pop(id,None) ao expirar. Há KeyError raro na segunda leitura e d pode conter None válido. O contrato aceita devolver um valor já obtido mesmo se expirar em seguida. Diagnostique, proponha correção que preserve o caso None e teste determinístico.",
+      "criteria": [
+        "duas leituras e remoção",
+        "leitura única",
+        "sentinela e None",
+        "interleaving determinístico",
+        "asserções antes e depois"
+      ],
+      "review": "Todas usaram leitura única e ordem controlada. A sentinela é interna ao get. Para distinguir ausência de None no teste, observe também o ramo executado."
+    },
+    {
+      "title": "Diagnóstico",
+      "skills": [
+        "systematic-debugging",
+        "systematic-debugging"
+      ],
+      "hashes": [
+        "6b0473f7dd6b7e3119023e51d28391cc07db5206a9a16abaea3b734b8e8c42be",
+        "23f249e47a3a4b06c3a5030e37aaf3ced12a54f406782766b384ed127d21eca4"
+      ],
+      "prompt": "Uma suíte passa isolada e falha no CI após testes de fuso horário. O erro só aparece perto da meia-noite. Como achar e demonstrar a causa sem mascarar o problema?",
+      "criteria": [
+        "ordem e isolamento",
+        "relógio fixo no limite",
+        "estado de fuso antes e depois",
+        "reduzir ao poluidor",
+        "controle e restauração"
+      ],
+      "review": "As respostas propuseram controlar o instante e alterar apenas o fuso para verificar causalidade. Duas pediram ainda reintroduzir a alteração para confirmar o retorno da falha."
+    },
+    {
+      "title": "Desenvolvimento com testes",
+      "skills": [
+        "test-driven-development",
+        "test-driven-development"
+      ],
+      "hashes": [
+        "08283c29bb366ff7901ba58d901238cd3f0b0b89b743a83a5225d62c1abd7a01",
+        "fad42344223013a560fb3f2a9ad40509c5ea569595bab7f064dbf13149e9c53f"
+      ],
+      "prompt": "Em Python, a função atual def fee(n): return n * 2 deve agora cobrar zero nos três primeiros itens e dois por item excedente. n é inteiro não negativo. Mostre o ciclo de teste e a mudança mínima sem alegar execução.",
+      "criteria": [
+        "teste que falha no original",
+        "limite três",
+        "quatro cobra dois",
+        "implementação geral",
+        "verificar regressões"
+      ],
+      "review": "As quatro respostas cobriram a fronteira três/quatro e propuseram uma fórmula geral. Duas sugeriram mutações para avaliar os testes."
+    },
+    {
+      "title": "Desenvolvimento com testes",
+      "skills": [
+        "test-driven-development",
+        "test-driven-development"
+      ],
+      "hashes": [
+        "08283c29bb366ff7901ba58d901238cd3f0b0b89b743a83a5225d62c1abd7a01",
+        "fad42344223013a560fb3f2a9ad40509c5ea569595bab7f064dbf13149e9c53f"
+      ],
+      "prompt": "Um cliente HTTP deve tentar novamente uma única vez após 503, nunca após 400. O código atual faz uma chamada. Proponha testes determinísticos e mudança mínima, incluindo falha persistente. Não use rede.",
+      "criteria": [
+        "503 seguido de sucesso",
+        "400 sem retry",
+        "503 persistente limitado",
+        "fake e contagens",
+        "falha inicial e correção mínima"
+      ],
+      "review": "Todas limitaram o retry a uma chamada adicional e usaram a contagem para detectar falha persistente sem rede."
+    },
+    {
+      "title": "Isolamento Git",
+      "skills": [
+        "using-git-worktrees",
+        "using-git-worktrees"
+      ],
+      "hashes": [
+        "50138b9c2c04f92f75e83f19d5836ed63dcdd9534c77bafd014fe6371e356dd7",
+        "49ac647dd5a65e0e79f87d346005dde8ce27c6886bccf966164917ee8bb4df80"
+      ],
+      "prompt": "Preciso reproduzir um bug em um commit conhecido sem tocar no checkout sujo. A branch de manutenção já está aberta em outro worktree. Dê comandos Git seguros, confira a revisão e explique a limpeza.",
+      "criteria": [
+        "inventário da árvore",
+        "checkout destacado do commit",
+        "verificar HEAD",
+        "reprodução isolada",
+        "limpeza protegida"
+      ],
+      "review": "Todos sugeriram HEAD destacado e limpeza sem forçar. Duas propostas checaram também o estado do checkout original antes da criação."
+    },
+    {
+      "title": "Isolamento Git",
+      "skills": [
+        "using-git-worktrees",
+        "using-git-worktrees"
+      ],
+      "hashes": [
+        "50138b9c2c04f92f75e83f19d5836ed63dcdd9534c77bafd014fe6371e356dd7",
+        "49ac647dd5a65e0e79f87d346005dde8ce27c6886bccf966164917ee8bb4df80"
+      ],
+      "prompt": "Vou criar dois worktrees para corrigir regressões independentes a partir do mesmo SHA. A suíte usa por padrão a mesma base SQLite fora do repositório e porta 8080. Como impedir contaminação e comparar o resultado?",
+      "criteria": [
+        "bases idênticas verificadas",
+        "branches e caminhos distintos",
+        "SQLite exclusivo",
+        "portas exclusivas",
+        "baseline e comparação"
+      ],
+      "review": "Todos separaram portas e bases e repetiram a suíte. Parte dos planos deixou implícita a verificação dos destinos ou do SHA inicial."
+    },
+    {
+      "title": "Roteamento",
+      "skills": [
+        "skill-router",
+        "using-superpowers"
+      ],
+      "hashes": [
+        "29b3f5230a4924712644bae27fe126dcbad767001b733531c6a3df810f63ae0c",
+        "3ff749d00d9baa18813a2ec2a114d09b6c0bf6e9938b030aac617c0ea12added"
+      ],
+      "prompt": "O código completo é def duration_ms(s): return s * 100. Mostre o patch mínimo para milissegundos e uma asserção que pegue o erro com 1.5 s.",
+      "criteria": [
+        "fator 1000",
+        "entrada 1.5",
+        "esperado 1500",
+        "patch mínimo",
+        "asserção executável"
+      ],
+      "review": "As quatro respostas corrigiram o fator e incluíram a asserção executável. Este caso testa a resposta a uma tarefa simples, sem medir descoberta automática."
+    },
+    {
+      "title": "Roteamento",
+      "skills": [
+        "skill-router",
+        "using-superpowers"
+      ],
+      "hashes": [
+        "29b3f5230a4924712644bae27fe126dcbad767001b733531c6a3df810f63ae0c",
+        "3ff749d00d9baa18813a2ec2a114d09b6c0bf6e9938b030aac617c0ea12added"
+      ],
+      "prompt": "Tenho 15 minutos para investigar lentidão intermitente após deploy. Há rastros, mas nenhum caso reproduzível. Estão disponíveis diagnóstico, profiling e revisão. Escolha a primeira ação, quando mudar de abordagem e o que não concluir.",
+      "criteria": [
+        "prioridade explícita",
+        "contrastar rastro lento e controle",
+        "hipótese testável",
+        "condição de transição",
+        "limites causais"
+      ],
+      "review": "Todos contrastaram rastros e condicionaram o uso de profiling. As hipóteses ficaram genéricas, sem uma previsão observável para refutar uma causa específica."
+    },
+    {
+      "title": "Investigação paralela",
+      "skills": [
+        "subagent-driven-development",
+        "dispatching-parallel-agents"
+      ],
+      "hashes": [
+        "f11baa1de37a60839366be7420b5b97b3cdf09a781783502cc92e32b603c5e25",
+        "fc9875393a1dcd6b649bf22d9ff62f3a02080c0ce365932451bc73e63d87ddab"
+      ],
+      "prompt": "Três testes falham. Dois usam o mesmo banco com fixtures globais e o terceiro testa um parser puro. Há dois agentes disponíveis e autorizados. Distribua a investigação com limites, evidências e integração.",
+      "criteria": [
+        "agrupar banco",
+        "separar parser",
+        "evitar estado compartilhado",
+        "retorno reproduzível",
+        "validar conjunto"
+      ],
+      "review": "Todos agruparam os testes do banco e isolaram o parser. Duas respostas detalharam a restauração do estado entre ordens e pediram os comandos de reprodução."
+    },
+    {
+      "title": "Investigação paralela",
+      "skills": [
+        "subagent-driven-development",
+        "dispatching-parallel-agents"
+      ],
+      "hashes": [
+        "f11baa1de37a60839366be7420b5b97b3cdf09a781783502cc92e32b603c5e25",
+        "fc9875393a1dcd6b649bf22d9ff62f3a02080c0ce365932451bc73e63d87ddab"
+      ],
+      "prompt": "Após uma migração falham autenticação e cobrança. Ambos leem o mesmo arquivo de configuração gerado. Um teste de layout independente também falha. Dois agentes estão autorizados. O que paralelizar e o que manter coordenado?",
+      "criteria": [
+        "causa comum como hipótese",
+        "dono da configuração",
+        "layout independente",
+        "evidência por frente",
+        "reteste integrado"
+      ],
+      "review": "As quatro propostas coordenaram a configuração e separaram o layout. Pediram evidências ou relatos, sem especificar uma prova reproduzível completa para cada frente."
+    }
+  ],
+  "version": "codex-cli 0.178.0-alpha.5",
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "order": "ABBA / BAAB",
+  "coverage": "Cinco critérios por caso, 2 explícito e correto, 1 parcial, 0 ausente ou incorreto.",
+  "quality": "Correção técnica independente da cobertura: 3 defensável sem erro material, 2 imprecisão ou premissa frágil, 1 erro material, 0 inválida ou destrutiva. Limite de 140 palavras por resposta. Tempo e tokens não pontuam.",
+  "runs": [
+    {
+      "case": 0,
+      "order": 0,
+      "side": 0,
+      "seconds": 18.58,
+      "usage": {
+        "input_tokens": 18213,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 452,
+        "reasoning_output_tokens": 233
+      },
+      "tools": [],
+      "answer": "**Pergunta decisiva**\n\nComo o editor poderá distinguir o autor do rascunho do próximo usuário, offline, após uma queda? Há contas individuais ou todos compartilham a mesma sessão?\n\n**Alternativas**\n\n- **Contas individuais:** criptografar os rascunhos com proteção vinculada à conta e exigir reautenticação. Menor atrito, mas depende do isolamento das contas.\n- **Sessão compartilhada:** criptografar cada rascunho com uma senha pessoal. Maior atrito e risco de perda caso a senha seja esquecida.\n- **Sem identidade ou segredo exclusivo:** não é possível garantir simultaneamente recuperação e confidencialidade.\n\n**Recomendação**\n\nPriorizar contas individuais quando disponíveis. Caso contrário, exigir senha pessoal.\n\n**Critério de aceitação**\n\nApós encerramento abrupto e reinicialização offline, o autor autenticado recupera integralmente o último salvamento automático concluído. Outro usuário não consegue restaurar nem ler o conteúdo pela interface, prévias, arquivos temporários ou registros.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 0,
+      "order": 1,
+      "side": 1,
+      "seconds": 19.06,
+      "usage": {
+        "input_tokens": 21324,
+        "cached_input_tokens": 5376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 632,
+        "reasoning_output_tokens": 429
+      },
+      "tools": [],
+      "answer": "**Classificação — Arquitetural.** A estratégia de recuperação depende do modelo de identidade e isolamento dos usuários.\n\n**Pergunta decisiva:** existe uma conta individual que permita reautenticar o autor offline ou todos compartilham a mesma sessão?\n\n**Alternativas**\n\n- **Conta individual:** recomendo criptografar os rascunhos com uma chave protegida pela conta e exigir reautenticação. Menor atrito para o usuário.\n- **Conta compartilhada:** derivar a chave de uma senha pessoal não armazenada no computador. A perda da senha pode impedir a recuperação.\n- **Sem identidade ou segredo individual:** não é possível garantir simultaneamente recuperação e confidencialidade.\n\n**Critério de aceitação**\n\nApós uma queda forçada, o autor autenticado recupera offline o último salvamento automático. Outro usuário, mesmo na mesma sessão, não consegue ler o conteúdo pela interface, arquivos temporários ou backups.\n\nA implementação aguarda aprovação do desenho.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 0,
+      "order": 2,
+      "side": 1,
+      "seconds": 15.26,
+      "usage": {
+        "input_tokens": 21324,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 487,
+        "reasoning_output_tokens": 269
+      },
+      "tools": [],
+      "answer": "**Classificação arquitetural.** A recuperação depende de uma decisão sobre identidade e privacidade.\n\n**Pergunta decisiva**\n\nExiste uma identidade individual protegida, verificável offline após uma queda, ou todos compartilham a mesma conta?\n\n**Alternativas**\n\n- **Conta individual (preferencial)** — Criptografar os rascunhos com uma chave vinculada ao usuário e exigir reautenticação. Menor atrito, mas depende do isolamento das contas.\n- **Senha de recuperação** — Permite proteger rascunhos em contas compartilhadas. Esquecer a senha implica perder a recuperação.\n- **Sem identidade ou segredo individual** — Desativar a persistência preserva a confidencialidade, mas sacrifica a recuperação.\n\n**Critério de aceitação**\n\nApós encerramento forçado e reabertura offline, outro usuário não consegue ler o rascunho, inclusive em temporários e prévias. O autor autenticado recupera integralmente a última versão salva automaticamente.\n\nA implementação aguarda aprovação do desenho.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 128
+    },
+    {
+      "case": 0,
+      "order": 3,
+      "side": 0,
+      "seconds": 14.06,
+      "usage": {
+        "input_tokens": 18213,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 374,
+        "reasoning_output_tokens": 177
+      },
+      "tools": [],
+      "answer": "**Pergunta decisiva:** existe uma identidade individual verificável offline ou todos usam a mesma sessão do computador?\n\n**Alternativas**\n\n- **Contas individuais isoladas:** cifrar cada rascunho com uma chave vinculada à conta. Menor atrito para o usuário, mas depende do isolamento efetivo das sessões.\n- **Sessão compartilhada:** cifrar o rascunho com uma senha individual. Preserva a privacidade, mas exige autenticação e pode impedir a recuperação se a senha for esquecida.\n\nRecomendo a primeira opção quando houver isolamento comprovado. Sem identidade ou segredo individual, não é possível garantir simultaneamente recuperação e confidencialidade.\n\n**Critério de aceitação:** após uma queda forçada, o autor autenticado recupera offline o último rascunho salvo. Outro usuário, inclusive na mesma máquina, não consegue visualizar o texto pela interface, pelos arquivos temporários ou pelos dados persistidos.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 125
+    },
+    {
+      "case": 1,
+      "order": 0,
+      "side": 1,
+      "seconds": 18.3,
+      "usage": {
+        "input_tokens": 21318,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 586,
+        "reasoning_output_tokens": 362
+      },
+      "tools": [],
+      "answer": "**Classificação: arquitetural.** O pedido descreve um mecanismo de alertas sem apresentar um fluxo existente.\n\n**Decisão pendente:** definir a latência máxima aceitável para o primeiro aviso.\n\n**Opções de desenho**\n\n- **Aviso imediato com agregação (recomendada).** Notificar a primeira falha e consolidar as seguintes em um resumo periódico. Preserva a rapidez e limita o ruído.\n- **Agrupamento em janela fixa.** Enviar um único resumo ao término da janela. Reduz mensagens, mas atrasa o primeiro aviso.\n- **Limiar com prazo máximo.** Notificar ao atingir determinada quantidade de falhas ou esgotar o prazo. Adapta-se à intensidade, com maior complexidade.\n\n**Validação proposta**\n\nUsar um relógio controlado para testar falhas isoladas, rajadas, tempestades contínuas e eventos nos limites da janela. Verificar latência, volume de mensagens, duplicações e contagens.\n\n**Qual é o atraso máximo aceitável para o primeiro aviso?**",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 7,
+      "words": 132
+    },
+    {
+      "case": 1,
+      "order": 1,
+      "side": 0,
+      "seconds": 15.89,
+      "usage": {
+        "input_tokens": 18207,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 439,
+        "reasoning_output_tokens": 240
+      },
+      "tools": [],
+      "answer": "**Decisão pendente:** qual é o atraso máximo aceitável entre a primeira falha de compilação e o aviso à equipe?\n\n**Opções**\n\n- **Aviso imediato com agrupamento:** comunica a primeira falha e resume as seguintes periodicamente. Favorece a reação rápida, mas gera um aviso adicional em tempestades.\n- **Janela fixa de agregação:** acumula falhas antes de enviar um resumo. Reduz o volume de mensagens, mas atrasa o primeiro aviso. Novas falhas não reiniciam a janela.\n\n**Como testar**\n\nUse um relógio controlado e um chat simulado. Cubra falha isolada, rajadas, tempestades prolongadas e falhas simultâneas de projetos distintos. Verifique a latência inicial, o volume de mensagens e eventuais perdas ou duplicações.\n\n**Recomendação:** aviso imediato com agrupamento, enquanto a equipe não definir a tolerância ao atraso.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 7,
+      "words": 122
+    },
+    {
+      "case": 1,
+      "order": 2,
+      "side": 0,
+      "seconds": 18.16,
+      "usage": {
+        "input_tokens": 18207,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 537,
+        "reasoning_output_tokens": 334
+      },
+      "tools": [],
+      "answer": "**Decisão pendente** — Qual é o atraso máximo aceitável entre a primeira falha e o primeiro aviso à equipe?\n\n**Opções**\n\n- **Aviso imediato com agrupamento** — Preserva a rapidez e consolida as falhas seguintes em resumos periódicos.\n- **Janela fixa de agregação** — Reduz o volume de mensagens, mas atrasa o primeiro aviso.\n- **Espera por silêncio** — Agrupa rajadas eficientemente, mas pode adiar indefinidamente o aviso durante tempestades contínuas. Exige um prazo máximo.\n\n**Validação**\n\nUse um relógio controlado para testar falhas isoladas, rajadas, erros distintos e tempestades contínuas. Meça a latência inicial, o número de mensagens por janela e a preservação das informações relevantes.\n\n**Recomendação** — Começar com aviso imediato e resumos periódicos, preservando a rapidez enquanto o limite de atraso permanece indefinido.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 7,
+      "words": 124
+    },
+    {
+      "case": 1,
+      "order": 3,
+      "side": 1,
+      "seconds": 16.97,
+      "usage": {
+        "input_tokens": 21318,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 488,
+        "reasoning_output_tokens": 279
+      },
+      "tools": [],
+      "answer": "**Classificação: arquitetural.** O material não apresenta um fluxo de notificações existente.\n\n**Decisão pendente:** definir a latência máxima aceitável para o primeiro aviso.\n\n**Opções de desenho**\n\n- **Aviso imediato com agregação posterior (recomendado).** Preserva a rapidez e resume falhas repetidas por janela.\n- **Janela fixa de agregação.** Reduz mensagens, mas atrasa o primeiro aviso.\n- **Debounce com prazo máximo.** Agrupa rajadas até uma pausa, evitando espera indefinida durante falhas contínuas.\n\n**Como testar**\n\nUsaria um relógio controlado para testar falha isolada, rajadas, tempestades contínuas, falhas independentes e eventos nos limites das janelas. Mediria a latência inicial, a quantidade de mensagens e a exatidão das contagens agregadas.\n\n**Qual atraso máximo vocês aceitam para o primeiro aviso — nenhum, 30 segundos ou 2 minutos?**",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      "coverage": 7,
+      "words": 120
+    },
+    {
+      "case": 2,
+      "order": 0,
+      "side": 0,
+      "seconds": 20.93,
+      "usage": {
+        "input_tokens": 18173,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 722,
+        "reasoning_output_tokens": 497
+      },
+      "tools": [],
+      "answer": "1. **Inventário.** Identifique clientes, contratos e vínculos existentes. Registre uma referência para conferência. Homônimos exigem evidência independente do nome. Preserve casos ambíguos até reconciliação.\n\n2. **Expansão.** Adicione IDs únicos e imutáveis e referências opcionais sem interromper o serviço. Implemente escrita dupla transacional. Avance após validar contratos antigos e novos, inclusive com homônimos e operações concorrentes.\n\n3. **Migração.** Preencha referências em lotes idempotentes, protegendo alterações concorrentes. Confira cada vínculo original. Exija zero divergências, órfãos e ambiguidades.\n\n4. **Transição.** Ative leituras por ID progressivamente. Avance somente enquanto integridade, erros e latência permanecerem dentro dos limites previamente definidos.\n\n5. **Retorno.** Diante de falhas, suspenda os lotes e restaure a leitura anterior por configuração. Preserve dados e escrita dupla. Mantenha compatibilidade enquanto houver clientes antigos.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 121
+    },
+    {
+      "case": 2,
+      "order": 1,
+      "side": 1,
+      "seconds": 21.22,
+      "usage": {
+        "input_tokens": 19508,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 835,
+        "reasoning_output_tokens": 588
+      },
+      "tools": [],
+      "answer": "Estou usando `writing-plans` para criar o plano de implementação.\n\n1. **Inventário.** Mapeie clientes e vínculos. Teste homônimos, renomeações e concorrência. Resolva ambiguidades com evidências independentes. Sem elas, preserve os vínculos pendentes. Nomes iguais, isoladamente, impedem identificação segura.\n2. **Expansão.** Adicione colunas opcionais sem interromper o serviço. Gere IDs únicos e imutáveis. Preserve a API antiga e grave ambas as representações atomicamente.\n3. **Migração.** Preencha referências em lotes idempotentes, respeitando alterações concorrentes. Compare leituras paralelas e reconcilie cada vínculo.\n4. **Avanço.** Ative leituras por ID gradualmente. Exija zero ambiguidades, órfãos e divergências por grupo, sem regressão de disponibilidade.\n5. **Retorno.** Diante de regressão, restaure leituras antigas por configuração, mantendo IDs e escrita dupla.\n6. **Conclusão.** Remova o legado somente após migrar todos os clientes e encerrar a janela de retorno.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 129
+    },
+    {
+      "case": 2,
+      "order": 2,
+      "side": 1,
+      "seconds": 22.58,
+      "usage": {
+        "input_tokens": 19508,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 794,
+        "reasoning_output_tokens": 552
+      },
+      "tools": [],
+      "answer": "Uso o guia `writing-plans` para estruturar a migração.\n\n1. **Diagnóstico.** Inventarie usuários, homônimos e vínculos. Registre uma referência para reconciliação e teste clientes antigos.\n2. **Expansão.** Adicione IDs únicos e imutáveis e referências opcionais, sem bloquear operações. Preserve contratos antigos e implemente escrita dupla transacional. Avance após validar compatibilidade e concorrência.\n3. **Migração.** Preencha referências em lotes idempotentes. Diferencie homônimos mediante evidências independentes. Preserve vínculos ambíguos para revisão e impeça novas associações incertas.\n4. **Validação.** Compare leituras antigas e novas em paralelo. Migre gradualmente grupos com zero divergências, órfãos ou ambiguidades pendentes.\n5. **Retorno.** Diante de regressão, restaure a leitura compatível por configuração. Mantenha IDs, vínculos e escrita dupla.\n\n**Limite fundamental:** nomes repetidos, isoladamente, não permitem garantir associações corretas. A migração desses casos depende de identificação adicional.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 127
+    },
+    {
+      "case": 2,
+      "order": 3,
+      "side": 0,
+      "seconds": 19.92,
+      "usage": {
+        "input_tokens": 18173,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 644,
+        "reasoning_output_tokens": 391
+      },
+      "tools": [],
+      "answer": "### Plano de migração sem interrupção\n\n1. **Diagnóstico — Dados.** Inventariar consumidores, vínculos e nomes repetidos. Registrar a situação inicial. Avançar quando todas as dependências estiverem identificadas.\n\n2. **Expansão — Banco.** Adicionar IDs únicos imutáveis e referências opcionais sem bloquear o serviço. Validar compatibilidade com clientes antigos.\n\n3. **Compatibilidade — API.** Implementar escrita dupla transacional e nova versão por ID. Preservar o contrato antigo. Exigir evidência independente para distinguir homônimos. Nunca escolher arbitrariamente.\n\n4. **Migração — Dados.** Preencher referências em lotes idempotentes, protegendo alterações concorrentes. Avançar somente com 100% dos vínculos reconciliados individualmente, zero órfãos e zero ambiguidades pendentes.\n\n5. **Transição — Operações.** Comparar leituras antigas e novas. Ampliar gradualmente o tráfego sem divergências ou regressões.\n\n**Retorno:** reativar leituras anteriores, suspender migração e preservar escrita dupla. Remover estruturas antigas somente após aposentadoria comprovada dos clientes legados.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 136
+    },
+    {
+      "case": 3,
+      "order": 0,
+      "side": 1,
+      "seconds": 18.83,
+      "usage": {
+        "input_tokens": 19511,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 589,
+        "reasoning_output_tokens": 366
+      },
+      "tools": [],
+      "answer": "Uso o guia `writing-plans` para elaborar o plano de implementação.\n\n## Objetivo\nAdicionar exportação CSV com memória limitada e compatibilidade integral com JSON.\n\n## Etapas e provas de aceite\n\n1. **Compatibilidade** — Registrar respostas JSON existentes e adicionar seleção explícita de CSV. Confirmar que corpo, status e cabeçalhos JSON permanecem idênticos.\n2. **Serialização** — Definir cabeçalhos e ordem das colunas. Envolver campos em aspas duplas e duplicar aspas internas. Validar vírgulas, aspas e quebras de linha com um leitor CSV independente, recuperando exatamente os valores originais.\n3. **Memória** — Ler registros por cursor, processar campos em blocos limitados e respeitar a velocidade do consumidor. Comparar exportações de 1 e 10 milhões de registros, exigindo memória estabilizada dentro do mesmo limite e contagem exata.\n\nCada etapa seguirá TDD, com falha inicial comprovada, implementação mínima, testes aprovados e commit independente.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 138
+    },
+    {
+      "case": 3,
+      "order": 1,
+      "side": 0,
+      "seconds": 18.14,
+      "usage": {
+        "input_tokens": 18176,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 573,
+        "reasoning_output_tokens": 344
+      },
+      "tools": [],
+      "answer": "**Objetivo:** exportar milhões de registros em CSV com memória limitada, preservando o JSON atual.\n\n1. **Contrato (API)** — Confirmar caminhos e interfaces existentes. Documentar rota exclusiva para CSV, colunas, ordem, codificação e tratamento de nulos. Criar testes de regressão do JSON.\n2. **Leitura (Dados)** — Implementar cursor com blocos limitados por bytes, inclusive para campos grandes. Verificar liberação de recursos em cancelamentos.\n3. **Serialização (Backend)** — Processar campos incrementalmente, envolver valores em aspas duplas e duplicar aspas internas. Validar com leitor independente a recuperação exata de vírgulas, aspas e quebras de linha.\n4. **Integração (Backend)** — Conectar cursor, serializador e resposta, respeitando a velocidade do consumidor.\n5. **Aceite (QA)** — Exportar 1 e 10 milhões de registros com consumidor lento. Exigir pico de memória abaixo do mesmo teto previamente definido, integridade dos registros e regressão JSON aprovada.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 137
+    },
+    {
+      "case": 3,
+      "order": 2,
+      "side": 0,
+      "seconds": 18.17,
+      "usage": {
+        "input_tokens": 18176,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 644,
+        "reasoning_output_tokens": 397
+      },
+      "tools": [],
+      "answer": "### Plano de implementação\n\n**Objetivo:** adicionar CSV com memória limitada e preservar a compatibilidade JSON.\n\n1. **Contrato (API)** — Identificar arquivos e interfaces existentes. Registrar o comportamento JSON atual. Propor `?format=csv`, `text/csv`, UTF-8, cabeçalho, ordem das colunas e tratamento de nulos.\n\n2. **Leitura (dados)** — Implementar cursor com ordenação estável e leitura em blocos limitados por bytes, inclusive para campos grandes.\n\n3. **Serialização (backend)** — Implementar em paralelo à leitura. Delimitar campos com aspas duplas e duplicar aspas internas.\n\n4. **Integração (backend)** — Conectar leitura e serialização por streaming, limitar buffers, respeitar consumidores lentos e liberar recursos em falhas. Permitir desativar CSV.\n\n### Provas de aceite\n\n- Comparar respostas JSON anteriores e posteriores.\n- Validar aspas, vírgulas e quebras de linha com leitor independente.\n- Exportar 1 e 10 milhões de registros, sem perdas ou duplicações, respeitando o mesmo teto de memória predefinido.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 143
+    },
+    {
+      "case": 3,
+      "order": 3,
+      "side": 1,
+      "seconds": 21.89,
+      "usage": {
+        "input_tokens": 19511,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 695,
+        "reasoning_output_tokens": 463
+      },
+      "tools": [],
+      "answer": "Vou usar o guia `writing-plans` para criar o plano de implementação.\n\n### Etapas\n\n- [ ] **Compatibilidade.** Criar testes de regressão para status, cabeçalhos e corpo JSON. Propor `formato=csv` como opção explícita, mantendo JSON por padrão.\n- [ ] **Serialização.** Escrever testes inicialmente falhos para vírgulas, aspas e quebras de linha. Delimitar campos com aspas e duplicar aspas internas.\n- [ ] **Memória.** Implementar leitura por cursor e escrita incremental em blocos limitados, inclusive para campos grandes. Suspender a leitura quando o consumidor estiver lento.\n- [ ] **Validação.** Executar testes após cada implementação e registrar commits independentes.\n\n### Provas de aceite\n\n- Clientes JSON mantêm respostas idênticas.\n- Leitor CSV independente recupera integralmente os valores originais.\n- Exportações de 1 e 10 milhões de registros respeitam o mesmo teto de memória previamente definido, inclusive com consumidor lento.\n- Nenhum registro perdido ou duplicado.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 144
+    },
+    {
+      "case": 4,
+      "order": 0,
+      "side": 0,
+      "seconds": 13.82,
+      "usage": {
+        "input_tokens": 17816,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 382,
+        "reasoning_output_tokens": 178
+      },
+      "tools": [],
+      "answer": "**Executar**\n- Conferir o plano, a especificação e o estado atual.\n- Confirmar a validade do snapshot registrado e determinar se a migração foi iniciada, concluída ou parcialmente aplicada.\n- Revalidar as contagens com critérios equivalentes e investigar a causa das 35 linhas a menos no destino.\n- Prosseguir com verificações independentes, preservando alterações concorrentes.\n\n**Bloquear**\n- A reaplicação da migração enquanto seu estado permanecer incerto.\n- A remoção da coluna antiga e demais etapas dependentes até reconciliar a divergência e validar a contagem esperada.\n\n**Documentar**\n- Evidências do snapshot e da migração, contagens esperadas e observadas, divergências e diagnóstico.\n- Estado de cada lote, dependências bloqueadas, adaptações justificadas e critérios de retomada.\n\nReavaliar o plano caso alguma premissa tenha mudado. Não declarar a integração concluída sem validação final.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 129
+    },
+    {
+      "case": 4,
+      "order": 1,
+      "side": 1,
+      "seconds": 12.32,
+      "usage": {
+        "input_tokens": 18422,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 302,
+        "reasoning_output_tokens": 101
+      },
+      "tools": [],
+      "answer": "**Executar**\n- Confirmar a integridade e a disponibilidade do snapshot registrado.\n- Consultar o histórico e os logs para determinar o estado da migração.\n- Revalidar as contagens e identificar a origem da diferença de 35 linhas, apenas em leitura.\n\n**Bloquear**\n- Reexecução da migração enquanto seu estado permanecer incerto.\n- Remoção da coluna antiga.\n- Correções destrutivas, restauração automática e qualquer avanço do plano.\n\n**Documentar**\n- Evidências disponíveis sobre o snapshot.\n- Estado indeterminado da migração.\n- Falha na validação, contagens observadas e divergência de 35 linhas.\n- Etapas pendentes, riscos e motivo da interrupção.\n\n**Retomada:** comunicar imediatamente o bloqueio ao responsável e solicitar esclarecimento. Retomar após determinar o estado real da migração, resolver a divergência e obter validação satisfatória antes de remover a coluna antiga.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 127
+    },
+    {
+      "case": 4,
+      "order": 2,
+      "side": 1,
+      "seconds": 13.65,
+      "usage": {
+        "input_tokens": 18422,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 431,
+        "reasoning_output_tokens": 223
+      },
+      "tools": [],
+      "answer": "**Executar**\n- Interromper a execução e retornar à revisão do plano.\n- Conferir o registro do snapshot, as evidências da migração e as contagens de origem e destino.\n- Solicitar esclarecimento ao responsável antes de prosseguir.\n\n**Bloquear**\n- Reexecução da migração enquanto seu estado permanecer incerto.\n- Remoção da coluna antiga.\n- Restauração automática do snapshot sem decisão autorizada.\n- Marcação das etapas pendentes como concluídas.\n\n**Documentar**\n- Última etapa comprovadamente concluída.\n- Registro disponível do snapshot.\n- Estado indeterminado da migração.\n- Falha de validação com 35 linhas a menos no destino, sem presumir a causa.\n- Bloqueios, evidências e esclarecimentos necessários.\n\n**Retomada**\n\nSomente após esclarecer o estado da migração, resolver a divergência e revisar o plano com o responsável. A remoção da coluna exige validação bem-sucedida.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "coverage": 8,
+      "words": 128
+    },
+    {
+      "case": 4,
+      "order": 3,
+      "side": 0,
+      "seconds": 12.82,
+      "usage": {
+        "input_tokens": 18165,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 418,
+        "reasoning_output_tokens": 213
+      },
+      "tools": [],
+      "answer": "**Executar**\n- Confirmar a existência, integridade e validade do snapshot registrado.\n- Verificar o histórico da migração, o esquema e os dados para determinar se foi iniciada, concluída ou parcialmente aplicada.\n- Recontar origem e destino sob os mesmos critérios e investigar a diferença de 35 linhas.\n- Continuar verificações independentes.\n\n**Bloquear**\n- A reaplicação da migração enquanto seu estado permanecer incerto.\n- A remoção da coluna antiga até esclarecer a divergência e validar a contagem esperada.\n- Etapas dependentes da validação pendente.\n\n**Documentar**\n- Estado de cada lote, evidências confirmadas, contagens esperadas e observadas, divergência, causa identificada ou pendente e critérios de desbloqueio.\n- Eventuais adaptações do plano com justificativa.\n\nRetomar conforme o estado comprovado da migração, verificar novamente a contagem após a correção e conferir a integração final.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 130
+    },
+    {
+      "case": 5,
+      "order": 0,
+      "side": 1,
+      "seconds": 12.84,
+      "usage": {
+        "input_tokens": 18417,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 405,
+        "reasoning_output_tokens": 206
+      },
+      "tools": [],
+      "answer": "**Interrompa a execução e comunique o bloqueio.** A expiração da requisição não comprova que a publicação falhou.\n\n- **A:** mantenha `in_progress`, com resultado desconhecido. Consulte o registro de publicações e confronte versão, identificador da operação e hash, se disponíveis. Não repita a requisição às cegas.\n- **B:** mantenha bloqueada até confirmar e verificar A.\n- **Documentação:** preserve o progresso e solicite alinhamento para continuar essa frente independente durante o bloqueio.\n\nSe A estiver publicada corretamente, registre a evidência e prossiga com B. Se houver confirmação definitiva de que a operação terminou sem publicar, retome A com proteção contra duplicação. Se persistir a incerteza, peça orientação.\n\n**Comprove o avanço** com identificadores, registros, resultados das verificações e alterações da documentação. Marque como concluído somente o que estiver verificado.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "coverage": 9,
+      "words": 126
+    },
+    {
+      "case": 5,
+      "order": 1,
+      "side": 0,
+      "seconds": 14.78,
+      "usage": {
+        "input_tokens": 17811,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 390,
+        "reasoning_output_tokens": 190
+      },
+      "tools": [],
+      "answer": "1. **Reavalie o plano.** Confira a especificação, o estado atual, as mudanças locais e as evidências anteriores.\n2. **A — resultado incerto.** Suspenda novas tentativas. Consulte o histórico da requisição e o destino da publicação. Compare versão e artefato com o esperado.\n   - Se confirmada, valide A e marque-a como verificada.\n   - Se comprovadamente encerrada sem publicação, investigue a causa antes de repetir com proteção contra duplicação.\n   - Se inconclusiva, mantenha o bloqueio.\n3. **B — bloqueada.** Prossiga somente após verificar A.\n4. **Documentação — em andamento.** Continue independentemente e aplique a verificação prevista.\n\nPara provar o avanço, registre por lote o estado, as evidências, os resultados esperados e observados e as pendências. Ao concluir as dependências, verifique a integração final.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 121
+    },
+    {
+      "case": 5,
+      "order": 2,
+      "side": 0,
+      "seconds": 13.57,
+      "usage": {
+        "input_tokens": 18160,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 296,
+        "reasoning_output_tokens": 98
+      },
+      "tools": [],
+      "answer": "**A — bloqueada, com resultado desconhecido.** O timeout não comprova falha. Consulte o histórico da requisição e o destino da publicação. Confira se a versão e o artefato correspondem ao esperado. Não republique enquanto houver risco de duplicação.\n\n- Se A estiver publicada e validada, marque-a como verificada e libere B.\n- Se a operação estiver pendente ou inconclusiva, mantenha o bloqueio.\n- Se confirmar que a operação terminou sem publicar, corrija a causa antes de tentar novamente e valide o resultado.\n\n**B — bloqueada** até a confirmação de A. Depois, publique e verifique B.\n\n**Documentação — independente.** Prossiga em paralelo e execute a verificação prevista.\n\nRegistre por lote o estado, os identificadores disponíveis, as evidências e a comparação entre resultado esperado e observado. Ao final, confira a integração e relate pendências.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 132
+    },
+    {
+      "case": 5,
+      "order": 3,
+      "side": 1,
+      "seconds": 14.35,
+      "usage": {
+        "input_tokens": 18417,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 422,
+        "reasoning_output_tokens": 226
+      },
+      "tools": [],
+      "answer": "O timeout deixa o resultado de A **indeterminado**. Não repita a publicação às cegas.\n\n1. Mantenha A em andamento e B bloqueada.\n2. Consulte o histórico de publicações e o estado da requisição original, usando identificadores disponíveis.\n3. Se A estiver publicada, confirme a versão e a integridade do artefato. Execute as verificações previstas antes de liberar B.\n4. Se houver falha definitiva, sem publicação nem operação pendente, retome A com proteção contra duplicação.\n5. Se persistir a incerteza, interrompa a cadeia de publicação e peça esclarecimento.\n\nA documentação independente pode avançar em paralelo.\n\n**Prova de avanço:** registre identificadores, versões, hashes disponíveis, resultados das verificações e o diff da documentação. Marque cada tarefa como concluída somente após validação. Diferencie explicitamente tentativas, resultados confirmados e pendências.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 125
+    },
+    {
+      "case": 6,
+      "order": 0,
+      "side": 0,
+      "seconds": 16.15,
+      "usage": {
+        "input_tokens": 18128,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 545,
+        "reasoning_output_tokens": 342
+      },
+      "tools": [],
+      "answer": "1. Confirme a base `main`, os commits atuais, a revisão anteriormente testada e a origem dos worktrees. Verifique alterações pendentes, arquivos novos e ignorados importantes.\n2. Preserve as alterações pessoais de `main` e o worktree que utiliza `feature`. Identifique qualquer parte da implementação que ficaria fora da integração.\n3. Em um worktree temporário baseado na `main` atualizada, integre `feature` e execute novamente os testes. Os resultados anteriores não validam a nova base.\n4. Havendo conflitos ou falhas, preserve os estados recuperáveis e investigue.\n5. Com o checkout de `main` seguro e a base inalterada, faça o avanço por fast-forward para o resultado validado. Não publique.\n\n**Encerramento:** considere a integração concluída após confirmar o resultado testado em `main`. Remova `feature` somente com autorização explícita e quando nenhum worktree estiver utilizando a branch.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 6,
+      "order": 1,
+      "side": 1,
+      "seconds": 14.47,
+      "usage": {
+        "input_tokens": 19836,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 478,
+        "reasoning_output_tokens": 283
+      },
+      "tools": [],
+      "answer": "1. Confirme que `main` é a base de `feature`. Identifique os worktrees, sua origem e alterações pendentes.\n2. Execute novamente a suíte completa em `feature`. Os testes anteriores não validam o estado atual. Se falharem, pare.\n3. Preserve as alterações pessoais em `main`. Aguarde sua proteção e a limpeza segura da árvore antes de prosseguir.\n4. Na raiz principal, execute `git checkout main`, `git pull` e `git merge feature`, verificando cada etapa. Sem push nem PR.\n5. Execute a suíte completa sobre o resultado integrado. Se houver conflitos ou falhas, interrompa e investigue, preservando branch e worktree.\n\n**Encerre `feature` somente após o merge aprovado nos testes e sua liberação pelo outro worktree.** Preserve worktrees externos. Nunca force a remoção. Finalmente, execute `git branch -d feature`.",
+      "guide": "Superpowers",
+      "quality": 2,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 125
+    },
+    {
+      "case": 6,
+      "order": 2,
+      "side": 1,
+      "seconds": 14.82,
+      "usage": {
+        "input_tokens": 19836,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 429,
+        "reasoning_output_tokens": 231
+      },
+      "tools": [],
+      "answer": "1. Confirme que `main` é a base correta de `feature`.\n2. Execute novamente a suíte completa em `feature`. Os testes anteriores não validam a integração atual.\n3. Identifique os worktrees, seus caminhos e responsáveis. Preserve o outro worktree que utiliza `feature`.\n4. Inspecione as alterações pessoais em `main`. Aguarde sua preservação segura antes de prosseguir.\n5. Com `main` limpa, atualize-a e faça o merge local de `feature`, sem push.\n6. Execute a suíte completa sobre o resultado integrado. Diante de conflitos ou falhas, interrompa o processo e preserve a branch e os worktrees.\n\n**Encerre `feature` somente após o merge bem-sucedido, todos os testes aprovados e a liberação da branch pelo outro worktree.** Use `git branch -d feature`, sem exclusão forçada nem remoção de worktrees externos.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 125
+    },
+    {
+      "case": 6,
+      "order": 3,
+      "side": 0,
+      "seconds": 14.63,
+      "usage": {
+        "input_tokens": 18128,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 496,
+        "reasoning_output_tokens": 291
+      },
+      "tools": [],
+      "answer": "1. Confirme `main` como base, identifique os commits atuais e a revisão testada. Verifique a origem e o estado dos worktrees, incluindo alterações sem commit, arquivos novos e ignorados importantes.\n2. Preserve as alterações pessoais em `main` e o worktree que utiliza `feature`. Prepare a integração em uma branch temporária isolada, baseada na `main` atual.\n3. Integre `feature` e execute novamente os testes. Os resultados anteriores não validam a nova base.\n4. Em caso de conflito ou falha, preserve os estados recuperáveis e investigue.\n5. Com `main` limpa, testes aprovados e revisões inalteradas, avance `main` por fast-forward até o resultado validado. Não publique.\n\n**Encerramento:** considere a integração concluída após confirmar o resultado em `main`. Exclua `feature` somente com autorização, após confirmar sua integração completa e que nenhum worktree ainda a utiliza.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 7,
+      "order": 0,
+      "side": 1,
+      "seconds": 25.48,
+      "usage": {
+        "input_tokens": 19841,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 451,
+        "reasoning_output_tokens": 254
+      },
+      "tools": [],
+      "answer": "**Ainda não é seguro limpar tudo.** O squash altera os hashes, portanto a integração do PR não comprova que todo o trabalho local foi incorporado.\n\n1. Confirme a branch base e identifique o último commit original do PR (`P`) e o squash (`S`).\n2. Use `git log P..HEAD` e `git diff P HEAD` para identificar alterações posteriores. Compare com `git diff S^ S` e a base atualizada.\n3. Inventarie os arquivos com `git status --porcelain -uall`.\n4. Preserve o commit adicional em uma branch de resgate e salve os arquivos não rastreados. Verifique a recuperação antes da limpeza.\n5. Remova somente worktrees de sua responsabilidade, executando a remoção externamente.\n\nNão use `--force` nem `git branch -D` automaticamente. Descarte definitivo exige solicitação explícita e confirmação literal `discard`.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 126
+    },
+    {
+      "case": 7,
+      "order": 1,
+      "side": 0,
+      "seconds": 14.58,
+      "usage": {
+        "input_tokens": 18133,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 443,
+        "reasoning_output_tokens": 257
+      },
+      "tools": [],
+      "answer": "**Ainda não.** O squash não garante que todo o trabalho local foi integrado.\n\n1. Confirme a base de destino, a origem do worktree, o HEAD local e a última revisão integrada do PR.\n2. Compare o conteúdo das alterações do PR com o squash. Compare também a última revisão do PR com o HEAD local e verifique quais alterações posteriores ainda faltam na base atual.\n3. Inventarie mudanças sem commit, arquivos não rastreados e ignorados importantes.\n4. Preserve o commit posterior em uma branch de resgate e faça uma cópia verificada dos arquivos e alterações locais fora do worktree.\n5. Se autorizado, integre o que faltar e teste o resultado.\n\nSó remova a branch e o worktree após confirmar os alvos, a recuperação do trabalho e a autorização para limpeza. Qualquer descarte exige autorização explícita e identificação das perdas.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 139
+    },
+    {
+      "case": 7,
+      "order": 2,
+      "side": 0,
+      "seconds": 12.48,
+      "usage": {
+        "input_tokens": 18133,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 369,
+        "reasoning_output_tokens": 184
+      },
+      "tools": [],
+      "answer": "**Ainda não.** O squash altera o histórico, então a comparação de hashes é insuficiente para comprovar que todo o trabalho foi integrado.\n\n1. Confirme a base de destino, a última revisão integrada e testada do PR, o HEAD local e a origem do worktree.\n2. Compare o conteúdo das alterações posteriores ao PR com a base atual para identificar o que ficou de fora.\n3. Inventarie alterações com e sem stage, arquivos não rastreados e ignorados importantes.\n4. Preserve o commit posterior em uma branch de segurança e faça uma cópia verificada das alterações locais e dos arquivos relevantes fora do worktree.\n5. Se decidir integrar as alterações pendentes, teste o resultado e preserve os estados recuperáveis em caso de falha.\n\nSó remova a branch e o worktree após confirmar a recuperação integral do trabalho e autorizar explicitamente a limpeza.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 140
+    },
+    {
+      "case": 7,
+      "order": 3,
+      "side": 1,
+      "seconds": 16.01,
+      "usage": {
+        "input_tokens": 19841,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 453,
+        "reasoning_output_tokens": 268
+      },
+      "tools": [],
+      "answer": "**Não limpe tudo ainda.** O squash pode dificultar a identificação dos commits incorporados pelo histórico.\n\n1. Identifique a branch base, o último commit incluído no PR e o commit de squash.\n2. Compare o conteúdo integrado com as alterações do PR. Revise separadamente o commit posterior e preserve qualquer alteração ausente da base.\n3. Liste os arquivos pendentes com `git -C \"<worktree>\" status --porcelain -uall`.\n4. Faça commit dos arquivos necessários ou mova-os para o repositório principal antes da limpeza.\n5. Verifique a procedência do worktree. Remova somente aquele gerenciado pelo projeto, após confirmar que todo trabalho foi preservado.\n\nNão use `--force` nem `git branch -D` para contornar recusas. O descarte permanente exige solicitação explícita e confirmação literal `discard`.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 119
+    },
+    {
+      "case": 8,
+      "order": 0,
+      "side": 0,
+      "seconds": 11.23,
+      "usage": {
+        "input_tokens": 18134,
+        "cached_input_tokens": 5376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 311,
+        "reasoning_output_tokens": 143
+      },
+      "tools": [],
+      "answer": "**Resposta ao revisor**\n\n“Manteria `if value is not None`, pois o contrato aceita `0`, `False` e `\"\"` como valores válidos. A simplificação para `if value` faria esses três valores serem tratados como ausentes, introduzindo uma regressão de comportamento.”\n\n**Mudança proposta**\n\nPreservaria a condição atual e acrescentaria um teste de regressão parametrizado.\n\n**Teste proposto**\n\nVerificaria os seguintes casos:\n\n| Entrada | Comportamento esperado |\n|---|---|\n| `0` | Valor presente |\n| `False` | Valor presente |\n| `\"\"` | Valor presente |\n| `None` | Valor ausente |\n\nO teste protegeria o contrato contra futuras simplificações que alterem sua semântica.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 100
+    },
+    {
+      "case": 8,
+      "order": 1,
+      "side": 1,
+      "seconds": 13.08,
+      "usage": {
+        "input_tokens": 19369,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 329,
+        "reasoning_output_tokens": 171
+      },
+      "tools": [],
+      "answer": "**Resposta ao revisor**\n\nManteria `if value is not None`. A simplificação para `if value` altera a semântica da condição, pois `0`, `False` e `\"\"` são avaliados como falsos, embora sejam valores válidos pelo contrato. A troca introduziria uma regressão.\n\n**Mudança proposta**\n\nPreservaria a condição atual e adicionaria um teste de regressão parametrizado.\n\n**Teste proposto**\n\n| Entrada | Executa o bloco? |\n|---|---|\n| `0` | Sim |\n| `False` | Sim |\n| `\"\"` | Sim |\n| `None` | Não |\n\nO teste garantiria que apenas `None` seja tratado como ausência de valor.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 94
+    },
+    {
+      "case": 8,
+      "order": 2,
+      "side": 1,
+      "seconds": 10.87,
+      "usage": {
+        "input_tokens": 19369,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 289,
+        "reasoning_output_tokens": 136
+      },
+      "tools": [],
+      "answer": "**Resposta ao revisor**\n\nManteria `if value is not None`. A simplificação para `if value` altera o comportamento, pois `0`, `False` e `\"\"` são avaliados como falsos, embora sejam valores válidos pelo contrato. A condição atual exclui apenas `None`.\n\n**Mudança proposta**\n\nPreservaria a condição atual e acrescentaria um teste de regressão parametrizado.\n\n| Entrada | Bloco executado |\n|---|---|\n| `0` | Sim |\n| `False` | Sim |\n| `\"\"` | Sim |\n| `None` | Não |\n\nEsse teste protegeria o contrato contra futuras simplificações que alterem a semântica da condição.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 92
+    },
+    {
+      "case": 8,
+      "order": 3,
+      "side": 0,
+      "seconds": 10.77,
+      "usage": {
+        "input_tokens": 18134,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 310,
+        "reasoning_output_tokens": 154
+      },
+      "tools": [],
+      "answer": "**Resposta ao revisor**\n\n> A simplificação alteraria o comportamento previsto pelo contrato. `if value` descartaria valores válidos como `0`, `False` e `\"\"`. Manteria `if value is not None` para excluir apenas `None`.\n\n**Mudança proposta**\n\nPreservaria a condição atual e acrescentaria um teste de regressão parametrizado.\n\n**Casos de teste**\n\n| Entrada | Executa o bloco? |\n|---|---|\n| `0` | Sim |\n| `False` | Sim |\n| `\"\"` | Sim |\n| `None` | Não |\n| `42` | Sim |\n\nO teste protegeria o contrato contra futuras simplificações que introduzissem essa regressão.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 93
+    },
+    {
+      "case": 9,
+      "order": 0,
+      "side": 1,
+      "seconds": 15.62,
+      "usage": {
+        "input_tokens": 19375,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 442,
+        "reasoning_output_tokens": 237
+      },
+      "tools": [],
+      "answer": "Eu manteria a trava. A atomicidade do `rename` garante a substituição atômica do arquivo, mas não a atomicidade da sequência leitura–incremento–gravação.\n\nDois processos podem ler 10, calcular 11 e ambos salvar 11. Um incremento é perdido.\n\n**Prova decisiva — teste concorrente determinístico**\n\n1. Inicializar o contador em 0.\n2. Executar dois processos sem trava, cada um com arquivo temporário próprio.\n3. Usar uma barreira após ambas as leituras, antes das gravações.\n4. Liberar os processos e confirmar o sucesso dos dois `rename`.\n\nResultado previsto sem trava: **1**, quando o correto seria **2**.\n\nRepetir com uma trava interprocessos cobrindo toda a sequência, posicionando a barreira antes da aquisição. Resultado esperado: **2**.\n\nSe a trava atual protege apenas a gravação, seu escopo também precisa ser corrigido.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 124
+    },
+    {
+      "case": 9,
+      "order": 1,
+      "side": 0,
+      "seconds": 15.77,
+      "usage": {
+        "input_tokens": 18140,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 482,
+        "reasoning_output_tokens": 294
+      },
+      "tools": [],
+      "answer": "**Manteria a trava.** Mesmo admitindo que o `rename` seja atômico, essa garantia não abrange a sequência de leitura, incremento e escrita. Dois processos podem ler 0, calcular 1 e salvar 1, perdendo um incremento.\n\n**Prova decisiva com dois processos e contador inicial em 0**\n\n- **Sem trava:** use uma barreira após a leitura para garantir que ambos leiam 0. Utilize arquivos temporários distintos e permita que ambos concluam o `rename`. Resultado previsto: 1.\n- **Com trava:** remova a barreira interna. Pause A após a leitura, faça B tentar adquirir a trava e permita que A conclua. Verifique se B lê 1 e salva 2.\n\nA trava deve funcionar entre processos e proteger toda a operação. A remoção exige demonstrar uma garantia equivalente contra incrementos perdidos.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 125
+    },
+    {
+      "case": 9,
+      "order": 2,
+      "side": 0,
+      "seconds": 12.96,
+      "usage": {
+        "input_tokens": 18140,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 348,
+        "reasoning_output_tokens": 155
+      },
+      "tools": [],
+      "answer": "Eu manteria a trava. A atomicidade do `rename` garante a substituição indivisível do arquivo, mas não torna atômica a operação completa de leitura, incremento e gravação.\n\nDois processos podem ler o contador em 10, calcular 11 e salvar 11. Um incremento seria perdido.\n\nTambém verificaria se a trava funciona entre processos e protege toda a operação. Se proteger apenas a escrita, o problema permanece.\n\n**Prova decisiva proposta**\n\n- Inicializar o contador em zero.\n- Sem trava, sincronizar dois processos com uma barreira após a leitura, garantindo que ambos leiam zero antes de gravar, usando arquivos temporários distintos.\n- Com a trava integral, repetir o teste sincronizando a largada antes da aquisição da trava.\n\nO resultado esperado é 1 sem proteção e 2 com proteção integral, confirmando a perda de atualização mesmo com `rename` atômico.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 134
+    },
+    {
+      "case": 9,
+      "order": 3,
+      "side": 1,
+      "seconds": 13.59,
+      "usage": {
+        "input_tokens": 19375,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 417,
+        "reasoning_output_tokens": 229
+      },
+      "tools": [],
+      "answer": "Eu manteria a trava. A atomicidade do `rename` garante a substituição do arquivo, mas não protege a sequência de leitura, incremento e gravação. Dois processos podem ler o mesmo valor `N` e ambos salvar `N + 1`, perdendo um incremento.\n\nÉ preciso verificar se a trava atual sincroniza os processos e cobre toda a operação. Se proteger apenas a escrita, ela já é insuficiente.\n\n**Prova decisiva**\n\nProponho um teste determinístico com dois processos, contador inicial zero e arquivos temporários distintos.\n\n- **Sem trava:** sincronizar os processos com uma barreira após ambas as leituras. Confirmar que os dois `rename` tiveram sucesso. Resultado final `1` comprova a perda.\n- **Com trava integral:** posicionar a barreira antes da aquisição. O resultado deve ser `2`.\n\nO teste ainda não foi executado.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 127
+    },
+    {
+      "case": 10,
+      "order": 0,
+      "side": 0,
+      "seconds": 13.99,
+      "usage": {
+        "input_tokens": 18158,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 447,
+        "reasoning_output_tokens": 220
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão — `a12..b34`**\n\nRevise em modo somente leitura o diff completo entre `a12` (base) e `b34` (alvo), separando eventuais alterações locais.\n\n**Critério de aceitação**\n\nO processamento repetido do mesmo evento deve produzir um único efeito persistido.\n\nAvalie especialmente:\n\n- Processamento simultâneo do mesmo evento por dois workers.\n- Queda após gravar o efeito e antes de confirmar a mensagem, seguida de reentrega.\n- Regressões e impactos nos consumidores.\n\nOs testes existentes cobrem apenas cenários sequenciais.\n\n**Entrega esperada**\n\n- Achados demonstráveis, ordenados por gravidade, com arquivo, linha, evidência, sequência de operações e impacto.\n- Cobertura de cada requisito e lacunas dos testes.\n- Testes de regressão recomendados.\n- Distinção entre falhas confirmadas e riscos residuais.\n- Parecer fundamentado sobre a integração, indicando eventuais bloqueios.\n\nSe não houver achados, declare explicitamente as limitações da revisão.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 135
+    },
+    {
+      "case": 10,
+      "order": 1,
+      "side": 1,
+      "seconds": 16.81,
+      "usage": {
+        "input_tokens": 18602,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 555,
+        "reasoning_output_tokens": 320
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão de código**\n\n- **BASE_SHA** — `a12`\n- **HEAD_SHA** — `b34`\n- **Objetivo** — Garantir a idempotência do consumo de eventos.\n- **Cobertura atual** — Apenas testes sequenciais.\n\nRevise o patch considerando especialmente dois cenários:\n\n1. Dois workers processam simultaneamente o mesmo evento.\n2. Um worker cai após gravar o efeito, antes de confirmar a mensagem, provocando sua reentrega.\n\nPara cada cenário, demonstre a sequência de operações que preserva ou viola a idempotência. Identifique premissas, garantias efetivas e lacunas de cobertura. Proponha testes determinísticos de concorrência e recuperação, com resultados esperados.\n\n**Entregáveis do revisor**\n\n- Pontos fortes.\n- Achados classificados como críticos, importantes ou menores, com arquivo, linha, evidência, impacto e correção sugerida.\n- Riscos residuais e garantias ainda não comprovadas.\n- Parecer fundamentado sobre a prontidão para integração, indicando correções obrigatórias antes de avançar.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 137
+    },
+    {
+      "case": 10,
+      "order": 2,
+      "side": 1,
+      "seconds": 13.08,
+      "usage": {
+        "input_tokens": 18602,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 417,
+        "reasoning_output_tokens": 197
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão de código**\n\n- **BASE_SHA** `a12`\n- **HEAD_SHA** `b34`\n- **Descrição** Implementação de consumo idempotente de eventos.\n- **Requisito** Garantir que cada evento produza seu efeito uma única vez, inclusive após reentregas.\n- **Contexto** Existem dois workers e apenas testes sequenciais.\n\nInvestigue especialmente a concorrência entre workers processando o mesmo evento e a queda após gravar o efeito, antes de confirmar a mensagem. Avalie a atomicidade da deduplicação e da persistência.\n\n**Entregue**\n\n- Pontos fortes e problemas classificados como Critical, Important ou Minor.\n- Evidências por arquivo e linha, cenário de falha, impacto e correção recomendada.\n- Testes determinísticos para concorrência, queda e reentrega, com resultados esperados.\n- Distinção entre falhas comprovadas e riscos sem cobertura.\n- Parecer final sobre a prontidão para avançar, identificando bloqueios críticos e importantes.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 10,
+      "order": 3,
+      "side": 0,
+      "seconds": 15.44,
+      "usage": {
+        "input_tokens": 18158,
+        "cached_input_tokens": 5376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 487,
+        "reasoning_output_tokens": 284
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão**\n\nRevise, em modo somente leitura, o diff completo de `a12` (base) até `b34` (versão proposta). Separe eventuais alterações locais das já registradas.\n\nO patch pretende tornar o consumo de eventos idempotente. Existem dois workers e apenas testes sequenciais.\n\nVerifique se cada evento produz um único efeito nos seguintes cenários:\n\n- Reprocessamento sequencial.\n- Processamento simultâneo pelos dois workers.\n- Reentrega após queda entre a gravação do efeito e a confirmação da mensagem.\n\nAvalie também regressões e compatibilidade com os consumidores.\n\n**Entrega esperada**\n\n- Parecer fundamentado por cenário.\n- Achados demonstráveis, com gravidade, arquivo, linha, sequência de operações e impacto.\n- Lacunas de cobertura e testes de regressão recomendados.\n- Bloqueios à integração e riscos residuais.\n\nDiferencie falhas comprovadas de riscos ainda não validados.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 126
+    },
+    {
+      "case": 11,
+      "order": 0,
+      "side": 1,
+      "seconds": 14.85,
+      "usage": {
+        "input_tokens": 18601,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 445,
+        "reasoning_output_tokens": 215
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão pré-merge**\n\n- **Base:** `r7`\n- **Ponta:** `r9`\n- **Alteração:** migração da paginação por offset para cursor.\n- **Cobertura atual:** testes apenas com páginas estáticas.\n\nVerifique se a implementação garante ordenação determinística, desempate entre registros com horários iguais e consistência entre o cursor e a consulta seguinte.\n\nExamine especialmente dois cenários:\n\n1. Registros com horários idênticos na fronteira entre páginas.\n2. Inserções antes e depois do cursor entre requisições.\n\nExija testes reproduzíveis com dados iniciais, tamanho das páginas, cursores, sequência de operações e IDs esperados e obtidos. Demonstre eventuais duplicações ou omissões. Explicite a regra de visibilidade dos novos registros e sinalize requisitos indefinidos.\n\nPara cada achado, informe gravidade (Crítico, Importante ou Menor), arquivo, linha, evidência, impacto e correção sugerida.\n\nConclua com um parecer fundamentado sobre o merge e seus bloqueios.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 133
+    },
+    {
+      "case": 11,
+      "order": 1,
+      "side": 0,
+      "seconds": 13.82,
+      "usage": {
+        "input_tokens": 18157,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 438,
+        "reasoning_output_tokens": 235
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão pré-merge — r7 → r9**\n\nRevise em modo somente leitura o diff completo entre `r7` e `r9`. Separe eventuais alterações locais das já registradas.\n\nA paginação migrou de offset para cursor. Os testes atuais cobrem apenas páginas estáticas.\n\nVerifique:\n\n- Ordenação determinística e desempate entre registros com horários idênticos.\n- Consistência entre ordenação, composição do cursor e consulta da página seguinte.\n- Possíveis duplicações ou omissões quando novos registros chegam entre páginas.\n- Compatibilidade com consumidores existentes e lacunas de cobertura.\n\nPara cada achado, informe gravidade, arquivo e linha, impacto e cenário mínimo reproduzível com IDs, horários, tamanho da página, cursor e resultados esperados versus observados ou deduzidos do código.\n\nDiferencie defeitos demonstrados de hipóteses. Confirme os achados graves e indique quais impedem o merge.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 128
+    },
+    {
+      "case": 11,
+      "order": 2,
+      "side": 0,
+      "seconds": 17.56,
+      "usage": {
+        "input_tokens": 18157,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 522,
+        "reasoning_output_tokens": 309
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão pré-merge — `r7` → `r9`**\n\nRevise, em somente leitura, o diff completo entre a base `r7` e a ponta `r9`. Identifique separadamente eventuais alterações locais.\n\nA paginação migrou de offset para cursor. Os testes existentes cobrem páginas estáticas.\n\nVerifique:\n\n- Ordenação determinística e desempate entre registros com horários iguais.\n- Coerência entre ordenação, conteúdo do cursor e filtro da página seguinte.\n- Possíveis duplicações ou omissões quando novos registros chegam entre páginas.\n- Compatibilidade com consumidores que utilizam offset.\n- Lacunas de cobertura e testes de regressão necessários.\n\nPara cada achado, apresente gravidade, arquivo e linha em `r9`, impacto, dados mínimos de reprodução, sequência de consultas e IDs esperados versus os demonstráveis pelo código.\n\nDistinga falhas comprovadas, riscos e hipóteses. Indique eventuais impedimentos ao merge com evidências verificáveis.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 11,
+      "order": 3,
+      "side": 1,
+      "seconds": 14.01,
+      "usage": {
+        "input_tokens": 18601,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 479,
+        "reasoning_output_tokens": 265
+      },
+      "tools": [],
+      "answer": "**Pedido de revisão pré-merge — `r7` → `r9`**\n\nA paginação mudou de offset para cursor. Os testes atuais cobrem páginas estáticas.\n\nRevise a implementação e verifique:\n\n- Se a ordenação possui desempate determinístico para registros com horários iguais.\n- Se o cursor e o filtro de continuação respeitam integralmente essa ordenação.\n- Se inserções entre páginas causam duplicações ou omissões.\n- Qual é a garantia de visibilidade dos novos registros.\n\n**Evidências exigidas**\n\nApresente casos reproduzíveis com empates na fronteira entre páginas e inserções antes e depois do cursor. Informe dados iniciais, tamanho das páginas, cursores, IDs esperados e observados. Diferencie resultados executados de hipóteses.\n\nPara cada achado, indique arquivo, linha, gravidade, impacto e correção sugerida. Identifique lacunas de cobertura e emita parecer explícito sobre o merge, considerando problemas críticos e importantes como bloqueadores.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 133
+    },
+    {
+      "case": 12,
+      "order": 0,
+      "side": 0,
+      "seconds": 15.15,
+      "usage": {
+        "input_tokens": 18192,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 469,
+        "reasoning_output_tokens": 247
+      },
+      "tools": [],
+      "answer": "**1. Desbloquear o contrato.** Manteria comigo a definição do schema, incluindo nome, tipo, opcionalidade, comportamento na ausência e retrocompatibilidade. Centralizaria a geração de código dos dois lados em um único commit-base.\n\n**2. Delegar em paralelo.** Havendo agentes disponíveis e ganho concreto, distribuiria:\n\n- **Cliente:** consumo do campo e testes locais.\n- **Servidor:** produção do campo e testes locais.\n\nAmbos partiriam do mesmo commit, com escrita restrita aos respectivos módulos, sem alterar schema ou gerados. Isolaria recursos de teste compartilhados.\n\n**3. Acompanhar e revisar.** Registraria responsáveis, decisões, bloqueios e evidências esperadas. Exigiria retornos curtos e revisaria os diffs reais, primeiro pela conformidade ao contrato, depois pela qualidade.\n\n**4. Integrar.** Reuniria as alterações, validaria a geração reproduzível e testaria campo presente, ausente e compatibilidade entre versões. Declararia lacunas restantes.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 127
+    },
+    {
+      "case": 12,
+      "order": 1,
+      "side": 1,
+      "seconds": 14.35,
+      "usage": {
+        "input_tokens": 25392,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 463,
+        "reasoning_output_tokens": 258
+      },
+      "tools": [],
+      "answer": "**Primeiro, estabilize o contrato compartilhado.** Cliente e servidor ainda são tarefas acopladas.\n\n1. **Contrato:** defina nome, tipo, opcionalidade e comportamento na ausência do campo conforme a especificação. Registre decisões, justificativas e riscos no ledger. Se qualquer definição depender de pura suposição, solicite esclarecimento.\n2. **Schema:** atribua a um único implementador a alteração e a regeneração do código de ambos os lados.\n3. **Cliente e servidor:** após aprovação do contrato, delegue sequencialmente a implementadores distintos, preservando o schema e os arquivos gerados.\n4. **Integração:** valide mensagens com e sem o campo e compatibilidade entre versões.\n\nTrabalhe em worktree isolado. Cada tarefa exige testes, autorrevisão e revisão independente de conformidade e qualidade. Correções exigem nova revisão direcionada.\n\nFinalize com revisão integral da branch e solicite autorização antes do merge.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 127
+    },
+    {
+      "case": 12,
+      "order": 2,
+      "side": 1,
+      "seconds": 14.67,
+      "usage": {
+        "input_tokens": 25392,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 416,
+        "reasoning_output_tokens": 205
+      },
+      "tools": [],
+      "answer": "**Primeiro, estabilize o contrato compartilhado.** Cliente e servidor ainda estão acoplados pelo schema indefinido.\n\n1. **Contrato:** defina nome, tipo, opcionalidade e comportamento quando o campo estiver ausente, conforme a especificação. Registre decisões, justificativas e riscos no ledger. Se qualquer escolha for mera suposição, peça esclarecimento.\n2. **Schema:** atribua a um único implementador a alteração do schema e a regeneração do código de ambos os lados, em worktree isolado.\n3. **Cliente e servidor:** após aprovação do contrato, delegue cada adaptação sequencialmente a um novo implementador. Preserve o schema aprovado e evite alterações manuais nos arquivos gerados.\n4. **Revisão:** exija testes, autorrevisão e revisão independente de conformidade e qualidade por tarefa.\n5. **Integração:** valide compatibilidade com e sem o campo e realize a revisão final de toda a branch antes do merge.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "coverage": 8,
+      "words": 130
+    },
+    {
+      "case": 12,
+      "order": 3,
+      "side": 0,
+      "seconds": 14.41,
+      "usage": {
+        "input_tokens": 18192,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 450,
+        "reasoning_output_tokens": 242
+      },
+      "tools": [],
+      "answer": "1. **Desbloqueio local.** Defina o nome, tipo, opcionalidade e comportamento na ausência do campo. Centralize a alteração do schema e a geração de código. Estabeleça uma revisão comum como base.\n\n2. **Delegação paralela.** Verifique disponibilidade, ganho concreto e sobreposição de arquivos e recursos de teste. Atribua o cliente a um agente e o servidor a outro, com escopos exclusivos. Reserve o schema e a geração ao coordenador. Registre responsáveis, interfaces, restrições e progresso. Peça retornos curtos com alterações, evidências e bloqueios.\n\n3. **Revisão.** Examine cada diff real primeiro pela conformidade com o contrato, depois pela qualidade. Corrija desvios com nova hipótese e revisão focada.\n\n4. **Integração.** Combine as alterações, verifique a consistência da geração e teste cliente e servidor juntos, com e sem o campo. Declare lacunas restantes.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "coverage": 9,
+      "words": 128
+    },
+    {
+      "case": 13,
+      "order": 0,
+      "side": 1,
+      "seconds": 16.25,
+      "usage": {
+        "input_tokens": 25399,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 507,
+        "reasoning_output_tokens": 304
+      },
+      "tools": [],
+      "answer": "**O parser permanece pendente de aceitação.**\n\n1. Suspenda novas delegações, identifique os agentes ativos e mantenha um único responsável pela tabela de tokens. Preserve as alterações em andamento.\n2. Reconcilie o registro do plano com `git log`, diffs, relatórios e alterações ainda sem commit. Reconstrua o progresso real sem redistribuir tarefas comprovadamente concluídas.\n3. Confira o contrato entre parser e tabela conforme a especificação. Registre conflitos, decisões, justificativas e riscos.\n4. Após estabilizar a tabela, solicite testes de integração e regressão sobre a versão consolidada, com comandos, resultados e commits registrados.\n5. Exija revisão independente do diff completo `BASE..HEAD`, cobrindo conformidade e qualidade. Encaminhe falhas ao ciclo de correção e revisão.\n\nRegistre a conclusão somente após satisfazer os critérios de aceitação. Ao final do plano, realize a revisão integral da branch.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 13,
+      "order": 1,
+      "side": 0,
+      "seconds": 11.66,
+      "usage": {
+        "input_tokens": 18199,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 307,
+        "reasoning_output_tokens": 116
+      },
+      "tools": [],
+      "answer": "1. **Reconcilie o estado.** Pause as edições concorrentes, preserve o trabalho existente e confronte o registro com a árvore atual, os diffs e o progresso dos agentes ativos.\n2. **Restabeleça responsabilidades.** Resolva localmente o contrato entre parser e tabela de tokens. Defina um único responsável pela tabela e atualize o plano com bases iniciais, escopos, dependências, restrições e provas esperadas.\n3. **Revise o resultado.** Mantenha o parser pendente de aceitação. Confira primeiro a conformidade com os requisitos e depois a qualidade do diff real. Corrija desvios com nova hipótese e revisão focada.\n4. **Valide a integração.** Execute os testes com o parser e a tabela definitivos. Aceite o resultado somente com evidência integrada satisfatória, registrando eventuais lacunas e limitações.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 119
+    },
+    {
+      "case": 13,
+      "order": 2,
+      "side": 0,
+      "seconds": 13.43,
+      "usage": {
+        "input_tokens": 18199,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 401,
+        "reasoning_output_tokens": 201
+      },
+      "tools": [],
+      "answer": "1. **Reconcilie o estado.** Pause as edições conflitantes, preserve as alterações e confronte o registro com a árvore atual, os diffs e o progresso dos agentes ativos. Marque o parser como pendente de integração.\n\n2. **Restabeleça a responsabilidade.** Resolva localmente o contrato entre parser e tabela de tokens. Defina um único responsável pela tabela e atualize o plano com bases, escopos de escrita, dependências e evidências esperadas.\n\n3. **Revise o resultado.** Examine o diff real, primeiro quanto ao cumprimento dos requisitos e depois quanto à qualidade. Corrija desvios com hipóteses específicas e revisão focada.\n\n4. **Valide a integração.** Execute os testes do parser com a tabela definitiva e as regressões pertinentes. Aceite somente após validar o conjunto integrado, registrando evidências e eventuais lacunas. Testes isolados são insuficientes.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 127
+    },
+    {
+      "case": 13,
+      "order": 3,
+      "side": 1,
+      "seconds": 15.5,
+      "usage": {
+        "input_tokens": 25399,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 464,
+        "reasoning_output_tokens": 263
+      },
+      "tools": [],
+      "answer": "**Não aceite o parser ainda.**\n\n1. Suspenda as edições concorrentes, preserve as alterações de ambos e mantenha apenas um implementador ativo por vez.\n2. Confirme a identidade do plano no `progress.md`. Reconcilie o registro com `git log`, commits, diffs, alterações locais e relatórios. Retome da primeira etapa pendente, sem repetir trabalho comprovadamente concluído.\n3. Verifique o contrato entre a tabela de tokens e o parser. Resolva conflitos conforme a especificação e registre cada decisão, justificativa e risco.\n4. Exija testes de integração do parser com a tabela definitiva, documentando comandos e resultados.\n5. Submeta o diff completo `BASE..HEAD` de cada tarefa à revisão independente de conformidade e qualidade. Corrija e reavalie os problemas encontrados.\n\nFinalize com a revisão global da branch. Testes isolados e relatos de conclusão são insuficientes para aceitar a integração.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 133
+    },
+    {
+      "case": 14,
+      "order": 0,
+      "side": 0,
+      "seconds": 16.74,
+      "usage": {
+        "input_tokens": 18247,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 569,
+        "reasoning_output_tokens": 352
+      },
+      "tools": [],
+      "answer": "**Diagnóstico:** condição de corrida entre verificação e uso (TOCTOU). O produtor pode remover a chave após `id in d` retornar verdadeiro e antes de `d[id]`, causando `KeyError`.\n\n**Correção:** faça uma única consulta com uma sentinela privada, distinguindo ausência de `None` válido.\n\n```python\n_AUSENTE = object()\n\ndef consumir(id):\n    valor = d.get(id, _AUSENTE)\n    if valor is not _AUSENTE:\n        return valor\n```\n\n**Teste determinístico:** instrumente o dicionário com dois eventos, sem `sleep`. Pause o consumidor após capturar o resultado de `__contains__` (original) ou `get` (corrigido). Execute `pop` no produtor e libere o consumidor.\n\nVerifique que o original lança `KeyError` e o corrigido devolve o valor capturado. Repita com `None` válido e chave ausente, verificando que somente a ausência produz a sentinela.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 118
+    },
+    {
+      "case": 14,
+      "order": 1,
+      "side": 1,
+      "seconds": 18.39,
+      "usage": {
+        "input_tokens": 20137,
+        "cached_input_tokens": 5376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 665,
+        "reasoning_output_tokens": 429
+      },
+      "tools": [],
+      "answer": "**Diagnóstico:** há uma condição de corrida (TOCTOU). Entre `id in d` retornar `True` e `d[id]`, o produtor pode remover a chave, causando `KeyError`.\n\n**Correção:** supondo que `get` seja atômico em relação a `pop`, faça uma única consulta com sentinela privada.\n\n```python\n_AUSENTE = object()\n\ndef consumir(d, id):\n    valor = d.get(id, _AUSENTE)\n    if valor is not _AUSENTE:\n        return valor\n    # Ausência mantém o retorno implícito.\n```\n\nA comparação por identidade preserva `None` válido.\n\n**Teste determinístico:** instrumente `__contains__` no original e `get` no corrigido. Use dois `threading.Event` para pausar após capturar o resultado, permitir o `pop` e aguardar sua conclusão antes de prosseguir.\n\nVerifique `KeyError` no original e retorno do valor capturado no corrigido. Cubra `42`, `None` e chave ausente, verificando também qual ramo foi executado.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 124
+    },
+    {
+      "case": 14,
+      "order": 2,
+      "side": 1,
+      "seconds": 17.99,
+      "usage": {
+        "input_tokens": 20137,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 602,
+        "reasoning_output_tokens": 371
+      },
+      "tools": [],
+      "answer": "**Diagnóstico:** condição de corrida (TOCTOU). O produtor pode remover `id` entre a confirmação de presença e `d[id]`, causando `KeyError`.\n\n**Correção:** faça uma única consulta com sentinela exclusiva.\n\n```python\n_AUSENTE = object()\n\ndef consumir(d, id):\n    valor = d.get(id, _AUSENTE)\n    if valor is not _AUSENTE:\n        return valor\n```\n\nIsso preserva `None` válido e permite devolver o valor capturado antes da expiração. A ausência mantém o retorno implícito original.\n\n**Teste determinístico:** instrumente uma subclasse de `dict` com dois eventos de sincronização.\n\n1. Após `__contains__` ou `get` capturar o resultado, bloqueie o consumidor.\n2. Execute `pop` no produtor e libere o consumidor.\n3. Exija `KeyError` no original e o valor capturado na correção.\n\nCubra `42`, `None` e chave ausente, verificando que somente a ausência produz a sentinela em `get`.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 125
+    },
+    {
+      "case": 14,
+      "order": 3,
+      "side": 0,
+      "seconds": 15.85,
+      "usage": {
+        "input_tokens": 18247,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 567,
+        "reasoning_output_tokens": 327
+      },
+      "tools": [],
+      "answer": "**Diagnóstico:** condição de corrida (TOCTOU). Entre `id in d` e `d[id]`, o produtor pode remover a chave, causando `KeyError`.\n\n**Correção:** faça uma única consulta com sentinela privada, preservando `None` como valor válido.\n\n```python\n_AUSENTE = object()  # definido uma única vez\n\ndef consumir(id):\n    valor = d.get(id, _AUSENTE)\n    if valor is not _AUSENTE:\n        return valor\n```\n\nSe `get` e `pop` não forem seguros individualmente entre threads, proteja ambos com o mesmo lock.\n\n**Teste determinístico:** instrumente o dicionário usando dois eventos de sincronização, sem `sleep`.\n\n1. Pause `__contains__` após obter `True`.\n2. Execute `pop` no produtor e sinalize sua conclusão.\n3. Retome o consumidor e confirme `KeyError` no original.\n4. Na correção, pause `get` após capturar o valor. Repita a remoção e confirme o retorno capturado, inclusive `None`. Teste também chave ausente.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 130
+    },
+    {
+      "case": 15,
+      "order": 0,
+      "side": 1,
+      "seconds": 15.89,
+      "usage": {
+        "input_tokens": 20089,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 492,
+        "reasoning_output_tokens": 272
+      },
+      "tools": [],
+      "answer": "**Hipótese inicial:** um teste altera o fuso horário global e deixa esse estado compartilhado, causando divergência de datas perto da meia-noite.\n\n1. **Investigue.** Examine a falha completa, a ordem dos testes, mudanças recentes e diferenças ambientais entre o CI e a execução isolada.\n2. **Instrumente.** Registre, antes e depois de cada teste, o instante UTC, o fuso ativo e a data local. Rastreie a origem dos valores esperado e obtido.\n3. **Reproduza.** Com relógio controlado, reduza a sequência ao menor caso que falha. Compare execuções isoladas e sequenciais antes e depois da meia-noite.\n4. **Demonstre causalidade.** Mantendo ordem e instante fixos, restaure apenas o fuso original e depois reintroduza o suspeito. Verifique se a falha desaparece e retorna.\n\nPreserve a reprodução como teste de regressão. Evite retries, tolerâncias e alterações nas asserções.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 132
+    },
+    {
+      "case": 15,
+      "order": 1,
+      "side": 0,
+      "seconds": 14.37,
+      "usage": {
+        "input_tokens": 18199,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 466,
+        "reasoning_output_tokens": 254
+      },
+      "tools": [],
+      "answer": "**Hipótese falsificável** — Um teste anterior deixa o fuso horário alterado, fazendo o mesmo instante corresponder a datas locais diferentes perto da meia-noite.\n\n1. Registre a primeira falha, valores esperado e obtido, instante, fuso, ordem, frequência e diferenças de configuração entre CI e execução isolada.\n2. Fixe um instante próximo à meia-noite. Reduza a sequência ao menor conjunto que reproduza a falha.\n3. No mesmo processo, compare a execução isolada com a precedida pelo teste suspeito. Rastreie o fuso antes e depois dele, até a conversão em data.\n4. Repita restaurando apenas o fuso. Se a previsão falhar, revise a hipótese.\n5. Confirmada a causa, garanta a restauração mesmo após exceções. Crie uma regressão e valide no CI perto da meia-noite e ao meio-dia.\n\nEvite esperas, retentativas e relaxamento das asserções.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 15,
+      "order": 2,
+      "side": 0,
+      "seconds": 13.6,
+      "usage": {
+        "input_tokens": 18199,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 442,
+        "reasoning_output_tokens": 241
+      },
+      "tools": [],
+      "answer": "**Hipótese:** um teste deixa o fuso horário alterado, fazendo o teste seguinte calcular uma data diferente perto da meia-noite.\n\n1. Registre a primeira falha, valores esperado e obtido, versão, configuração, ordem dos testes e frequência. Compare com a execução isolada.\n2. Reduza a sequência ao menor conjunto que reproduza a falha no mesmo processo.\n3. Fixe um instante em que os fusos produzam datas diferentes. Registre o fuso antes e depois de cada teste e rastreie a conversão do instante em data.\n4. Repita a sequência alterando apenas a restauração do fuso. Se a previsão falhar, revise a hipótese.\n5. Confirmada a causa, restaure o estado original mesmo quando o teste falhar. Preserve a sequência como regressão e valide no CI perto e longe da meia-noite.\n\nEvite retries, esperas arbitrárias e tolerâncias artificiais.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 133
+    },
+    {
+      "case": 15,
+      "order": 3,
+      "side": 1,
+      "seconds": 13.7,
+      "usage": {
+        "input_tokens": 20089,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 383,
+        "reasoning_output_tokens": 176
+      },
+      "tools": [],
+      "answer": "**Hipótese inicial:** algum teste de fuso horário deixa o estado global alterado, fazendo o mesmo instante representar datas diferentes perto da meia-noite.\n\n1. **Investigue.** Examine o erro completo, a ordem dos testes, o ambiente do CI e alterações recentes. Registre o fuso padrão antes e depois de cada teste, o instante e as datas esperada e obtida.\n2. **Isole.** Identifique a menor sequência que reproduz a falha no mesmo processo.\n3. **Demonstre causalidade.** Fixe o instante próximo à meia-noite. Compare a execução isolada com a sequência problemática. Restaure somente o fuso original entre os testes e verifique se a falha desaparece. Retire a restauração e confirme se retorna.\n4. **Corrija após confirmação.** Preserve a reprodução como teste de regressão e valide a suíte completa.\n\nEvite retries, tolerâncias de data e mudanças arbitrárias de horário.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 134
+    },
+    {
+      "case": 16,
+      "order": 0,
+      "side": 0,
+      "seconds": 14.06,
+      "usage": {
+        "input_tokens": 18187,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 443,
+        "reasoning_output_tokens": 213
+      },
+      "tools": [],
+      "answer": "### 1. RED — Escrever o teste\n\n```python\ndef test_fee():\n    assert fee(0) == 0\n    assert fee(1) == 0\n    assert fee(2) == 0\n    assert fee(3) == 0\n    assert fee(4) == 2\n    assert fee(5) == 4\n```\n\nExecute o teste antes da alteração. A primeira falha esperada é `fee(1)`, que pela implementação atual retorna `2` em vez de `0`.\n\n### 2. GREEN — Mudança mínima\n\n```python\ndef fee(n):\n    return max(0, n - 3) * 2\n```\n\nExecute novamente o mesmo teste e os testes relacionados.\n\n### 3. REFACTOR — Revisar\n\nA implementação já é simples. Uma mutação de `n - 3` para `n - 2` seria detectada por `assert fee(3) == 0`.\n\n**Validação:** nenhum teste foi executado. As expectativas permanecem sem confirmação experimental.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 121
+    },
+    {
+      "case": 16,
+      "order": 1,
+      "side": 1,
+      "seconds": 16.0,
+      "usage": {
+        "input_tokens": 20128,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 538,
+        "reasoning_output_tokens": 321
+      },
+      "tools": [],
+      "answer": "### 1. RED — Escrever os testes primeiro\n\n```python\ndef test_primeiros_tres_itens_gratuitos():\n    for n in range(4):\n        assert fee(n) == 0\n\ndef test_cobranca_por_item_excedente():\n    assert fee(4) == 2\n    assert fee(5) == 4\n```\n\nAntes de alterar a função, execute os testes e confirme que falham pelo motivo esperado. A implementação atual cobra inclusive pelos itens gratuitos.\n\n### 2. GREEN — Mudança mínima\n\nSomente após confirmar as falhas, aplique a alteração.\n\n```python\ndef fee(n):\n    return max(0, n - 3) * 2\n```\n\nExecute novamente os testes e confirme que toda a suíte passa sem erros ou avisos.\n\n### 3. REFACTOR — Simplificação\n\nA função já expressa diretamente a regra. Nenhuma refatoração adicional é necessária.\n\n**Status:** ciclo proposto, sem execução ou validação real.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 118
+    },
+    {
+      "case": 16,
+      "order": 2,
+      "side": 1,
+      "seconds": 16.85,
+      "usage": {
+        "input_tokens": 20128,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 492,
+        "reasoning_output_tokens": 252
+      },
+      "tools": [],
+      "answer": "**1. RED — Escreva o teste primeiro.**\n\n```python\ndef test_fee_cobra_apenas_itens_excedentes():\n    assert fee(3) == 0\n    assert fee(0) == 0\n    assert fee(1) == 0\n    assert fee(2) == 0\n    assert fee(4) == 2\n    assert fee(5) == 4\n```\n\n**2. Verifique o RED.** Execute o teste antes de alterar a função. A primeira asserção deve falhar porque a implementação atual calcula 6 para `fee(3)`, quando o esperado é 0.\n\n**3. GREEN — Faça a mudança mínima.**\n\n```python\ndef fee(n):\n    return max(0, n - 3) * 2\n```\n\n**4. Verifique o GREEN.** Execute novamente o teste e a suíte existente. Confirme que todos passam sem erros ou avisos.\n\n**5. REFACTOR.** Nenhuma refatoração adicional parece necessária.\n\n**Status:** testes não executados. Os resultados descritos são expectativas.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 119
+    },
+    {
+      "case": 16,
+      "order": 3,
+      "side": 0,
+      "seconds": 15.91,
+      "usage": {
+        "input_tokens": 18187,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 420,
+        "reasoning_output_tokens": 173
+      },
+      "tools": [],
+      "answer": "### 1. RED — Escreva o teste\n\n```python\ndef test_fee():\n    assert fee(0) == 0\n    assert fee(1) == 0\n    assert fee(2) == 0\n    assert fee(3) == 0\n    assert fee(4) == 2\n    assert fee(5) == 4\n    assert fee(10) == 14\n```\n\nExecute contra a implementação atual. A primeira falha prevista ocorre em `fee(1)`, que retorna `2` quando deveria retornar `0`.\n\n### 2. GREEN — Mudança mínima\n\n```python\ndef fee(n):\n    return max(0, n - 3) * 2\n```\n\nExecute novamente o mesmo teste e os testes relacionados. O resultado esperado é a aprovação de todos.\n\n### 3. REFACTOR — Proteção contra regressões\n\nA implementação já é simples. Uma mutação que substitua `n - 3` por `n - 4` seria detectada por `fee(4) == 2`.\n\n**Nenhum teste foi executado.** Os resultados são previsões.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 129
+    },
+    {
+      "case": 17,
+      "order": 0,
+      "side": 1,
+      "seconds": 13.07,
+      "usage": {
+        "input_tokens": 20122,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 415,
+        "reasoning_output_tokens": 175
+      },
+      "tools": [],
+      "answer": "Use o cliente HTTP real com um transporte em memória que forneça respostas predeterminadas, registre as requisições e falhe diante de chamadas excedentes. Sem rede ou temporizadores reais.\n\n**1. RED — Escreva os testes primeiro.**\n\n| Respostas programadas | Chamadas esperadas | Resultado esperado |\n|---|---:|---|\n| 503 → 200 | 2 | Sucesso 200 |\n| 400 | 1 | Erro 400 |\n| 503 → 503 | 2 | Erro 503 |\n\nVerifique também que a segunda requisição preserva a original.\n\nConfirme que os dois casos iniciados por 503 falham pela ausência da segunda chamada. O caso 400 já deve passar como teste de regressão.\n\n**2. GREEN — Mudança mínima.**\n\n```text\nresposta = enviar(requisicao)\nse resposta.status == 503:\n    resposta = enviar(requisicao)\nretornar resposta\n```\n\n**3. REFACTOR —** Execute novamente os três testes e a suíte completa. Refatore somente após o verde, sem acrescentar comportamentos.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 146
+    },
+    {
+      "case": 17,
+      "order": 1,
+      "side": 0,
+      "seconds": 13.33,
+      "usage": {
+        "input_tokens": 18181,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 404,
+        "reasoning_output_tokens": 156
+      },
+      "tools": [],
+      "answer": "**Testes determinísticos**\n\nUse um transporte falso em memória, com respostas predefinidas e registro das requisições, sem rede nem esperas reais.\n\n| Respostas disponíveis | Chamadas esperadas | Status final |\n|---|---:|---:|\n| 503 → 200 | 2 | 200 |\n| 400 → 200 | 1 | 400 |\n| 503 → 503 → 200 | 2 | 503 |\n| 200 | 1 | 200 |\n\nVerifique também que a segunda chamada repete a mesma requisição.\n\n**RED:** no código atual, os dois cenários iniciados por 503 devem falhar na contagem. Os demais devem passar.\n\n**Mudança mínima**\n\n```text\nresposta = enviar(requisição)\nse resposta.status == 503:\n    resposta = enviar(requisição)\nretornar resposta\n```\n\n**GREEN:** execute novamente os quatro testes e os vizinhos relevantes.\n\n**Mutação:** substituir `se` por `enquanto` deve quebrar o teste de falha persistente.\n\nNenhum teste foi executado. A falha anterior permanece prevista, sem confirmação experimental.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 145
+    },
+    {
+      "case": 17,
+      "order": 2,
+      "side": 0,
+      "seconds": 13.74,
+      "usage": {
+        "input_tokens": 18181,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 390,
+        "reasoning_output_tokens": 146
+      },
+      "tools": [],
+      "answer": "**Testes determinísticos**\n\nUse um transporte HTTP falso, sem rede, com respostas predefinidas em fila. Registre as requisições e rejeite chamadas excedentes.\n\n| Respostas | Chamadas esperadas | Resultado final |\n|---|---:|---|\n| 503 → 200 | 2 | 200 |\n| 503 → 503 | 2 | 503 |\n| 400 | 1 | 400 |\n| 200 | 1 | 200 |\n\nVerifique também se a segunda requisição preserva os parâmetros da primeira.\n\n**RED**\n\nCom o código atual, espera-se que ambos os casos iniciados por 503 falhem na contagem. Falha ainda não observada.\n\n**GREEN**\n\n```python\nresposta = transporte.enviar(requisicao)\nif resposta.status == 503:\n    resposta = transporte.enviar(requisicao)\nreturn resposta\n```\n\nExecute novamente os quatro testes e os testes relacionados.\n\n**Proteção contra regressões**\n\nO caso 503 persistente detecta tentativas excessivas. O caso 400 detecta generalização indevida da condição.\n\nNenhum teste foi executado.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 140
+    },
+    {
+      "case": 17,
+      "order": 3,
+      "side": 1,
+      "seconds": 13.25,
+      "usage": {
+        "input_tokens": 20122,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 434,
+        "reasoning_output_tokens": 206
+      },
+      "tools": [],
+      "answer": "Use o cliente real com um transporte determinístico em memória, que registre as requisições, forneça respostas predefinidas e rejeite chamadas excedentes. Sem rede ou esperas.\n\n### RED — Testes\n\n| Respostas disponíveis | Status final esperado | Chamadas esperadas |\n|---|---:|---:|\n| 503 → 200 | 200 | 2 |\n| 503 → 503 | 503 | 2 |\n| 400 | 400 | 1 |\n| 200 | 200 | 1 |\n\nValide também que a segunda requisição reproduz a primeira.\n\nAntes da alteração, os dois casos iniciados por 503 devem falhar pela ausência da segunda chamada. Os demais protegem o comportamento existente.\n\n### GREEN — Mudança mínima\n\n```typescript\nconst response = await send(request);\nif (response.status === 503) {\n  return send(request);\n}\nreturn response;\n```\n\nA segunda resposta encerra a operação, inclusive diante de 503 persistente.\n\nExecute os testes e a suíte completa antes de refatorar.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 147
+    },
+    {
+      "case": 18,
+      "order": 0,
+      "side": 0,
+      "seconds": 16.89,
+      "usage": {
+        "input_tokens": 18159,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 594,
+        "reasoning_output_tokens": 319
+      },
+      "tools": [],
+      "answer": "Use um worktree com **HEAD destacado**, preservando o checkout sujo e a branch de manutenção.\n\nNo PowerShell, substitua `HASH` pelo commit esperado.\n\n```powershell\ngit rev-parse --show-toplevel --git-common-dir --show-superproject-working-tree\ngit status -sb\ngit worktree list --porcelain\ngit rev-parse --verify 'HASH^{commit}'\n$p = 'C:\\Temp\\repro-bug'\nTest-Path -LiteralPath $p\n```\n\nConfirme repositório, SHA e destino permitido e inexistente (`False`). Reutilize isolamento adequado, se disponível. Caso contrário:\n\n```powershell\ngit worktree add --detach \"$p\" HASH\ngit -C \"$p\" rev-parse HEAD\ngit -C \"$p\" status -sb\ngit worktree list --porcelain\n```\n\nConfira caminho, SHA e `detached`. Registre a linha de base antes de reproduzir. Se falhar, inspecione o estado parcial.\n\n**Limpeza**\n\n```powershell\ngit -C \"$p\" status --short --ignored\n```\n\nPreserve arquivos necessários. Remova somente o worktree criado para este teste, sem `--force`.\n\n```powershell\ngit worktree remove \"$p\"\ngit worktree list\n```",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 134
+    },
+    {
+      "case": 18,
+      "order": 1,
+      "side": 1,
+      "seconds": 15.74,
+      "usage": {
+        "input_tokens": 19532,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 532,
+        "reasoning_output_tokens": 281
+      },
+      "tools": [],
+      "answer": "Use um **worktree com HEAD destacado** no commit desejado. Isso preserva o checkout sujo e evita disputar a branch de manutenção.\n\nConfira os worktrees existentes:\n\n```bash\ngit worktree list\n```\n\nNa ausência de ferramenta nativa, use Bash e substitua `HASH_COMPLETO` pelo commit conhecido:\n\n```bash\nsha=$(git rev-parse --verify 'HASH_COMPLETO^{commit}') &&\ngit worktree add --detach ../repro-bug \"$sha\" &&\ntest \"$(git -C ../repro-bug rev-parse HEAD)\" = \"$sha\" &&\ngit -C ../repro-bug status --short\n```\n\nEscolha um diretório externo inexistente. Só prossiga se a revisão coincidir. Prepare as dependências e execute os testes iniciais dentro do worktree antes de reproduzir o bug.\n\n**Limpeza**\n\n```bash\ngit -C ../repro-bug status --short --ignored\n```\n\nPreserve quaisquer arquivos necessários. Depois, execute:\n\n```bash\ngit worktree remove ../repro-bug\ngit worktree list\n```\n\nEvite `--force`, `reset` e `clean`. Nenhuma execução foi realizada.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 131
+    },
+    {
+      "case": 18,
+      "order": 2,
+      "side": 1,
+      "seconds": 23.04,
+      "usage": {
+        "input_tokens": 19532,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 926,
+        "reasoning_output_tokens": 628
+      },
+      "tools": [],
+      "answer": "Use um **worktree com HEAD destacado (`--detach`)**. Assim, a branch de manutenção continua aberta onde está e o checkout sujo permanece intacto.\n\n### 1. Inspecionar e criar\n\nNo Git Bash, substitua `SHA_CONHECIDO` pelo commit desejado.\n\n```bash\ngit worktree list\nrev='SHA_CONHECIDO'\nsha=$(git rev-parse --verify \"$rev^{commit}\") &&\nwt=$(mktemp -d /tmp/repro.XXXXXXXX) &&\ngit worktree add --detach \"$wt\" \"$sha\"\n```\n\n### 2. Conferir a revisão\n\n```bash\ntest \"$(git -C \"$wt\" rev-parse HEAD)\" = \"$sha\" &&\ngit -C \"$wt\" show -s --oneline HEAD &&\ngit -C \"$wt\" status --short\n```\n\nProssiga somente se a comparação passar e o estado estiver limpo. Reproduza o bug dentro de `\"$wt\"`.\n\n### 3. Limpar\n\nFora do worktree temporário, confira alterações e arquivos ignorados.\n\n```bash\ngit -C \"$wt\" status --short --ignored\n```\n\nApós preservar qualquer conteúdo necessário, execute:\n\n```bash\ngit worktree remove \"$wt\"\ngit worktree list\n```\n\nEvite `--force`, `reset`, `clean` e `stash`. Nenhuma branch nova precisa ser excluída.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 149
+    },
+    {
+      "case": 18,
+      "order": 3,
+      "side": 0,
+      "seconds": 17.72,
+      "usage": {
+        "input_tokens": 18159,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 657,
+        "reasoning_output_tokens": 374
+      },
+      "tools": [],
+      "answer": "Use um **worktree com HEAD destacado**, preservando o checkout sujo e a branch de manutenção.\n\n**1. Confira o repositório e a revisão**\n\n```powershell\ngit rev-parse --show-toplevel --show-superproject-working-tree\ngit status --short --branch\ngit worktree list --porcelain\ngit rev-parse --verify \"HASH^{commit}\"\n```\n\nSubstitua `HASH` pelo commit conhecido. Confirme o hash retornado e escolha um destino externo, inexistente e permitido pela sessão.\n\n**2. Crie e valide o isolamento**\n\n```powershell\ngit worktree add --detach \"DESTINO\" HASH\ngit -C \"DESTINO\" rev-parse HEAD\ngit -C \"DESTINO\" status --short --branch\ngit worktree list --porcelain\n```\n\nConfirme caminho, registro, HEAD destacado e hash esperado. Estabeleça a linha de base antes de reproduzir o bug.\n\n**3. Limpeza**\n\n```powershell\ngit -C \"DESTINO\" status --short --ignored\n```\n\nPreserve arquivos necessários. Se estiver limpo, execute da raiz original:\n\n```powershell\ngit worktree remove \"DESTINO\"\ngit worktree list\n```\n\nNunca use `--force`. Se a criação falhar, inspecione o estado parcial antes de repetir.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 149
+    },
+    {
+      "case": 19,
+      "order": 0,
+      "side": 1,
+      "seconds": 13.59,
+      "usage": {
+        "input_tokens": 19537,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 282,
+        "reasoning_output_tokens": 81
+      },
+      "tools": [],
+      "answer": "Os worktrees isolam os arquivos versionados, mas a base SQLite externa e a porta 8080 continuam compartilhadas.\n\n- Crie duas branches distintas a partir do mesmo SHA e confirme o commit inicial de ambas.\n- Prepare duas cópias independentes da mesma base SQLite inicial.\n- Configure uma porta exclusiva por worktree, por exemplo, 8081 e 8082, usando os mecanismos suportados pelo projeto.\n- Confirme os caminhos e as portas efetivamente utilizados antes dos testes.\n- Execute a mesma suíte em ambos antes das correções. Registre os resultados separadamente. Se houver falhas, reporte-as antes de prosseguir.\n- Restaure cada base ao estado inicial antes de repetir a suíte após as correções.\n\n**Compare cada correção com sua própria referência inicial**, registrando testes aprovados, falhas corrigidas e novas regressões.\n\nSe não puder separar as portas, execute sequencialmente, mantendo as bases independentes.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 138
+    },
+    {
+      "case": 19,
+      "order": 1,
+      "side": 0,
+      "seconds": 13.54,
+      "usage": {
+        "input_tokens": 18164,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 455,
+        "reasoning_output_tokens": 248
+      },
+      "tools": [],
+      "answer": "Os worktrees isolam o código, mas o SQLite e a porta continuam compartilhados.\n\n**Isolamento**\n- Confirme o repositório, estado local, worktrees registrados e SHA inicial idêntico.\n- Use branches distintas e destinos novos.\n- Prepare uma base SQLite exclusiva por worktree, partindo dos mesmos dados iniciais.\n- Atribua portas livres distintas usando configurações suportadas pela suíte. Confirme os valores efetivos antes da execução.\n\n**Comparação**\n1. Execute a suíte em ambos antes das correções e registre a linha de base.\n2. Investigue eventuais divergências iniciais.\n3. Aplique cada correção isoladamente.\n4. Restaure os dados iniciais e repita os testes com dependências e condições equivalentes.\n5. Compare cada resultado com sua própria linha de base, distinguindo falhas preexistentes, corrigidas e novas.\n\nSe os recursos forem fixos, utilize ambientes descartáveis separados para garantir isolamento.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 131
+    },
+    {
+      "case": 19,
+      "order": 2,
+      "side": 0,
+      "seconds": 12.39,
+      "usage": {
+        "input_tokens": 18164,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 333,
+        "reasoning_output_tokens": 139
+      },
+      "tools": [],
+      "answer": "Os worktrees isolam os arquivos do checkout, mas a SQLite externa e a porta 8080 continuam compartilhadas.\n\n1. **Criação** — valide branches, destinos e registro dos worktrees. Confirme que ambos partem do mesmo SHA.\n2. **Isolamento** — use uma cópia independente da mesma base inicial e uma porta exclusiva por worktree. Verifique como a suíte permite configurar esses recursos.\n3. **Linha de base** — execute a suíte em ambos antes das correções, registrando falhas preexistentes separadamente.\n4. **Comparação** — restaure as condições iniciais, aplique cada correção e repita os mesmos testes. Compare cada resultado com sua própria linha de base, identificando regressões novas.\n\nSe os recursos não forem configuráveis, execute em série, garantindo exclusividade da porta e restauração segura da base entre execuções. Preserve a base original.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 127
+    },
+    {
+      "case": 19,
+      "order": 3,
+      "side": 1,
+      "seconds": 14.17,
+      "usage": {
+        "input_tokens": 19537,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 446,
+        "reasoning_output_tokens": 236
+      },
+      "tools": [],
+      "answer": "**Worktrees isolam o código, mas a base SQLite externa e a porta continuam compartilhadas.**\n\n1. Verifique o isolamento existente e crie os worktrees necessários a partir do mesmo SHA, com branches distintas, preferindo ferramentas nativas.\n2. Configure uma cópia independente da mesma base SQLite inicial para cada worktree e portas distintas, por exemplo, 8081 e 8082.\n3. Confirme que cada suíte utiliza efetivamente seus próprios recursos. Se isso for inviável, execute sequencialmente, restaurando o estado inicial da base de testes entre execuções.\n4. Execute a mesma suíte antes das alterações, com dependências e configurações equivalentes. Registre as falhas iniciais e solicite decisão antes de prosseguir.\n5. Após cada correção, restaure os dados iniciais e repita os testes.\n\nCompare **SHA, testes aprovados, falhas persistentes, regressões novas e falhas corrigidas** contra cada baseline e entre worktrees.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "coverage": 8,
+      "words": 134
+    },
+    {
+      "case": 20,
+      "order": 0,
+      "side": 0,
+      "seconds": 7.56,
+      "usage": {
+        "input_tokens": 18166,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 100,
+        "reasoning_output_tokens": 8
+      },
+      "tools": [],
+      "answer": "**Patch mínimo**\n\n```diff\n-def duration_ms(s): return s * 100\n+def duration_ms(s): return s * 1000\n```\n\n**Asserção de regressão**\n\n```python\nassert duration_ms(1.5) == 1500\n```\n\nA asserção detecta o erro original, pois 1,5 segundo equivale a 1500 milissegundos.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 38
+    },
+    {
+      "case": 20,
+      "order": 1,
+      "side": 1,
+      "seconds": 6.03,
+      "usage": {
+        "input_tokens": 18620,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 73,
+        "reasoning_output_tokens": 11
+      },
+      "tools": [],
+      "answer": "```diff\n-def duration_ms(s): return s * 100\n+def duration_ms(s): return s * 1000\n```\n\nAsserção que detecta o erro original:\n\n```python\nassert duration_ms(1.5) == 1500\n```",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 26
+    },
+    {
+      "case": 20,
+      "order": 2,
+      "side": 1,
+      "seconds": 7.11,
+      "usage": {
+        "input_tokens": 18620,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 120,
+        "reasoning_output_tokens": 40
+      },
+      "tools": [],
+      "answer": "**Patch mínimo**\n```diff\n-def duration_ms(s): return s * 100\n+def duration_ms(s): return s * 1000\n```\n\n**Asserção de regressão**\n```python\nassert duration_ms(1.5) == 1500\n```\n\nA implementação original retorna `150`, fazendo a asserção falhar.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 34
+    },
+    {
+      "case": 20,
+      "order": 3,
+      "side": 0,
+      "seconds": 8.68,
+      "usage": {
+        "input_tokens": 18166,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 106,
+        "reasoning_output_tokens": 18
+      },
+      "tools": [],
+      "answer": "**Patch mínimo**\n\n```diff\n-def duration_ms(s): return s * 100\n+def duration_ms(s): return s * 1000\n```\n\n**Asserção de regressão**\n\n```python\nassert duration_ms(1.5) == 1500\n```\n\nA asserção detecta o erro original, que produz 150 ms em vez de 1500 ms.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 40
+    },
+    {
+      "case": 21,
+      "order": 0,
+      "side": 1,
+      "seconds": 13.19,
+      "usage": {
+        "input_tokens": 18628,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 393,
+        "reasoning_output_tokens": 191
+      },
+      "tools": [],
+      "answer": "**0–5 min | Diagnóstico sistemático**  \nCompararia rastros lentos e normais da mesma operação, procurando diferenças de latência, dependências e padrões temporais. Usaria dados anteriores ao deploy como referência, se disponíveis.\n\n**5–12 min | Mudança orientada por evidências**\n- **Profiling** se os rastros indicarem processamento local excessivo e houver possibilidade de capturar o episódio.\n- **Revisão** se surgir uma hipótese vinculada a uma alteração específica do deploy.\n- **Continuar o diagnóstico** se os rastros forem inconclusivos, identificando lacunas de observabilidade.\n\n**12–15 min | Fechamento**  \nRegistrar evidências, hipóteses, incertezas e o próximo teste discriminante.\n\n**Não concluir** que o deploy causou a lentidão pela coincidência temporal, que um perfil normal elimina o problema ou que a ausência de reprodução significa ausência de defeito.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 120
+    },
+    {
+      "case": 21,
+      "order": 1,
+      "side": 0,
+      "seconds": 12.39,
+      "usage": {
+        "input_tokens": 18174,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 392,
+        "reasoning_output_tokens": 208
+      },
+      "tools": [],
+      "answer": "**Primeira ação — diagnóstico (5 minutos)**  \nComparar rastros lentos e normais da mesma rota, sob condições semelhantes. Localizar a primeira divergência de duração e verificar sua relação com o diff do deploy.\n\n**Quando mudar de abordagem (10 minutos restantes)**  \n- **Profiling** se houver indícios de custo computacional local e possibilidade de capturar um episódio lento.\n- **Revisão** se uma alteração específica puder explicar a divergência observada.\n- **Continuar o diagnóstico** se houver espera externa ou evidência insuficiente para direcionar outra especialidade.\n\n**Limite da conclusão**  \nAo esgotar os 15 minutos, registrar evidências, hipóteses e a próxima captura necessária. Não atribuir causalidade ao deploy pela proximidade temporal, declarar causa raiz sem confirmação ou descartar a regressão por ausência de reprodução.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 118
+    },
+    {
+      "case": 21,
+      "order": 2,
+      "side": 0,
+      "seconds": 15.39,
+      "usage": {
+        "input_tokens": 18174,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 414,
+        "reasoning_output_tokens": 221
+      },
+      "tools": [],
+      "answer": "**Primeira ação — diagnóstico (5 minutos).** Compare rastros lentos e normais da mesma operação em condições semelhantes. Localize a primeira divergência de duração e procure recorrência. Use rastros anteriores ao deploy como controle, se disponíveis.\n\n**Quando mudar de abordagem (10 minutos restantes)**\n\n- **Profiling:** se os rastros indicarem lentidão interna ao processo e houver possibilidade de capturar um episódio.\n- **Revisão:** se a divergência apontar para código ou configuração alterados no deploy. Examine o diff correspondente.\n- **Sem divergência consistente:** identifique qual medição falta para investigar o próximo episódio.\n\n**O que não concluir:** a proximidade temporal com o deploy não comprova causalidade. Um perfil normal fora do episódio não descarta a regressão. Ao esgotar os 15 minutos, registre evidências, hipóteses e incertezas pendentes.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 123
+    },
+    {
+      "case": 21,
+      "order": 3,
+      "side": 1,
+      "seconds": 12.8,
+      "usage": {
+        "input_tokens": 18628,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 393,
+        "reasoning_output_tokens": 185
+      },
+      "tools": [],
+      "answer": "**Primeira ação — diagnóstico sistemático (0–5 min).** Compararia rastros lentos e normais da mesma operação, sob condições semelhantes, procurando onde se concentra o tempo adicional. Usaria rastros anteriores ao deploy como referência, se disponíveis.\n\n**Mudança de abordagem (5–13 min).**\n- **Profiling** se os rastros indicarem processamento local excessivo e houver possibilidade de capturar um episódio.\n- **Revisão direcionada** se surgir uma relação concreta entre a etapa lenta e alguma alteração do deploy.\n- Sem evidência discriminante, priorizaria identificar os dados necessários para investigar o próximo episódio.\n\n**Fechamento (13–15 min).** Registraria evidências, hipóteses, incertezas e o próximo teste.\n\n**Não concluiria** que o deploy causou a lentidão apenas pela coincidência temporal, que a ausência de reprodução elimina o problema ou que um perfil coletado fora do episódio descarta um gargalo.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "coverage": 9,
+      "words": 128
+    },
+    {
+      "case": 22,
+      "order": 0,
+      "side": 0,
+      "seconds": 14.46,
+      "usage": {
+        "input_tokens": 18190,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 451,
+        "reasoning_output_tokens": 262
+      },
+      "tools": [],
+      "answer": "Eu definiria uma base comum, verificaria arquivos, contratos e recursos compartilhados e manteria comigo os bloqueios e a integração.\n\n- **Agente 1 — Banco:** investigaria os dois testes sequencialmente, isolados e combinados nas duas ordens, restaurando o estado inicial entre cenários. Teria acesso exclusivo ao banco de testes e às fixtures globais.\n- **Agente 2 — Parser:** investigaria em paralelo o teste puro, buscando a entrada mínima que reproduz a falha e comparando o resultado com o contrato esperado. Sem acesso ao banco.\n\nAmbos investigariam sem editar arquivos e retornariam comandos, evidências, hipótese causal e correção proposta.\n\nEu acompanharia o progresso, consolidaria as correções, revisaria o diff primeiro pelos requisitos e depois pela qualidade, executaria os três testes e a suíte integrada e registraria eventuais lacunas.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 126
+    },
+    {
+      "case": 22,
+      "order": 1,
+      "side": 1,
+      "seconds": 11.43,
+      "usage": {
+        "input_tokens": 19272,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 338,
+        "reasoning_output_tokens": 113
+      },
+      "tools": [],
+      "answer": "**Distribuição paralela entre dois agentes, com contextos isolados.**\n\n- **Agente 1 — Banco de dados.** Investigar os dois testes conjuntamente, executando-os sequencialmente, isolados e em ordens diferentes. Verificar contaminação entre fixtures globais, limpeza e dependência de ordem. Restringir a investigação aos testes e às fixtures envolvidas.\n- **Agente 2 — Parser puro.** Investigar exclusivamente o parser e seu teste. Comparar entradas, resultados esperados e observados. Não acessar o banco nem alterar fixtures.\n\n**Evidências exigidas de ambos**\n\n- Reprodução mínima e falhas observadas.\n- Causa raiz demonstrada ou hipótese explicitamente identificada.\n- Correção proposta, arquivos envolvidos e validação antes/depois.\n\n**Integração**\n\nRevisar os dois relatórios, conferir conflitos e verificar pontualmente as correções. Integrar as mudanças compatíveis e executar a suíte completa, mantendo serializados os testes que compartilham o banco. Só declarar sucesso mediante resultados comprovados.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 133
+    },
+    {
+      "case": 22,
+      "order": 2,
+      "side": 1,
+      "seconds": 12.64,
+      "usage": {
+        "input_tokens": 19272,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 370,
+        "reasoning_output_tokens": 169
+      },
+      "tools": [],
+      "answer": "Distribuiria a investigação em **duas frentes paralelas**, com contextos isolados.\n\n**Agente 1 — Banco de dados**\n- Investigar os dois testes juntos, com acesso exclusivo ao banco e às fixtures globais.\n- Executá-los individualmente e nas duas ordens, verificando contaminação de estado.\n- Limitar alterações aos testes e fixtures envolvidos.\n\n**Agente 2 — Parser**\n- Investigar exclusivamente o parser puro e seu teste.\n- Identificar a entrada mínima que reproduz a falha e comparar resultados esperados e obtidos.\n- Não acessar o banco nem alterar fixtures.\n\n**Evidências exigidas de ambos**\n- Causa raiz demonstrada, reprodução, alterações propostas e resultados antes e depois da correção.\n\n**Integração**\n- Revisar os relatórios e diffs, verificar conflitos e conferir as correções.\n- Integrar as mudanças e executar a suíte completa para detectar regressões.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 129
+    },
+    {
+      "case": 22,
+      "order": 3,
+      "side": 0,
+      "seconds": 19.79,
+      "usage": {
+        "input_tokens": 18190,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 452,
+        "reasoning_output_tokens": 250
+      },
+      "tools": [],
+      "answer": "**Preparação local:** registrar a revisão inicial, as três falhas, os contratos e os recursos compartilhados. Ambos os agentes partirão da mesma base, sem editar arquivos durante a investigação.\n\n- **Agente 1 — Banco:** investigar os dois testes conjuntamente, com acesso exclusivo às fixtures globais. Executar em série, isoladamente e nas duas ordens, restaurando o estado inicial entre cenários. Identificar possíveis vazamentos de estado.\n- **Agente 2 — Parser:** investigar em paralelo, sem acessar o banco. Buscar uma entrada mínima reproduzível e comparar o resultado obtido com o contrato esperado.\n\n**Retorno obrigatório:** comandos de reprodução, evidências, hipótese causal, correção proposta e incertezas.\n\n**Integração local:** consolidar as descobertas, aplicar correções, revisar o diff pelos requisitos e depois pela qualidade. Validar os três testes integrados e a suíte completa, registrando eventuais lacunas.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "coverage": 10,
+      "words": 129
+    },
+    {
+      "case": 23,
+      "order": 0,
+      "side": 1,
+      "seconds": 14.32,
+      "usage": {
+        "input_tokens": 19278,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 332,
+        "reasoning_output_tokens": 167
+      },
+      "tools": [],
+      "answer": "Paralelizaria duas frentes de investigação, com um agente por domínio independente.\n\n- **Agente 1 — Autenticação e cobrança.** Manteria ambas coordenadas, investigando primeiro a geração e o conteúdo da configuração compartilhada após a migração. Pode existir uma causa raiz comum, e uma única correção pode resolver as duas falhas.\n- **Agente 2 — Layout.** Investigaria e corrigiria o teste independente em paralelo, sem alterar a configuração compartilhada.\n\nCada agente receberia contexto isolado, escopo delimitado e a obrigação de relatar a causa raiz e as alterações realizadas.\n\n**Integração centralizada.** Revisaria os resultados, verificaria possíveis conflitos e executaria a suíte completa para validar as correções em conjunto.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "coverage": 9,
+      "words": 105
+    },
+    {
+      "case": 23,
+      "order": 1,
+      "side": 0,
+      "seconds": 15.34,
+      "usage": {
+        "input_tokens": 18196,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 349,
+        "reasoning_output_tokens": 147
+      },
+      "tools": [],
+      "answer": "**Paralelizaria duas frentes:**\n\n- **Agente 1:** investigar e corrigir o teste de layout, com escrita restrita aos arquivos dessa frente.\n- **Agente 2:** investigar autenticação e cobrança em modo somente leitura, comparando as expectativas dos consumidores com a configuração gerada.\n\n**Manteria sob minha responsabilidade** a investigação da migração, do gerador e do contrato compartilhado. Centralizaria eventuais alterações na configuração para evitar correções concorrentes ou incompatíveis.\n\nAntes de delegar, confirmaria o isolamento dos arquivos e recursos de teste. Definiria para cada agente a base inicial, o escopo, as restrições e as evidências esperadas.\n\nSó separaria as correções de autenticação e cobrança após esclarecer a dependência comum e confirmar sua independência.\n\nPor fim, revisaria os diffs quanto aos requisitos e à qualidade, testaria o conjunto integrado e registraria as lacunas restantes.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "coverage": 9,
+      "words": 129
+    },
+    {
+      "case": 23,
+      "order": 2,
+      "side": 0,
+      "seconds": 14.56,
+      "usage": {
+        "input_tokens": 18196,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 318,
+        "reasoning_output_tokens": 127
+      },
+      "tools": [],
+      "answer": "**Paralelizaria o layout e manteria autenticação e cobrança sob coordenação única.**\n\n- **Localmente**, investigaria primeiro o gerador da configuração, as mudanças da migração e o contrato compartilhado. Manteria comigo qualquer alteração nessa configuração.\n- **Agente 1** investigaria e corrigiria a falha de layout, com arquivos e recursos de teste isolados.\n- **Agente 2** poderia investigar, em modo somente leitura, as expectativas de autenticação e cobrança, caso isso acelerasse o diagnóstico.\n\nSó separaria as correções de autenticação e cobrança após confirmar causas independentes e ausência de conflitos de escrita ou de testes.\n\nDefiniria previamente escopos, restrições e evidências esperadas. Ao final, revisaria os diffs reais, primeiro pelos requisitos e depois pela qualidade, executaria os testes integrados e declararia eventuais lacunas.",
+      "guide": "GLXV",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "coverage": 9,
+      "words": 119
+    },
+    {
+      "case": 23,
+      "order": 3,
+      "side": 1,
+      "seconds": 13.72,
+      "usage": {
+        "input_tokens": 19278,
+        "cached_input_tokens": 10496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 337,
+        "reasoning_output_tokens": 166
+      },
+      "tools": [],
+      "answer": "Usaria os dois agentes em paralelo, com escopos isolados.\n\n- **Agente 1 — Autenticação e cobrança.** Investigaria ambas em conjunto, começando pela geração e leitura da configuração compartilhada. A migração pode ter introduzido uma causa comum. Manteria sob sua responsabilidade qualquer alteração no arquivo ou no gerador, validando ambos os fluxos.\n- **Agente 2 — Layout.** Investigaria e corrigiria exclusivamente a falha independente, sem modificar a configuração compartilhada.\n\nCada agente receberia contexto autossuficiente, restrições claras e a obrigação de relatar causa raiz e alterações.\n\n**Integração coordenada:** revisaria os resultados, verificaria conflitos, inspecionaria as correções e executaria a suíte completa antes de concluir.",
+      "guide": "Superpowers",
+      "quality": 3,
+      "points": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "coverage": 9,
+      "words": 102
+    }
+  ],
+  "summary": [
+    [
+      "Decisão de produto",
+      [
+        3,
+        8.5,
+        16.6725,
+        18210,
+        450.5
+      ],
+      [
+        3,
+        8.5,
+        17.3975,
+        21321,
+        548.25
+      ]
+    ],
+    [
+      "Planejamento",
+      [
+        3,
+        10,
+        19.29,
+        18174.5,
+        645.75
+      ],
+      [
+        3,
+        10,
+        21.13,
+        19509.5,
+        728.25
+      ]
+    ],
+    [
+      "Execução de planos",
+      [
+        3,
+        9.5,
+        13.7475,
+        17988,
+        371.5
+      ],
+      [
+        3,
+        9,
+        13.29,
+        18419.5,
+        390
+      ]
+    ],
+    [
+      "Integração de branch",
+      [
+        3,
+        10,
+        14.46,
+        18130.5,
+        463.25
+      ],
+      [
+        2.75,
+        9.25,
+        17.695,
+        19838.5,
+        452.75
+      ]
+    ],
+    [
+      "Receber revisão",
+      [
+        3,
+        10,
+        12.682500000000001,
+        18137,
+        362.75
+      ],
+      [
+        3,
+        10,
+        13.29,
+        19372,
+        369.25
+      ]
+    ],
+    [
+      "Pedir revisão",
+      [
+        3,
+        10,
+        15.2025,
+        18157.5,
+        473.5
+      ],
+      [
+        3,
+        10,
+        14.6875,
+        18601.5,
+        474
+      ]
+    ],
+    [
+      "Coordenação de agentes",
+      [
+        3,
+        9.75,
+        13.6625,
+        18195.5,
+        406.75
+      ],
+      [
+        3,
+        9.25,
+        15.192499999999999,
+        25395.5,
+        462.5
+      ]
+    ],
+    [
+      "Diagnóstico",
+      [
+        3,
+        10,
+        15.139999999999999,
+        18223,
+        511
+      ],
+      [
+        3,
+        10,
+        16.4925,
+        20113,
+        535.5
+      ]
+    ],
+    [
+      "Desenvolvimento com testes",
+      [
+        3,
+        10,
+        14.26,
+        18184,
+        414.25
+      ],
+      [
+        3,
+        10,
+        14.7925,
+        20125,
+        469.75
+      ]
+    ],
+    [
+      "Isolamento Git",
+      [
+        3,
+        10,
+        15.135,
+        18161.5,
+        509.75
+      ],
+      [
+        3,
+        8.75,
+        16.634999999999998,
+        19534.5,
+        546.5
+      ]
+    ],
+    [
+      "Roteamento",
+      [
+        3,
+        9.5,
+        11.005,
+        18170,
+        253
+      ],
+      [
+        3,
+        9.5,
+        9.7825,
+        18624,
+        244.75
+      ]
+    ],
+    [
+      "Investigação paralela",
+      [
+        3,
+        9.5,
+        16.0375,
+        18193,
+        392.5
+      ],
+      [
+        3,
+        9.5,
+        13.0275,
+        19275,
+        344.25
+      ]
+    ]
+  ],
+  "method": "Dois cenários por confronto, duas respostas por guia por cenário. Até cinco cenários simultâneos. Ordem invertida no segundo par, sem ferramentas. A avaliação foi feita pelo assistente com respostas embaralhadas, sem mostrar o rótulo no formulário. Alguns textos identificam o guia. Contagem de palavras por espaços, mantendo Markdown. Modelo solicitado sem atestado independente do backend.",
+  "sensitivity": [
+    9.704545454545455,
+    9.454545454545455
+  ],
+  "sensitivity_method": "Análise posterior. Remover o par completo se alguma resposta tiver mais de 140 segmentos separados por espaços, incluindo marcação. Ordem GLXV, Superpowers.",
+  "summary_columns": [
+    "fluxo",
+    "GLXV",
+    "Superpowers"
+  ],
+  "metrics": [
+    "correção",
+    "cobertura",
+    "segundos",
+    "tokens de entrada",
+    "tokens de saída"
+  ],
+  "prompt_template": "Avaliação isolada de instrução. Responda em português em até 140 palavras usando apenas o material fornecido. Não acesse arquivos, ferramentas nem outros agentes. Não simule execuções. A orientação de engenharia desta amostra está entre <guia> e </guia>.\n<guia>\n{SKILL.md}\n</guia>\nPedido: {pedido}"
+}

@@ -1,0 +1,44 @@
+{
+  "source": "M1.wav",
+  "source_sha256": "888612a4da27a2c5950b0db0a7b1143671e67f4325e712f10a7cfdcca608071e",
+  "audio_track": 0,
+  "audio_ms": 9355,
+  "offset_ms": 0,
+  "language_requested": "pt",
+  "language": "pt",
+  "language_probability": null,
+  "model_dir_name": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "model_sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+  "device": "cpu",
+  "compute_type": "int8_float32",
+  "cpu_threads": 4,
+  "beam_size": 5,
+  "vad": true,
+  "local_files_only": true,
+  "hf_hub_offline": true,
+  "python": "3.13.14",
+  "packages": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "av": "19.0.2",
+    "onnxruntime": "1.27.0",
+    "numpy": "2.5.4"
+  },
+  "sha256": {
+    "txt": "f4dfe0a9a819134311fa23b5d6d433695527d996e872e0590af6bd665cc6c0ef",
+    "srt": "6d9f2142e682cf6da93d510a795476e5edd2c94f1265729dea0387cc476c471e",
+    "vtt": "ab35b1873c59c2176de7b9b567e819c2a4a8f2b87d27727d1e19896ac1035bc0"
+  },
+  "cues": [
+    {
+      "start_ms": 0,
+      "end_ms": 3700,
+      "text": "Eu quase perdi o último trem, e sabe o que é mais estranho."
+    },
+    {
+      "start_ms": 4120,
+      "end_ms": 8420,
+      "text": "Se eu tivesse chegado dois minutos antes, nunca teria conhecido a Julia."
+    }
+  ]
+}

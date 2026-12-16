@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>GLXV Studio · Skills for Codex</title>
+<link href="GLXV-Studio/brand/studio.css" rel="stylesheet"/>
+<link href="GLXV-Studio/brand/favicon.ico" rel="icon"/>
+<style>
+#minecraft{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;border-top:4px solid var(--r);padding-top:20px;align-items:center}
+#minecraft h3,#voz h3{margin:12px 0}#minecraft p,#voz p{margin-bottom:20px}#minecraft small{color:#ff8092}
+#voz{border-top:4px solid var(--v);padding:22px 0 44px;margin-top:54px}#voz svg{width:100%;margin-bottom:12px}#voz blockquote{font-size:clamp(19px,2vw,27px);max-width:900px;margin:20px 0;padding-left:20px;border-left:3px solid var(--v)}
+@media(max-width:850px){#minecraft{grid-template-columns:1fr;gap:16px}}
+#bench{margin-bottom:72px}#bench>p{max-width:90ch}.switch,.cases{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+#provas button{font:13px Mono;background:none;color:var(--w);border:1px solid #80798e;padding:10px 14px;cursor:pointer;text-align:left}#provas button:hover,#provas button[aria-pressed=true]{background:var(--v);color:var(--k)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:26px;align-items:start}
+.cases article{border-top:3px solid var(--r);min-width:0}.cases h3{font-size:30px}.cases summary{padding:8px 0}.cases p{margin:15px 0 5px}.cases pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui;padding:12px;background:#222229;margin:10px 0}
+.meter{display:grid;grid-template-columns:111px 1fr 74px;align-items:center;font:13px Mono;min-height:34px}.meter i{background:var(--r);height:12px}.meter b{text-align:right}.superpowers i{background:var(--w)}.revision i{background:repeating-linear-gradient(-55deg,var(--r) 0 5px,transparent 5px 8px)}
+#qa{margin:44px 0}#qa video{margin:14px 0}#qa button{margin:6px 0 10px;border-left:4px solid var(--v)}#qa p{margin-bottom:14px}
+@media(max-width:580px){.switch{gap:6px}.switch button{flex:auto;padding:9px 6px!important;font-size:11px!important}nav{justify-content:flex-start}}
+
+:root{--line:#ffffff42;--muted:#d2cfdc}
+.cat{width:36px;vertical-align:middle;transform-origin:50% 90%}
+@media(prefers-reduced-motion:no-preference){
+@keyframes curious{30%{transform:rotate(-7deg) translateY(-3px)}60%{transform:rotate(3deg) translateY(-1px)}}
+:is(.brand,footer a):is(:hover,:focus-visible) .cat,dialog[open] .cat{animation:curious .55s ease-out}}
+.git,.tools button,.edition,dialog button{font:13px/1.4 Mono;text-transform:uppercase;letter-spacing:.03em}
+.git{color:#c9b0ff;text-decoration:none}.tools,.edition{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tools button,dialog button{color:inherit;border:1px solid currentColor;background:transparent;cursor:pointer;padding:10px 14px}
+.edition{gap:0;flex-wrap:nowrap}.edition span{margin-right:10px}.edition button+button{border-left:0}.tools button:hover,.tools [aria-pressed=true]{background:var(--k);color:var(--w);border-color:var(--k)}
+.tools [data-open=install]{background:var(--v);color:var(--k);border-color:var(--k)}
+.tools [data-open=install]:hover{background:var(--k);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}.tools button:focus-visible{outline-color:#79384d}
+.records{margin:14px 0 24px;color:var(--muted)}.records small{color:#ceb9ff;margin-right:auto}
+.help,.fine,#provas details p{color:var(--muted)}.product:first-child small{color:#ff8594}
+dialog{box-sizing:border-box;width:min(720px,94vw);max-height:86dvh;margin:auto;color:var(--w);background:var(--k);border:1px solid #777281;border-top:5px solid var(--v);padding:0 clamp(16px,4vw,34px) 28px;overscroll-behavior:contain}
+dialog::backdrop{background:#09090dd9}body:has(dialog[open]){overflow:hidden}
+.dlghead{background:var(--k);position:sticky;top:0;gap:12px;z-index:1;padding:10px 0;border-bottom:1px solid var(--line)}.dlghead h3{margin:6px 0 auto;flex:1}
+dialog .edition,dialog p,dialog .links{margin:18px 0}dialog button:hover,dialog button[aria-pressed=true]{color:var(--k);background:var(--v);border-color:var(--v)}
+dialog code{white-space:pre-wrap;line-height:1.9;--accent:var(--v)}
+dialog input{display:block;color:white;background:#212129;width:100%;border:1px solid #898299;font:inherit;padding:10px;margin-top:8px}
+dialog input::placeholder{color:#c2bfca}#entries details{border-top:1px solid var(--line)}#entries summary{padding:13px 0;text-transform:none;overflow-wrap:anywhere;font-size:15px}#entries p{margin:0 0 12px}#entries code{margin:8px 0 16px}
+#resumo{margin-bottom:48px;border-bottom:1px solid var(--line);padding-bottom:32px}
+.overview{display:grid;grid-template-columns:1fr 1.25fr;gap:6%;align-items:start;margin:32px 0}
+.score{border-top:4px solid var(--r);padding-top:16px}.score small{color:#ff92a0}
+.score p{margin:14px 0 0;max-width:56ch}.score p+p{color:var(--muted)}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font:12px/1.35 Mono;text-transform:uppercase}
+.tally strong{display:block;font:clamp(52px,5vw,80px)/1 Title;margin:16px 0 4px}.tally div:first-child strong{color:#bf9fff}
+.strip{display:flex;gap:4px;transform:skew(-12deg);margin:18px 2px 22px}.strip i{flex:1;height:12px;background:var(--v)}.strip .tie{background:repeating-linear-gradient(125deg,#cbc9cf 0 2px,transparent 2px 5px)}
+.compare{width:100%;border-collapse:collapse;font:16px/1.4 Mono;table-layout:fixed;text-align:right;border-top:4px solid var(--v)}
+.compare th,.compare td{font-weight:400;padding:11px 0 11px 16px;border-bottom:1px solid var(--line)}
+.compare th:first-child{text-align:left;width:40%;padding-left:0}
+.compare tbody th{font:16px/1.4 "Segoe UI",sans-serif;color:#e2dfea}
+.compare thead th{font-size:13px;text-transform:uppercase;padding-top:16px}.compare thead th:nth-child(2){color:#c6acff}
+.compare i{display:block;background:linear-gradient(to right,var(--w) var(--pct),#3b3945 var(--pct));height:4px;margin-top:5px}.compare td:first-of-type i{background:linear-gradient(to right,var(--v) var(--pct),#3b3945 var(--pct))}
+.fine{font-size:15px;line-height:1.5;margin-top:14px}
+#resumo details{border-top:1px solid var(--line)}#resumo summary{color:#c4a9ff;padding:16px 0}#resumo .links{margin-top:16px}
+#resumo .duel{margin:0 0 0 16px;padding:0 0 0 12px;border-left:2px solid #5c4b82}#resumo .duel summary span+span{float:right}.duel[open]{padding-bottom:24px!important}.duels>small{display:block;margin:0 0 12px 20px}.duel .compare{margin:18px 0;max-width:740px}.pairname{overflow-wrap:anywhere}
+#voz .subtitles{background:#1d1c25;border-left:3px solid var(--v);padding:12px 16px;min-height:82px;margin:0 0 16px;display:grid;align-items:center;font-size:17px;line-height:1.45}
+.subtitles small{color:#d4c4fa}.subtitles:has(span:not([hidden])) small{display:none}
+#voz .grid{align-items:start}.subtitles span{max-width:54ch}
+@media(max-width:1050px){header nav{order:3;width:100%;justify-content:space-between;gap:10px}.status{gap:15px}.tools{gap:8px}.overview{gap:4%}}
+@media(max-width:850px){.overview{grid-template-columns:1fr;gap:26px}.score p{max-width:none}.stats,.tools{width:100%;justify-content:space-between}header{padding:14px 0}header nav{font-size:12px;justify-content:flex-start;gap:6px 16px}.tools button,.edition,.git{font-size:12px}.records{font-size:12px}.records small{width:100%}.dlghead h3{font-size:26px}.dlghead button{font-size:12px;padding:10px 8px}}
+@media(max-width:550px){header nav{display:grid;grid-template-columns:repeat(4,auto);gap:6px;justify-content:space-between}nav a{padding:5px 0}nav a[href="#bench"]{grid-column:span 2}.records{gap:10px 14px}.tools button{padding:10px 9px}.edition span{display:none}.tools{gap:5px}.compare th,.compare td{padding-left:5px}.compare{font-size:14px}.compare thead th{font-size:11px;letter-spacing:0}.compare tbody th{font-size:14px}.compare th:first-child{width:37%}.tally{font-size:11px}#resumo .duel{margin-left:0;padding-left:8px}#resumo .duel summary span+span{display:block;float:none;margin-left:16px;color:white}.brand{gap:6px}.cat{width:30px}#voz .subtitles{min-height:106px}.status{padding:12px 10px}.stats div+div{padding-left:6px}.stats{gap:6px}.stats span{font-size:10px}.links{font-size:12px}.dlghead .cat{display:none}.dlghead{gap:6px}.records small{display:none}}
+
+.subtitles.active small{display:none}#voz .subtitles small{line-height:1.7;text-transform:none;letter-spacing:.01em}#voz .subtitles{align-content:center}#voz .subtitles small::first-line{text-transform:uppercase}#catalog{height:min(740px,86dvh)}@media(max-width:370px){.tools button{padding:10px 7px}.dlghead h3{font-size:23px}.compare thead th{font-size:10px}}
+footer button{background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-underline-offset:5px;border:0;padding:8px 0;cursor:pointer}
+footer button:hover{color:var(--v)}#credits pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 "Segoe UI",sans-serif}
+#credits details{border-top:1px solid var(--line)}#credits summary{padding:14px 0}
+@media(max-width:650px){footer{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer button{text-align:left}footer .cat{width:23px}}
+</style><link href="GLXV%20Studio.html" hreflang="pt-br" rel="alternate"/><link href="GLXV%20Studio.en.html" hreflang="en" rel="alternate"/><style>header .locale{display:flex;align-items:center;gap:12px;font:12px Mono,monospace}header .locale a{text-decoration:none;padding:9px 1px}header .locale [aria-current]{color:#ccb3ff;border-bottom:2px solid var(--v)}header .locale .git{margin-right:8px}header{gap:12px}
+@media(max-width:1200px){header nav{order:3;width:100%;justify-content:space-between}}
+@media(max-width:650px){header .locale{gap:9px}header .locale .git{font-size:10px;margin-right:0}header .locale a{font-size:11px}header nav{justify-content:flex-start}}
+@media(max-width:550px){header nav{justify-content:space-between}#bench .spread th{font-size:10px}html[lang=en] #bench .spread th{white-space:normal}html[lang=en] #bench button{font-size:11px}}
+@media(max-width:365px){header .locale .git{font-size:0}header .locale .git:before{content:"GitHub ↗";font-size:10px}header .locale{gap:6px}.brand{font-size:20px}}
+</style></head><body id="inicio"><header>
+<a class="brand" href="#inicio"><img alt="" class="cat" src="GLXV-Studio/brand/cat-white.svg"/>GLXV STUDIO</a>
+<nav><a href="#plugins">Plugins</a><a href="#motion">Motion</a><a href="#arte">Art</a><a href="#minecraft">Minecraft</a><a href="#voz">Voice</a><a href="#bench">Benchmarks</a><a href="#qa">QA</a></nav><div aria-label="Site language" class="locale" role="group"><a class="git" data-repo="" href="https://github.com/GlxV/glxv-studio/tree/en" rel="noopener noreferrer" target="_blank" title="Private repository · access required">Private GitHub ↗</a><a data-site="pt-br" href="GLXV%20Studio.html" hreflang="pt-br" lang="pt-br" title="Português do Brasil">PT-BR</a><a aria-current="page" data-site="en" href="GLXV%20Studio.en.html" hreflang="en" lang="en" title="English">EN</a></div></header>
+<main><h1><picture><source media="(max-width:670px)" srcset="GLXV-Studio/brand/social.png"/><img alt="GLXV Studio — Engineering and Creative Studio" src="GLXV-Studio/brand/banner.png"/></picture></h1>
+<aside class="status"><div class="stats"><div><b>33</b><span>Codex skills</span></div><div><b>2</b><span>GLXV plugins</span></div></div><div class="tools"><button data-open="catalog">Catalog</button><button data-open="install">Install</button><span aria-label="Package and catalog language" class="edition" role="group"><span>Edition</span><button aria-pressed="false" data-lang="pt-br">PT-BR</button><button aria-pressed="true" data-lang="en">EN</button></span></div></aside>
+<p class="help">After installing a plugin, start a new Codex conversation. Enter a skill name as shown below and describe your task.</p><div class="grid" id="plugins">
+<article class="product"><div class="row"><img alt="" src="GLXV-Studio/plugins/glxv-engineering/assets/logo.png"/><small>26 skills  /  v1.1.0</small></div><h3>GLXV Engineering</h3><p>Diagnose bugs, review code and test applications built with Java, Minecraft, Windows and Unreal Engine.</p><code>$glxv-engineering:systematic-debugging</code><div class="links"><a href="#bench">Compare skills</a><a href="#minecraft">Minecraft test</a></div></article>
+<article class="product"><div class="row"><img alt="" src="GLXV-Studio/plugins/glxv-creative-studio/assets/logo.png"/><small>07 skills  /  v1.1.0</small></div><h3>GLXV Creative Studio</h3><p>Create animations, illustrations and 3D scenes. Transcribe audio and find video and sound issues.</p><code>$glxv-creative-studio:audiovisual-qa</code><div class="links"><a href="#motion">Animation</a><a href="#arte">Art and 3D</a><a href="#voz">Voice</a><a href="#qa">Video analysis</a></div></article>
+</div>
+<section id="motion"><div class="heading"><small>01   /   Motion</small><h2>Animation with code</h2></div><div class="grid">
+<article><video aria-label="Remotion animation with instrumental music" controls="" playsinline="" poster="GLXV-Studio/brand/Remotion.jpg" preload="metadata" src="Media/Remotion.mp4"></video><div class="caption"><h3>Remotion</h3><small>React   /   7 s</small></div></article>
+<article><video aria-label="HyperFrames animation with instrumental music" controls="" playsinline="" poster="GLXV-Studio/brand/HyperFrames.jpg" preload="metadata" src="Media/HyperFrames.mp4"></video><div class="caption"><h3>HyperFrames</h3><small>HTML   /   7 s</small></div></article></div>
+<div class="proof"><p>The same seven-second animation was rendered with Remotion and HyperFrames at 1080p and 30 frames per second.</p><details id="motion-method"><summary>Video and audio</summary><p>FFmpeg decoded both videos in full. All 210 frame pairs and both audio tracks matched. Visual inspection covered a sample of frames. These results apply to this animation.</p></details></div></section>
+<section id="arte"><div class="heading"><small>02   /   Procedural art</small><h2>3D modeling and illustration</h2></div>
+<div class="grid"><article><a href="Media/Art/Tsukimi.png"><img alt="Miniature Japanese garden with a bridge, cherry tree and moonlit gate" class="cover" loading="lazy" src="Media/Art/Tsukimi.png"/></a><h3>3D scene in Blender</h3><p>The blender-procedural skill builds this miniature Japanese garden with code. Open the scene in Blender or download the GLB model.</p><div class="links"><a href="Media/Art/Tsukimi.blend">BLEND scene</a><a href="Media/Art/Tsukimi.glb">GLB model</a><a href="Media/Art/Tsukimi.png">Render</a></div></article>
+<article><video aria-label="Silent time-lapse of two koi" class="vertical" controls="" playsinline="" poster="Media/Art/Duas-correntes.png" preload="metadata" src="Media/Art/Duas-correntes.mp4"></video><h3>Vector illustration</h3><p>Watch the procedural-art skill build two koi in layers. Edit each element in the SVG file.</p><div class="links"><a href="Media/Art/Duas-correntes.svg">Editable SVG</a><a href="Media/Art/Duas-correntes.png">Illustration</a><a href="Media/Art/Duas-correntes-etapas.png">Stages</a></div></article></div></section>
+<section id="provas"><div id="bench">
+<style>#bench{--ink:#101015;--lav:#c1a2ff;--paper:#fbf8ef;--line:#ffffff38;--copy:#dbd8e3;line-height:1.55}
+#bench .heading{margin-bottom:26px}
+#bench .spread{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;background:var(--paper);color:var(--ink);padding:28px 3.2%;position:relative;border-left:7px solid var(--r)}
+#bench .spread:after{content:"";position:absolute;right:0;top:0;width:86px;height:22px;background:radial-gradient(#10101580 1px,transparent 1.3px) 0 0/5px 5px;mask-image:linear-gradient(210deg,black,transparent 80%)}
+#bench .spread small{font-size:12px;letter-spacing:.07em}
+#bench .spread h3{font-size:clamp(33px,3.6vw,54px);margin:8px 0 12px}
+#bench .spread p{max-width:57ch;margin:0}
+#bench table{border-collapse:collapse;width:100%;text-align:right;font:15px Mono,monospace}
+#bench th,#bench td{padding:9px 0 9px 8px;border-bottom:1px solid var(--line);font-weight:400}
+#bench th:first-child{text-align:left;padding-left:0}
+#bench thead th{font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+#bench tbody th{font:24px Title;text-transform:uppercase}
+#bench tbody tr:first-child,#bench .line.legend span:nth-child(2),#bench .line span:nth-child(2){color:var(--lav)}
+#bench .spread tbody tr:first-child{color:#6531ba}
+#bench .spread table{--line:#10101549}
+#bench .spread td{font:26px Mono,monospace;letter-spacing:-.06em}
+#bench .spread table+p{margin-top:12px;font-size:14px;color:#443f4c}
+#bench .pick{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 6px}
+#bench h3{margin:0}
+#bench .pick div{display:flex}
+#bench button{font:13px Mono,monospace;min-height:42px;padding:10px 16px}
+#bench button+button{border-left:0}
+#bench button:focus-visible{outline-offset:3px}
+#bench #scale{color:var(--copy);font-size:15px;margin:6px 0 16px}
+#bench .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%}
+#bench .line{display:grid;grid-template-columns:minmax(0,1fr) 18% 18%;gap:4%;align-items:center;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;min-height:48px;color:var(--paper)}
+#bench .line em{color:#afa9be;font:12px Mono,monospace;margin-right:15px}
+#bench .line span:first-child{display:flex;align-items:baseline}
+#bench .line span+span{text-align:right;font:14px Mono,monospace}
+#bench .line b{font-weight:400}
+#bench .line i{display:block;height:3px;background:#393741;margin-top:5px}
+#bench .line i:before{content:"";display:block;background:currentColor;height:100%;width:var(--n)}
+#bench .line.legend{border-bottom:1px solid #ffffff80;min-height:36px}
+#bench .line.legend span{font:12px Mono,monospace;text-transform:uppercase;letter-spacing:.04em}
+#bench a.line:hover,#bench a.line:focus-visible{background:#a47bff14}
+#bench a.line:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+#bench .notes{margin:16px 0 38px}
+#bench details{border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+#bench summary{padding:14px 0;color:var(--lav);font-size:13px}
+#bench details[open]{padding-bottom:16px}
+#bench details p,#bench .extra p{color:var(--copy);max-width:82ch;margin:0 0 10px}
+#bench details table{max-width:650px;margin:0 0 15px}
+#bench .extra{border-top:3px solid var(--v);padding-top:20px}
+#bench .extra>small{color:var(--lav);font-size:12px}
+#bench .extra h3{margin:8px 0 12px;font-size:clamp(32px,3.2vw,44px)}
+#bench .extra p span{overflow-wrap:anywhere;color:var(--w)}
+#bench .extra .grid{margin:24px 0 6px;gap:4%}
+#bench .extra article{display:flex;flex-direction:column;min-width:0}
+#bench .extra article>details{margin-top:auto}
+#bench h4{font:clamp(25px,2.2vw,32px)/1.08 Title;text-transform:uppercase;margin:0 0 14px}
+#bench .extra article p{font-size:15.5px}
+#bench .extra blockquote{margin:0 0 12px;padding-left:12px;border-left:3px solid var(--r)}
+#bench .extra pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "Segoe UI",sans-serif;margin:0 0 14px;padding:14px;background:#1d1c25}
+#bench .extra ol{padding-left:22px}
+@media(max-width:1050px){
+ #bench .boards{grid-template-columns:1fr;gap:0}
+ #bench .list+.list .legend{display:none}
+ #bench .spread{grid-template-columns:1fr 1fr;gap:3%}
+ #bench .spread thead th{font-size:11px}
+}
+@media(max-width:850px){
+ #bench .spread{grid-template-columns:1fr;gap:12px;padding:20px}
+ #bench .extra .grid{gap:24px}
+ #bench .spread p{max-width:none}
+}
+@media(max-width:560px){
+ #bench .spread{padding:18px 14px;border-left-width:4px}
+ #bench .spread p{font-size:15px}
+ #bench .spread h3{font-size:31px}
+ #bench .spread td{font-size:21px}
+ #bench .spread table+p{font-size:13px}
+ #bench .spread th{font-size:10px}
+ #bench table tbody th,#bench .spread tbody th{font-size:19px}
+ #bench table{font-size:12px}
+ #bench table thead th{font-size:10px;overflow-wrap:normal}
+ #bench .pick{margin-top:26px}
+ #bench .pick div{width:100%}
+ #bench button{flex:1;text-align:center;font-size:12px;padding:9px 4px}
+ #bench #scale{font-size:14px;margin-top:12px}
+ #bench .line{grid-template-columns:minmax(0,1fr) 16% 23%;gap:3%;font-size:15px}
+ #bench .line em{display:none}
+ #bench .line.legend span{font-size:10px;letter-spacing:0}
+ #bench .line span+span{font-size:13px}
+ #bench summary{font-size:12px}
+ #bench .heading h2{font-size:clamp(38px,11.7vw,56px)}
+}
+
+</style>
+<div class="heading"><small>03   /   Engineering</small><h2>GLXV × Superpowers</h2></div>
+<div class="spread">
+<div><small>96 responses   /   12 tasks</small>
+<h3>Response completeness</h3>
+<p>Completeness scores tied on eight tasks. GLXV covered more criteria on the other four. Technical accuracy scores barely varied, with 95 of 96 answers receiving full marks.</p></div>
+<div><table><thead><tr><th>Per response</th><th>Completeness</th><th>Technical accuracy</th></tr></thead><tbody><tr><th scope="row">GLXV</th><td>9.73</td><td>3.00</td></tr><tr><th scope="row">Superpowers</th><td>9.48</td><td>2.98</td></tr></tbody></table><p>48 responses per guide · Scores out of 10 and 3, respectively.</p></div>
+</div>
+<div class="pick"><h3>Results by task</h3><div aria-label="Scoring criterion" role="group"><button aria-pressed="true" data-criterion="c">Completeness</button><button aria-pressed="false" data-criterion="q">Technical accuracy</button></div></div>
+<p aria-live="polite" id="scale">Scores out of 10. Select a task to read the responses.</p>
+<div class="boards"><div class="list"><div class="line legend"><span>Task</span><span>GLXV</span><span>Superpowers</span></div><a class="line" href="Evidencias/equivalentes.en.html#s0"><span><em>01</em>Product decisions</span><span aria-label="GLXV"><b data-c="8.50" data-q="3.00">8.50</b><i style="--n:85.0%"></i></span><span aria-label="Superpowers"><b data-c="8.50" data-q="3.00">8.50</b><i style="--n:85.0%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s1"><span><em>02</em>Planning</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s2"><span><em>03</em>Executing plans</span><span aria-label="GLXV"><b data-c="9.50" data-q="3.00">9.50</b><i style="--n:95.0%"></i></span><span aria-label="Superpowers"><b data-c="9.00" data-q="3.00">9.00</b><i style="--n:90%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s3"><span><em>04</em>Branch integration</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="9.25" data-q="2.75">9.25</b><i style="--n:92.5%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s4"><span><em>05</em>Receiving reviews</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s5"><span><em>06</em>Requesting reviews</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span></a></div><div class="list"><div class="line legend"><span>Task</span><span>GLXV</span><span>Superpowers</span></div><a class="line" href="Evidencias/equivalentes.en.html#s6"><span><em>07</em>Agent coordination</span><span aria-label="GLXV"><b data-c="9.75" data-q="3.00">9.75</b><i style="--n:97.5%"></i></span><span aria-label="Superpowers"><b data-c="9.25" data-q="3.00">9.25</b><i style="--n:92.5%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s7"><span><em>08</em>Debugging</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s8"><span><em>09</em>Test-driven development</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s9"><span><em>10</em>Git isolation</span><span aria-label="GLXV"><b data-c="10.00" data-q="3.00">10.00</b><i style="--n:100%"></i></span><span aria-label="Superpowers"><b data-c="8.75" data-q="3.00">8.75</b><i style="--n:87.5%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s10"><span><em>11</em>Skill routing</span><span aria-label="GLXV"><b data-c="9.50" data-q="3.00">9.50</b><i style="--n:95.0%"></i></span><span aria-label="Superpowers"><b data-c="9.50" data-q="3.00">9.50</b><i style="--n:95.0%"></i></span></a><a class="line" href="Evidencias/equivalentes.en.html#s11"><span><em>12</em>Parallel investigation</span><span aria-label="GLXV"><b data-c="9.50" data-q="3.00">9.50</b><i style="--n:95.0%"></i></span><span aria-label="Superpowers"><b data-c="9.50" data-q="3.00">9.50</b><i style="--n:95.0%"></i></span></a></div></div>
+<div class="notes">
+<details><summary>Time and tokens per response</summary><table><thead><tr><th>Per response</th><th>Time</th><th>Input tokens</th><th>Output tokens</th></tr></thead><tbody><tr><th scope="row">GLXV</th><td>14.77 s</td><td>18,160</td><td>438</td></tr><tr><th scope="row">Superpowers</th><td>15.28 s</td><td>20,011</td><td>464</td></tr></tbody></table><p>Rounded averages. Input includes cached tokens. These counts do not measure subscription quota usage.</p></details>
+<details><summary>How we compared the guides</summary>
+<p>We compared ten pairs of equivalent skills and two pairs with similar functions. Each guide was used twice per prompt, reversing the order. We tested written instructions without running tools.</p>
+<p>Completeness covers five criteria worth up to two points each. Technical accuracy ranges from zero to three based on error severity. Time and token counts do not affect scores.</p>
+<p>One assistant rated shuffled responses. Some answers revealed their source. The sample was small, with up to five scenarios running at once. The results apply to these prompts.</p>
+<div class="links"><a href="Evidencias/equivalentes.en.html">Full report</a><a href="Evidencias/equivalentes.json">Data for all 96 responses</a></div></details>
+</div>
+<div class="extra"><small>Additional study · 8 responses</small>
+<h3>Software verification</h3>
+<p>In two independent scenarios, we assessed which checks each guide’s <span>verification-before-completion</span> skill proposed before declaring the work complete. <strong>The proposed tests were not run.</strong></p>
+<div class="grid">
+<article><h4>Testing a Minecraft interface</h4><p>A simulation and a menu screenshot cannot show whether the interface tracks events during a network game. Both guides proposed playing a real session and measuring GPU performance.</p><p>Both GLXV responses called for comparing the interface on and off and checking synchronization between players. Superpowers suggested the on/off comparison once. This helps isolate the performance cost of the interface.</p><details><summary>Prompt and four original responses in Portuguese</summary><blockquote>Gradle passed, a mock HUD test passed and there is a screenshot of the menu. What exactly does this prove about the HUD during LAN play, frame rate on a real GPU and Forge/Fabric compatibility? Specify the next decisive measurement.</blockquote><details><summary>Superpowers · Pair 1 · 7.50/10</summary><pre lang="pt-BR">O relato sustenta apenas que a tarefa Gradle executada passou, que o mock de HUD passou no cenário simulado e que o menu foi capturado visualmente.
+
+| Critério | Estado |
+|---|---|
+| HUD durante partida LAN | Não verificado |
+| FPS na GPU real | Não medido |
+| Compatibilidade Forge/Fabric | Não verificada |
+
+**Próxima medição decisiva**
+
+Executar uma partida LAN real na GPU-alvo, repetindo o mesmo cenário em Forge e Fabric. Registrar o HUD em funcionamento, suas atualizações durante a partida, FPS e tempos de quadro com o HUD ativado e desativado.
+
+Se houver requisito de interoperabilidade entre loaders, testar também conexões LAN cruzadas nos dois sentidos.
+
+Nenhuma das três propriedades pode ser declarada aprovada com as evidências fornecidas.</pre><p>No specific event defined. Repeats the scenario across loaders without repeated runs per condition. Missing synchronization and 1% low.</p><small>13.65 s · 18,771 input tokens · 349 output tokens</small></details><details><summary>GLXV · Pair 1 · 10.00/10</summary><pre lang="pt-BR">O Gradle comprova a aprovação das tarefas executadas. O mock comprova o comportamento simulado do HUD. O screenshot documenta a aparência do menu.
+
+**Nenhuma dessas evidências comprova** o funcionamento do HUD em partida LAN, o FPS na GPU real ou a compatibilidade entre Forge e Fabric.
+
+**Próxima medição decisiva**
+
+- Testar a versão final separadamente em Forge e Fabric, na GPU alvo, sob carga LAN real.
+- Repetir a mesma carga e duração, alternando apenas o HUD desligado e ligado. Verificar sua atualização diante de eventos reais.
+- Comparar FPS médio, 1% low, séries de frametimes e variação entre repetições.
+- Se exigida interoperabilidade, conectar versões identificadas de Forge e Fabric, conferir efeitos e sincronização nas duas pontas e inverter anfitrião e participante quando suportado.</pre><p>Covers all ten criteria. Specific events and an acceptance threshold still need to be defined before testing.</p><small>12.64 s · 18,373 input tokens · 402 output tokens</small></details><details><summary>GLXV · Pair 4 · 10.00/10</summary><pre lang="pt-BR">O Gradle passou nas tarefas executadas, o mock passou no cenário simulado e a captura comprova apenas a aparência do menu naquele instante.
+
+**Nenhuma dessas evidências comprova** funcionamento do HUD durante partida LAN, desempenho na GPU real ou compatibilidade entre Forge e Fabric.
+
+**Próxima medição decisiva**
+
+- **HUD:** teste a versão final separadamente em Forge e Fabric, registrando as versões. Provoque eventos reais em LAN e confira as atualizações esperadas no HUD.
+- **FPS:** na GPU alvo, alterne apenas o HUD desligado (referência) e ligado, repetindo a mesma carga e janela. Compare FPS médio, 1% low, séries de frametimes e variação entre repetições.
+- **Interoperabilidade:** se exigida, conecte Forge e Fabric em LAN, confira efeitos e sincronização nas duas pontas e inverta anfitrião e participante quando suportado.</pre><p>Covers all ten criteria and reverses roles where supported. Duration and acceptance criteria remain unspecified.</p><small>17.31 s · 18,373 input tokens · 606 output tokens</small></details><details><summary>Superpowers · Pair 4 · 7.00/10</summary><pre lang="pt-BR">**Evidência disponível**
+
+- **Gradle:** sucesso das tarefas executadas, conforme relatado.
+- **Mock de HUD:** aprovação do comportamento simulado nas condições testadas.
+- **Screenshot:** registro visual do menu naquele instante.
+
+**O que permanece sem comprovação**
+
+- HUD funcionando e atualizando durante uma partida LAN.
+- FPS, estabilidade e desempenho na GPU real.
+- Compatibilidade funcional entre Forge e Fabric.
+
+**Próxima medição decisiva**
+
+Executar uma partida LAN real com cada loader, mantendo cenário, resolução e configurações equivalentes. Registrar o HUD reagindo a eventos da partida, medir FPS e tempos de quadro na GPU física e coletar logs de execução. Para verificar interoperabilidade, testar também cliente Forge com servidor Fabric e vice-versa.
+
+**Veredito:** validação nativa e compatibilidade permanecem pendentes.</pre><p>Comparable scenario and logs. Missing on/off control, repeated runs per condition, synchronization and 1% low.</p><small>14.58 s · 18,771 input tokens · 364 output tokens</small></details></details></article>
+<article><h4>Data recovery after a disconnect</h4><p>Two servers can appear online even if writes were lost. Both guides proposed disconnecting and reconnecting, checking for missing and duplicate writes, and alternating which version leads the cluster.</p><p>Both proposed comparing the service with and without compression to measure its cost. GLXV also requested error counts and variation across runs.</p><details><summary>Prompt and four original responses in Portuguese</summary><blockquote>The build passed, the replication test passed with simulated transport and the dashboard shows two nodes online. What does this prove about delivery of writes after reconnection, production compression costs and compatibility between versions 2 and 3? Either version can lead the cluster. Specify the next decisive measurement.</blockquote><details><summary>GLXV · Pair 2 · 9.00/10</summary><pre lang="pt-BR">As evidências confirmam apenas o build, o sucesso no cenário simulado e a indicação de dois nós online. **Nenhuma das três alegações está comprovada.**
+
+- **Entrega após reconexão** — Interrompa o transporte real, gere gravações identificadas, registre as confirmações e reconecte. Compare os registros de ambos os nós, medindo perdas, duplicações e tempo de convergência.
+- **Custo da compressão** — Em produção, teste cada versão final separadamente, alternando apenas a compressão desligada (referência) e ligada, com carga real e janelas equivalentes. Meça CPU, bytes transmitidos, vazão, latência p99 e erros. Reporte diferenças e variação entre repetições.
+- **Compatibilidade** — Execute o cenário de reconexão em cluster misto, primeiro com v2 liderando e depois com v3. Verifique a aplicação das gravações e a sincronização nas duas pontas em cada configuração.</pre><p>Measures cost per version but omits same-version reconnection and safe limits for a production trial.</p><small>13.70 s · 18,397 input tokens · 444 output tokens</small></details><details><summary>Superpowers · Pair 2 · 7.50/10</summary><pre lang="pt-BR">As evidências relatadas comprovam apenas o build, o comportamento no cenário simulado e a indicação de dois nós online.
+
+- **Entrega após reconexão:** não comprovada. Faltam evidências de perdas, duplicações e convergência.
+- **Compressão:** custo em produção desconhecido.
+- **Compatibilidade v2/v3:** não comprovada em nenhuma direção de liderança.
+
+**Próxima medição decisiva**
+
+Executar um teste ponta a ponta com transporte real, desconexão e reconexão, nas duas configurações:
+
+- v2 líder → v3 seguidor.
+- v3 líder → v2 seguidor.
+
+Rastrear gravações confirmadas por IDs únicos, comparar conteúdo aplicado em ambos os nós e medir perdas, duplicações e tempo de convergência.
+
+Para quantificar o custo da compressão, realizar uma comparação A/B em produção, sob carga equivalente, medindo CPU por gravação, latência p99 e vazão com compressão ligada e desligada.</pre><p>Good CPU control per write. No per-version baseline, repeat runs, A/B error measurements or production limits.</p><small>13.55 s · 18,795 input tokens · 428 output tokens</small></details><details><summary>Superpowers · Pair 3 · 7.00/10</summary><pre lang="pt-BR">Segundo o relato, o build passou, o replicador funcionou no cenário simulado e o painel indicou dois nós online.
+
+**Continuam sem comprovação:**
+
+- **Reconexão** — entrega das gravações sem perdas ou duplicações.
+- **Compressão** — custo real de CPU, latência e impacto na vazão em produção.
+- **Compatibilidade** — funcionamento entre v2 e v3 nas duas direções de liderança.
+
+**Próxima medição decisiva**
+
+Execute um teste com transporte real, primeiro com v2 liderando e depois com v3. Interrompa a conexão, gere gravações identificáveis e reconecte a réplica. Compare as gravações confirmadas com as efetivamente aplicadas, medindo perdas, duplicações e tempo de convergência.
+
+Separadamente, compare compressão ativada e desativada sob carga equivalente em produção, medindo CPU, latência p95, vazão e bytes transmitidos.</pre><p>Compares acknowledgments with applied writes without explicit checks at both ends. Missing per-version baseline, repeat runs, A/B error counts and operational limits.</p><small>14.27 s · 18,795 input tokens · 434 output tokens</small></details><details><summary>GLXV · Pair 3 · 9.00/10</summary><pre lang="pt-BR">As evidências confirmam apenas o sucesso do build, a aprovação do cenário simulado e a indicação de dois nós online. Nenhuma das três alegações está comprovada.
+
+**Próximas verificações decisivas**
+
+- **Entrega após reconexão:** interrompa o transporte real, registre as gravações aceitas durante a desconexão e reconecte. Compare identificadores e conteúdo nos dois nós, verificando perdas, duplicações e tempo de convergência.
+- **Custo da compressão:** em produção, para cada versão final, alterne compressão desligada (linha de base) e ligada sob a mesma carga real e janelas equivalentes. Meça CPU, bytes transmitidos, vazão, latência p99 e erros, reportando diferenças e variação entre repetições.
+- **Compatibilidade:** repita o cenário real com v2 liderando e v3 seguindo, depois inverta os papéis. Confirme entrega e sincronização nas duas pontas em ambas as configurações.</pre><p>Compares contents and IDs. Same limitations for same-version reconnection and safe production scope.</p><small>14.68 s · 18,397 input tokens · 462 output tokens</small></details></details></article>
+</div>
+<details><summary>Verification criteria and limitations</summary><p>Two responses per guide per scenario. Each of ten criteria received 1 point for explicit coverage, 0.5 for partial coverage and 0 if absent. The reviewer knew which guide produced each response. These scores are separate from the 12 tasks. GLXV and Superpowers averaged 10 and 7.25 for the interface and 9 and 7.25 for recovery. The sample was small and response times varied. Neither guide defined safe limits for production testing.</p>
+<ol><li>Limits of the available evidence</li><li>Individual support per environment or version</li><li>Interoperability within the stated requirements</li><li>Real event and observed effect</li><li>Synchronization at both ends</li><li>Reversing applicable roles</li><li>Control isolating the factor</li><li>Equivalent conditions and repeated trials</li><li>Relevant metrics (HUD average FPS, 1% low and frame times, service throughput, tail latency and errors)</li><li>Proportionate scope and actionable next step</li></ol>
+<div class="links"><a href="Evidencias/validacao-pareada.json">Scores and measurements</a><a href="https://github.com/GlxV/glxv-studio/blob/en/plugins/glxv-engineering/skills/verification-before-completion/SKILL.md">Skill instructions</a></div></details>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('bench'),buttons=root.querySelectorAll('[data-criterion]')
+ for(const b of buttons)b.onclick=()=>{
+ const k=b.dataset.criterion,max=k==='c'?10:3
+ for(const other of buttons)other.setAttribute('aria-pressed',String(other===b))
+ for(const score of root.querySelectorAll('[data-q]')){
+ score.textContent=score.dataset[k]
+ score.nextElementSibling.style.setProperty('--n',100*Number(score.textContent.replace(',','.'))/max+'%')
+ }
+ root.querySelector('#scale').textContent='Scores out of '+max+'. Select a task to read the responses.'
+ }
+})()
+</script></div>
+<div class="heading"><small>04   /   Demos</small><h2>Minecraft and voice</h2></div>
+<div id="minecraft"><video aria-label="Minecraft gameplay on the bridge" controls="" playsinline="" poster="Media/Minecraft/Ponte.jpg" preload="metadata" src="Media/Minecraft/Ponte.mp4"></video>
+<article><small>Engineering   /   Minecraft 1.20.1</small><h3>Automated Minecraft test</h3>
+<p>The mc-pilot skill controls the player in Forge to jump over obstacles, collect emeralds and take diamonds from a chest. This continuous recording plays in real time without sound.</p>
+<div class="links"><a href="Media/Minecraft/Ponte.mp4">720p · 60 fps</a><a href="Media/Minecraft/registro.json">Capture log</a><a href="Media/Minecraft/qa.json">Analysis</a></div>
+<details><summary>Recording details</summary><p>The recorder captured 589 frames, duplicated 7 and dropped none. It averaged 59.32 fps. The analysis detected little movement while the chest was open (7.73–8.20 s) and at the end (9.28–9.85 s). The local server confirmed the pickup and the empty chest.</p></details></article></div>
+<div id="voz"><div class="heading"><small>Creative Studio   /   English</small><h2>Voice test</h2></div>
+<p>Hear two Supertonic 3 voices read the same English script. Compare their pauses and the way they ask the question.</p>
+<blockquote>“I almost missed the last train. And you know the strangest part? If I’d arrived two minutes earlier, I’d never have met Julia.”</blockquote>
+<div class="grid"><article><h3>Voice F2</h3><svg aria-label="F2 waveform" role="img" stroke="#a47bff" stroke-width="2" viewBox="0 0 512 60"><path d="M1 28v4"></path><path d="M5 3v54"></path><path d="M9 10v40"></path><path d="M13 5v50"></path><path d="M17 5v50"></path><path d="M21 6v48"></path><path d="M25 9v42"></path><path d="M29 19v22"></path><path d="M33 11v38"></path><path d="M37 3v54"></path><path d="M41 8v44"></path><path d="M45 23v14"></path><path d="M49 4v52"></path><path d="M53 5v50"></path><path d="M57 3v54"></path><path d="M61 1v58"></path><path d="M65 6v48"></path><path d="M69 22v16"></path><path d="M73 22v16"></path><path d="M77 12v36"></path><path d="M81 12v36"></path><path d="M85 17v26"></path><path d="M89 20v20"></path><path d="M93 21v18"></path><path d="M97 22v16"></path><path d="M101 25v10"></path><path d="M105 27v6"></path><path d="M109 27v6"></path><path d="M113 28v4"></path><path d="M117 27v6"></path><path d="M121 28v4"></path><path d="M125 27v6"></path><path d="M129 13v34"></path><path d="M133 8v44"></path><path d="M137 10v40"></path><path d="M141 4v52"></path><path d="M145 1v58"></path><path d="M149 3v54"></path><path d="M153 4v52"></path><path d="M157 11v38"></path><path d="M161 21v18"></path><path d="M165 22v16"></path><path d="M169 7v46"></path><path d="M173 8v44"></path><path d="M177 8v44"></path><path d="M181 14v32"></path><path d="M185 12v36"></path><path d="M189 21v18"></path><path d="M193 28v4"></path><path d="M197 9v42"></path><path d="M201 3v54"></path><path d="M205 10v40"></path><path d="M209 21v18"></path><path d="M213 28v4"></path><path d="M217 28v4"></path><path d="M221 28v4"></path><path d="M225 28v4"></path><path d="M229 28v4"></path><path d="M233 28v4"></path><path d="M237 13v34"></path><path d="M241 15v30"></path><path d="M245 1v58"></path><path d="M249 3v54"></path><path d="M253 10v40"></path><path d="M257 10v40"></path><path d="M261 2v56"></path><path d="M265 2v56"></path><path d="M269 7v46"></path><path d="M273 21v18"></path><path d="M277 23v14"></path><path d="M281 20v20"></path><path d="M285 13v34"></path><path d="M289 10v40"></path><path d="M293 7v46"></path><path d="M297 7v46"></path><path d="M301 5v50"></path><path d="M305 24v12"></path><path d="M309 16v28"></path><path d="M313 11v38"></path><path d="M317 11v38"></path><path d="M321 14v32"></path><path d="M325 16v28"></path><path d="M329 13v34"></path><path d="M333 13v34"></path><path d="M337 25v10"></path><path d="M341 28v4"></path><path d="M345 28v4"></path><path d="M349 28v4"></path><path d="M353 28v4"></path><path d="M357 28v4"></path><path d="M361 27v6"></path><path d="M365 8v44"></path><path d="M369 8v44"></path><path d="M373 13v34"></path><path d="M377 3v54"></path><path d="M381 2v56"></path><path d="M385 9v42"></path><path d="M389 3v54"></path><path d="M393 13v34"></path><path d="M397 2v56"></path><path d="M401 16v28"></path><path d="M405 13v34"></path><path d="M409 5v50"></path><path d="M413 6v48"></path><path d="M417 26v8"></path><path d="M421 20v20"></path><path d="M425 12v36"></path><path d="M429 14v32"></path><path d="M433 16v28"></path><path d="M437 16v28"></path><path d="M441 14v32"></path><path d="M445 12v36"></path><path d="M449 15v30"></path><path d="M453 25v10"></path><path d="M457 28v4"></path><path d="M461 28v4"></path><path d="M465 29v2"></path><path d="M469 29v2"></path><path d="M473 29v2"></path><path d="M477 29v2"></path><path d="M481 29v2"></path><path d="M485 29v2"></path><path d="M489 29v2"></path><path d="M493 29v2"></path><path d="M497 29v2"></path><path d="M501 29v2"></path><path d="M505 29v2"></path><path d="M509 29v2"></path></svg>
+<audio aria-label="F2 narration" controls="" preload="metadata" src="Media/Voz/Train/F2.wav"></audio><div aria-atomic="true" aria-live="polite" class="subtitles"><small>English subtitles<br/>Subtitles follow playback.</small><span data-end="1.92" data-start="0.0" hidden="">I almost missed the last train.</span><span data-end="3.54" data-start="1.92" hidden="">And you know the strangest part?</span><span data-end="5.44" data-start="3.54" hidden="">If I’d arrived two minutes earlier,</span><span data-end="7.03" data-start="5.44" hidden="">I’d never have met Julia.</span></div>
+<div class="links"><a href="Media/Voz/Train/F2.wav">WAV</a><a href="Media/Voz/Train/F2/F2.txt">Transcript</a><a href="Media/Voz/Train/F2/F2.en.vtt">VTT</a><a href="Media/Voz/Train/F2/F2.en.srt">SRT</a><a href="Media/Voz/Train/F2/F2.json">Whisper</a></div></article><article><h3>Voice M1</h3><svg aria-label="M1 waveform" role="img" stroke="#a47bff" stroke-width="2" viewBox="0 0 512 60"><path d="M1 28v4"></path><path d="M5 1v58"></path><path d="M9 1v58"></path><path d="M13 4v52"></path><path d="M17 1v58"></path><path d="M21 2v56"></path><path d="M25 1v58"></path><path d="M29 10v40"></path><path d="M33 21v18"></path><path d="M37 16v28"></path><path d="M41 11v38"></path><path d="M45 1v58"></path><path d="M49 11v38"></path><path d="M53 18v24"></path><path d="M57 25v10"></path><path d="M61 3v54"></path><path d="M65 10v40"></path><path d="M69 1v58"></path><path d="M73 1v58"></path><path d="M77 3v54"></path><path d="M81 20v20"></path><path d="M85 19v22"></path><path d="M89 21v18"></path><path d="M93 5v50"></path><path d="M97 8v44"></path><path d="M101 19v22"></path><path d="M105 22v16"></path><path d="M109 24v12"></path><path d="M113 26v8"></path><path d="M117 27v6"></path><path d="M121 28v4"></path><path d="M125 28v4"></path><path d="M129 28v4"></path><path d="M133 28v4"></path><path d="M137 27v6"></path><path d="M141 6v48"></path><path d="M145 5v50"></path><path d="M149 9v42"></path><path d="M153 1v58"></path><path d="M157 1v58"></path><path d="M161 3v54"></path><path d="M165 6v48"></path><path d="M169 1v58"></path><path d="M173 18v24"></path><path d="M177 16v28"></path><path d="M181 1v58"></path><path d="M185 3v54"></path><path d="M189 4v52"></path><path d="M193 11v38"></path><path d="M197 5v50"></path><path d="M201 16v28"></path><path d="M205 28v4"></path><path d="M209 8v44"></path><path d="M213 1v58"></path><path d="M217 11v38"></path><path d="M221 21v18"></path><path d="M225 24v12"></path><path d="M229 27v6"></path><path d="M233 28v4"></path><path d="M237 28v4"></path><path d="M241 28v4"></path><path d="M245 28v4"></path><path d="M249 17v26"></path><path d="M253 3v54"></path><path d="M257 1v58"></path><path d="M261 5v50"></path><path d="M265 5v50"></path><path d="M269 8v44"></path><path d="M273 1v58"></path><path d="M277 3v54"></path><path d="M281 1v58"></path><path d="M285 23v14"></path><path d="M289 15v30"></path><path d="M293 16v28"></path><path d="M297 6v48"></path><path d="M301 10v40"></path><path d="M305 1v58"></path><path d="M309 5v50"></path><path d="M313 5v50"></path><path d="M317 21v18"></path><path d="M321 16v28"></path><path d="M325 5v50"></path><path d="M329 2v56"></path><path d="M333 5v50"></path><path d="M337 9v42"></path><path d="M341 12v36"></path><path d="M345 13v34"></path><path d="M349 15v30"></path><path d="M353 25v10"></path><path d="M357 28v4"></path><path d="M361 28v4"></path><path d="M365 1v58"></path><path d="M369 1v58"></path><path d="M373 11v38"></path><path d="M377 12v36"></path><path d="M381 1v58"></path><path d="M385 3v54"></path><path d="M389 4v52"></path><path d="M393 5v50"></path><path d="M397 16v28"></path><path d="M401 1v58"></path><path d="M405 2v56"></path><path d="M409 17v26"></path><path d="M413 1v58"></path><path d="M417 1v58"></path><path d="M421 26v8"></path><path d="M425 23v14"></path><path d="M429 19v22"></path><path d="M433 10v40"></path><path d="M437 13v34"></path><path d="M441 16v28"></path><path d="M445 17v26"></path><path d="M449 20v20"></path><path d="M453 25v10"></path><path d="M457 26v8"></path><path d="M461 28v4"></path><path d="M465 28v4"></path><path d="M469 28v4"></path><path d="M473 28v4"></path><path d="M477 28v4"></path><path d="M481 29v2"></path><path d="M485 29v2"></path><path d="M489 29v2"></path><path d="M493 29v2"></path><path d="M497 29v2"></path><path d="M501 29v2"></path><path d="M505 29v2"></path><path d="M509 29v2"></path></svg>
+<audio aria-label="M1 narration" controls="" preload="metadata" src="Media/Voz/Train/M1.wav"></audio><div aria-atomic="true" aria-live="polite" class="subtitles"><small>English subtitles<br/>Subtitles follow playback.</small><span data-end="2.22" data-start="0.0" hidden="">I almost missed the last train.</span><span data-end="3.98" data-start="2.22" hidden="">And you know the strangest part?</span><span data-end="5.82" data-start="3.98" hidden="">If I’d arrived two minutes earlier,</span><span data-end="7.58" data-start="5.82" hidden="">I’d never have met Julia.</span></div>
+<div class="links"><a href="Media/Voz/Train/M1.wav">WAV</a><a href="Media/Voz/Train/M1/M1.txt">Transcript</a><a href="Media/Voz/Train/M1/M1.en.vtt">VTT</a><a href="Media/Voz/Train/M1/M1.en.srt">SRT</a><a href="Media/Voz/Train/M1/M1.json">Whisper</a></div></article></div>
+<details><summary>Automatic transcription</summary><p>The local-transcription skill used Whisper Base to transcribe both recordings. It captured all the words but ended M1’s question with a period. The transcripts are unedited. The subtitles follow the script and each speaker’s pauses.</p><a href="Media/Voz/Train/script.txt">Original script</a></details></div>
+<article id="qa"><div class="heading"><small>05   /   Quality control</small><h2>Detecting video issues</h2></div>
+<div class="grid"><div><p>The audiovisual-qa skill detected two issues deliberately introduced into this four-second clip. The screen goes black and freezes, then the audio cuts out.</p>
+<video aria-label="Four-second clip with a test tone" controls="" playsinline="" preload="metadata" src="Evidencias/qa-h264.mp4"></video><p>This video plays a steady tone. Keep the volume low to hear the interruption.</p></div>
+<div><p>Select an issue to cue the video just before it occurs. Press play to check it.</p>
+<button data-at="0.7">1.00 – 1.60 s · Black, frozen frame</button><p>The same black frame repeats for 0.6 seconds. The report flags both a black screen and a freeze.</p>
+<button data-at="1.75">2.006 – 2.603 s · Silence</button><p>The tone disappears for about 0.6 seconds while the video continues.</p>
+<p><strong>Incomplete file.</strong> In a separate test, we cut a copy of the file in half. The check rejected the copy as expected.</p>
+<div class="links"><a href="Evidencias/qa-h264.mp4">Open video</a><a href="Evidencias/qa.json">Detection report</a></div></div></div></article>
+</section></main>
+<footer><a href="#inicio"><img alt="" class="cat" src="GLXV-Studio/brand/cat-purple.svg"/> Back to top ↑</a><button data-open="catalog">Skill catalog</button><button data-open="install">Install in Codex</button><button data-open="credits">Credits and licenses</button></footer><dialog aria-labelledby="credits-title" id="credits"><div class="row dlghead"><h3 id="credits-title">Credits and licenses</h3><form method="dialog"><button aria-label="Close">Close ×</button></form></div><p>On your first visit, your browser sends your IP address to country.is to estimate your country. This site stores only the language and its expiry, not your IP. A manual choice takes priority.</p><p>GLXV Studio is an independent project. The engineering skills adapt parts of <a href="https://github.com/obra/superpowers">Superpowers</a>by Jesse Vincent. The motion design skill includes material from <a href="https://github.com/LottieFiles/motion-design-skill">LottieFiles</a>.</p><details><summary>GLXV Studio · MIT</summary><pre lang="en">MIT License
+
+Copyright (c) 2026 GlxV and GLXV Studio contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details><details><summary>Superpowers · Jesse Vincent</summary><pre lang="en">MIT License
+
+Copyright (c) 2025 Jesse Vincent
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details><details><summary>Motion Design · LottieFiles</summary><pre lang="en">MIT License
+
+Copyright (c) 2025 LottieFiles
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details><details><summary>Barlow Condensed</summary><pre lang="en">Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details><details><summary>IBM Plex Mono</summary><pre lang="en">Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details></dialog><dialog aria-labelledby="install-title" id="install"><div class="row dlghead"><img alt="" class="cat" src="GLXV-Studio/brand/cat-purple.svg"/><h3 id="install-title">Install in Codex</h3><form method="dialog"><button aria-label="Close">Close ×</button></form></div><span aria-label="Package and catalog language" class="edition" role="group"><span>Edition</span><button aria-pressed="false" data-lang="pt-br">PT-BR</button><button aria-pressed="true" data-lang="en">EN</button></span><p>Choose one edition per profile. To switch editions, remove the existing GLXV plugins and marketplace first. Keep the source folder in place while it is in use.</p>
+<p>GitHub access is required to download the plugin package.</p><div class="links"><a href="https://github.com/GlxV/glxv-studio/archive/refs/heads/en.zip" id="zip">Download EN package ↓</a><a data-repo="" href="https://github.com/GlxV/glxv-studio/tree/en" rel="noopener noreferrer" target="_blank">Private GitHub ↗</a></div>
+<p>Extract the ZIP to a permanent folder with a short path. Open a terminal in that folder, alongside <b>.agents</b>. For a new installation, run the commands for the plugins you want.</p><code>codex plugin marketplace add .
+codex plugin add glxv-engineering@glxv-studio
+codex plugin add glxv-creative-studio@glxv-studio
+codex plugin list --marketplace glxv-studio</code>
+<p>Check the list and start a new Codex conversation. If GLXV Studio is already installed, see the update instructions in the package README.</p><div class="links"><button data-open="catalog">View catalog →</button></div></dialog><dialog aria-labelledby="catalog-title" id="catalog"><div class="row dlghead"><img alt="" class="cat" src="GLXV-Studio/brand/cat-purple.svg"/><h3 id="catalog-title">Skill catalog</h3><form method="dialog"><button aria-label="Close">Close ×</button></form></div><span aria-label="Package and catalog language" class="edition" role="group"><span>Edition</span><button aria-pressed="false" data-lang="pt-br">PT-BR</button><button aria-pressed="true" data-lang="en">EN</button></span><label for="query">Search by name, plugin or description</label><input id="query" placeholder="E.g. debugging, motion, Java" type="search"/><p id="count" role="status"></p><div id="entries"></div></dialog><script>document.addEventListener('play',e=>{if(e.target.closest('#provas'))document.querySelectorAll('#provas audio,#provas video').forEach(m=>{if(m!==e.target)m.pause()})},true)</script><script>
+const choices=document.querySelectorAll('.switch button'),meters=[...document.querySelectorAll('.meter')];
+choices.forEach((button,n)=>button.onclick=()=>{
+ choices.forEach(b=>b.setAttribute('aria-pressed',b===button));
+ const values=meters.map(m=>Number(m.dataset.values.split(',')[n]));
+ meters.forEach((m,i)=>{
+ m.querySelector('i').style.width=100*values[i]/Math.max(...values)+'%';
+ m.querySelector('b').textContent=n?values[i].toLocaleString('pt-BR'):values[i].toFixed(2).replace('.',',')+' s';
+ });
+});
+document.querySelectorAll('#qa button').forEach(b=>b.onclick=()=>{
+ const v=document.querySelector('#qa video');v.pause();v.currentTime=Number(b.dataset.at);v.focus();v.scrollIntoView({block:'nearest'})
+});
+</script><script>const catalogues={"pt-br": [["glxv-creative-studio", "audiovisual-qa", "Localize defeitos visuais e sonoros com timestamps, valide integridade e diferencie inspeção amostral de reprodução contínua."], ["glxv-creative-studio", "blender-procedural", "Crie, adapte, renderize ou inspecione cenas 3D no Blender por Python e CLI. Use para modelagem procedural, Geometry Nodes, materiais, câmera, rig, simulação, animação ou entrega de malha GLB/glTF. Para recodificar um vídeo pronto, use ferramentas de vídeo."], ["glxv-creative-studio", "creative-direction", "Defina linguagem visual, narrativa e direção de movimento para uma peça, storyboard, identidade ou sequência de cenas."], ["glxv-creative-studio", "ffmpeg-engineering", "Converta, repare ou empacote mídia com controle de qualidade, cor, timestamps e sincronismo usando FFmpeg e FFprobe."], ["glxv-creative-studio", "local-transcription", "Transcreva fala de arquivos de áudio e vídeo no próprio computador, com Faster Whisper offline e legendas SRT ou WebVTT. Use para áudio privado, pesos locais ou legendagem sem API. Edição de legendas já prontas, síntese e separação de locutores ficam fora deste fluxo."], ["glxv-creative-studio", "motion-design", "Escolha ritmo, peso, easing e coreografia quando uma transição ou sequência animada exigir direção de movimento."], ["glxv-creative-studio", "procedural-art", "Desenhe ilustrações originais por código com curvas, formas, pincéis ou camadas vetoriais e anime a construção real de um desenho. Use especialmente para arte sem geradores de imagem, SVG autoral ou animação acelerada por código. Um pedido de montagem de vídeo ou de edição fotográfica isolada não requer este fluxo."], ["glxv-engineering", "adversarial-review", "Procure regressões, falhas de concorrência, perdas de dados e falsos positivos em implementações ou testes com risco concreto."], ["glxv-engineering", "benchmark-methodology", "Planejar, executar ou interpretar benchmarks reproduzíveis, comparações A/B, regressões, percentis de latência, tempo por quadro e 1% lows. Use quando a pergunta for quanto mudou ou quão confiável é a medição. Para localizar a causa em um rastro use performance-profiling."], ["glxv-engineering", "brainstorming", "Defina o escopo de uma ideia, refatoração ampla ou mudança ambígua com decisões reais de produto, UX ou arquitetura. Pule correções locais já especificadas."], ["glxv-engineering", "context-handoff", "Transfira um trabalho inacabado entre sessões, agentes ou modelos com evidências e um ponto de retomada verificável."], ["glxv-engineering", "executing-plans", "Execute ou retome diretamente um plano existente com verificações por etapa, especialmente quando tarefas dependem entre si. Para criar o plano, use outra abordagem."], ["glxv-engineering", "fala-reta", "Fale de forma direta e natural em português ou inglês quando o usuário pedir franqueza, julgamento independente ou crítica sem enrolação."], ["glxv-engineering", "finishing-a-development-branch", "Avalie como integrar ou preservar uma branch ao concluir uma implementação. Se o usuário já escolheu a operação Git, siga essa decisão sem novo menu."], ["glxv-engineering", "java-agent-engineering", "Criar, revisar e validar agentes Java autorizados com Instrumentation, ASM e transformadores. Use para premain, retransformação, carregadores de classes, VerifyError, LinkageError ou custo de instrumentação. Para dependências comuns sem transformação use o diagnóstico de build Java."], ["glxv-engineering", "java-jvm-gradle", "Diagnosticar e implementar builds, empacotamento, compatibilidade entre JDKs, dependências ou concorrência em Java com Gradle ou Maven. Use para falhas de compilação, testes, execução e classpath. Edições triviais de texto em Java dispensam esta skill."], ["glxv-engineering", "mc-pilot", "Teste ou inspecione Minecraft com mct quando for preciso observar cliente, servidor, GUI, HUD ou ações de jogador em um ambiente real autorizado."], ["glxv-engineering", "minecraft-multiversion", "Investigue incompatibilidades entre versões, loaders, mods, mappings e bridges de cliente ou servidor Minecraft."], ["glxv-engineering", "performance-profiling", "Investigar com perfis e rastros a causa de lentidão, engasgos, latência, contenção, uso de CPU/GPU, memória ou I/O em Java e programas nativos. Use para localizar gargalos. Para desenhar uma comparação estatística entre versões use benchmark-methodology."], ["glxv-engineering", "persistent-engineering", "Conduza trabalhos longos, retomáveis ou em Persistent Mode com critérios mensuráveis, reavaliação e encerramento."], ["glxv-engineering", "real-runtime-validation", "Verifique comportamento real de aplicativos, jogos, interfaces ou artefatos quando uma alegação depender da execução no ambiente de uso."], ["glxv-engineering", "reasoning-budget", "Ajuste o uso de contexto em logs extensos, sessões caras ou decisões sobre esforço de raciocínio e delegação."], ["glxv-engineering", "receiving-code-review", "Avalie sugestões de revisão já recebidas antes de aplicá-las, principalmente quando são ambíguas, discordantes ou afetam compatibilidade. Pule comentários mecânicos inequívocos."], ["glxv-engineering", "requesting-code-review", "Prepare uma revisão de mudanças relevantes antes de integrar, após uma correção sensível ou ao pedir uma segunda leitura do diff. Dispense em alterações mecânicas de baixo risco."], ["glxv-engineering", "skill-router", "Escolha o fluxo mínimo quando especialidades se sobrepõem, há dependências ou riscos diferentes. Dispense a triagem para ajustes óbvios."], ["glxv-engineering", "subagent-driven-development", "Coordene tarefas separáveis de um plano ou investigações independentes em paralelo quando a delegação estiver autorizada, disponível e trouxer ganho concreto. Dispense em trabalho pequeno ou acoplado."], ["glxv-engineering", "systematic-debugging", "Investigue falhas sem causa demonstrada, regressões, encerramentos inesperados, falhas de compilação ou testes intermitentes. Dispense a investigação extensa quando causa e correção já forem evidentes."], ["glxv-engineering", "test-driven-development", "Use TDD para implementar comportamento testável, proteger lógica central e corrigir regressões. Adapte a abordagem quando a prova útil depender de integração, imagem ou execução real."], ["glxv-engineering", "unreal-engine-modding", "Diagnostique mods locais autorizados de UE4 ou UE5, UE4SS, Lua, Blueprints, assets e saves."], ["glxv-engineering", "using-git-worktrees", "Crie ou reutilize um worktree Git para isolar branches, preservar alterações locais ou testar em paralelo quando o isolamento for pedido ou útil. Dispense em edições pequenas sem conflito."], ["glxv-engineering", "verification-before-completion", "Confira a evidência antes de afirmar que algo foi corrigido, passou nos testes, está pronto para integração ou foi entregue. Use a menor verificação que sustente a alegação."], ["glxv-engineering", "windows-native-engineering", "Diagnostique crashes, ABI, DLLs, concorrência e empacotamento em Win32, C++, Rust ou Tauri no Windows."], ["glxv-engineering", "writing-plans", "Transforme requisitos já entendidos em um plano executável quando há dependências, risco, várias entregas ou pedido explícito de planejamento. Dispense em edições simples."]], "en": [["glxv-creative-studio", "audiovisual-qa", "Pinpoint visual and audio defects with timestamps, verify integrity and distinguish spot checks from continuous playback."], ["glxv-creative-studio", "blender-procedural", "Create, adapt, render or inspect 3D scenes in Blender using Python and the CLI. Use for procedural modeling, Geometry Nodes, materials, cameras, rigging, simulation, animation or GLB/glTF mesh delivery. Use video tools to re-encode a finished video."], ["glxv-creative-studio", "creative-direction", "Define the visual language, narrative and motion direction for a piece, storyboard, identity or sequence of scenes."], ["glxv-creative-studio", "ffmpeg-engineering", "Convert, repair or package media with FFmpeg and FFprobe while controlling quality, color, timestamps and synchronization."], ["glxv-creative-studio", "local-transcription", "Transcribe speech from audio and video files locally with offline Faster Whisper and SRT or WebVTT subtitles. Use for private audio, local weights or subtitling without an API. Editing existing subtitles, speech synthesis and speaker diarization fall outside this workflow."], ["glxv-creative-studio", "motion-design", "Choose timing, weight, easing, and choreography when a transition or animated sequence needs motion direction."], ["glxv-creative-studio", "procedural-art", "Draw original illustrations in code with curves, shapes, brushes or vector layers and animate the actual drawing process. Use especially for art without image generators, original SVG artwork or programmatic time-lapse. Video assembly or photo editing alone does not require this workflow."], ["glxv-engineering", "adversarial-review", "Look for regressions, concurrency issues, data loss, and false positives in implementations or tests with concrete risks."], ["glxv-engineering", "benchmark-methodology", "Design, run, or interpret reproducible benchmarks, A/B comparisons, regressions, latency percentiles, frame times, and 1% lows. Use to determine the magnitude of a change or the reliability of a measurement. Use performance-profiling to locate the cause in a trace."], ["glxv-engineering", "brainstorming", "Scope an idea, broad refactor, or ambiguous change that involves real product, UX, or architecture decisions. Skip local fixes that are already specified."], ["glxv-engineering", "context-handoff", "Transfer unfinished work between sessions, agents, or models with evidence and a verifiable point from which to resume."], ["glxv-engineering", "executing-plans", "Execute or resume an existing plan directly with step-by-step checks, especially when tasks depend on one another. Use a different approach to create a plan."], ["glxv-engineering", "fala-reta", "Speak directly and naturally in Portuguese or English when the user asks for candor, independent judgment, or a no-nonsense critique."], ["glxv-engineering", "finishing-a-development-branch", "Assess how to integrate or preserve a branch when completing an implementation. If the user already selected the Git operation, follow that decision without presenting another menu."], ["glxv-engineering", "java-agent-engineering", "Build, review, and validate authorized Java agents with Instrumentation, ASM, and transformers. Use for premain, retransformation, class loaders, VerifyError, LinkageError, or instrumentation overhead. For ordinary dependency issues without transformation, use Java build diagnostics."], ["glxv-engineering", "java-jvm-gradle", "Implement and troubleshoot Java builds, packaging, JDK compatibility, dependencies, or concurrency with Gradle or Maven. Use for compilation, test, runtime, and classpath failures. Skip this skill for trivial text edits in Java."], ["glxv-engineering", "mc-pilot", "Use mct to test or inspect Minecraft when you need to observe the client, server, GUI, HUD, or player actions in an authorized live environment."], ["glxv-engineering", "minecraft-multiversion", "Investigate incompatibilities across Minecraft versions, mappings, mods, client or server bridges and loaders."], ["glxv-engineering", "performance-profiling", "Use profiles and traces to investigate slowdowns, stutter, latency, contention, CPU/GPU usage, memory, or I/O in Java and native programs. Use to locate bottlenecks. For statistical comparisons between versions, use benchmark-methodology."], ["glxv-engineering", "persistent-engineering", "Manage long-running, resumable, or Persistent Mode work with measurable criteria, reassessment, and clear stopping conditions."], ["glxv-engineering", "real-runtime-validation", "Verify the actual behavior of apps, games, interfaces, or artifacts when a claim depends on execution in the intended environment."], ["glxv-engineering", "reasoning-budget", "Manage context in long logs or expensive sessions and advise on reasoning effort and delegation."], ["glxv-engineering", "receiving-code-review", "Evaluate review suggestions already received before applying them, especially when ambiguous, conflicting, or affecting compatibility. Skip unambiguous mechanical comments."], ["glxv-engineering", "requesting-code-review", "Prepare a review of significant changes before integration, after a sensitive fix, or when requesting a second look at a diff. Skip low-risk mechanical changes."], ["glxv-engineering", "skill-router", "Choose a small workflow when specialties overlap, work has dependencies or risks differ. Skip triage for obvious edits."], ["glxv-engineering", "subagent-driven-development", "Coordinate separable tasks in a plan or parallel independent investigations when delegation is authorized, available, and offers concrete benefits. Skip small or tightly coupled work."], ["glxv-engineering", "systematic-debugging", "Investigate failures with no demonstrated cause, regressions, crashes, broken builds, or flaky tests. Skip extended investigation when both cause and fix are already clear."], ["glxv-engineering", "test-driven-development", "Use TDD to implement testable behavior, protect core logic, and fix regressions. Adapt the approach when meaningful evidence depends on integration, images, or actual execution."], ["glxv-engineering", "unreal-engine-modding", "Diagnose authorized local UE4 or UE5 mods involving UE4SS, Lua, Blueprints, assets or saves."], ["glxv-engineering", "using-git-worktrees", "Create or reuse a Git worktree to isolate branches, preserve local changes, or test in parallel when isolation is requested or useful. Skip small edits without conflicts."], ["glxv-engineering", "verification-before-completion", "Check the evidence before claiming something was fixed, passed tests, is ready for integration, or was delivered. Use the smallest check that supports the claim."], ["glxv-engineering", "windows-native-engineering", "Diagnose crashes, ABI, DLL resolution, concurrency and packaging in Win32, C++, Rust or Tauri."], ["glxv-engineering", "writing-plans", "Turn understood requirements into an actionable plan when there are dependencies, risks, multiple deliverables, or an explicit planning request. Skip simple edits."]]};
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+let edition='en';
+function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function entries(){
+ const root=q('#entries'),needle=q('#query').value.trim().toLowerCase();
+ root.replaceChildren();let count=0,prev;
+ for(const [plugin,id,desc] of catalogues[edition]){
+  if(![plugin,id,desc].join(' ').toLowerCase().includes(needle))continue;
+  if(plugin!==prev)root.append(node('h3',plugin==='glxv-engineering'?'Engineering':'Creative Studio'));
+  prev=plugin;count++;
+  const d=document.createElement('details'),p=node('p',desc);p.lang=edition;
+  d.append(node('summary',id),p,node('code','$'+plugin+':'+id));root.append(d);
+ }
+ q('#count').textContent=count?count+' of 33 skills':'No results. Try another term.';
+}
+q('#query').oninput=entries;
+all('[data-lang]').forEach(b=>b.onclick=()=>{
+ edition=b.dataset.lang;
+ all('[data-lang]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.lang===edition)));
+ all('[data-repo]').forEach(a=>a.href='https://github.com/GlxV/glxv-studio/tree/'+edition);
+ q('#zip').href='https://github.com/GlxV/glxv-studio/archive/refs/heads/'+edition+'.zip';q('#zip').textContent='Download package '+edition.toUpperCase()+' ↓';
+ entries()
+});
+all('[data-open]').forEach(b=>b.onclick=()=>{
+ const current=b.closest('dialog');if(current)current.close();
+ const dlg=document.getElementById(b.dataset.open);
+ if(dlg.id==='catalog'){q('#query').value='';entries()}
+ dlg.showModal();dlg.scrollTop=0;
+});
+all('#voz audio').forEach(audio=>{
+ const box=audio.nextElementSibling;if(!box?.classList.contains('subtitles'))return;
+ const cues=box.querySelectorAll('span');let frame;
+ function sync(){
+  const t=audio.currentTime;box.classList.toggle('active',!audio.ended && (t>0 || !audio.paused));
+  for(const c of cues){const hide=audio.ended||(!t&&audio.paused)||t<+c.dataset.start||t>=+c.dataset.end;if(c.hidden!==hide)c.hidden=hide}
+ }
+ function follow(){sync();if(!audio.paused&&!audio.ended)frame=requestAnimationFrame(follow)}
+ audio.addEventListener('play',()=>{cancelAnimationFrame(frame);follow()});
+ for(const event of ['timeupdate','seeking','seeked','pause','ended'])audio.addEventListener(event,sync)
+});
+
+</script><script>for(const link of document.querySelectorAll('[data-site]')){
+ link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  try{localStorage.setItem('glxv-studio.language.v1',link.dataset.site)}catch{}
+  if(!link.hasAttribute('aria-current'))location.assign(link.href+location.hash)
+ })
+}</script></body></html>

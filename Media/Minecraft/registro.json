@@ -1,0 +1,20 @@
+{
+  "finalized": true,
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "captured": 589,
+  "encoded": 596,
+  "duplicate": 7,
+  "dropped": 0,
+  "elapsedSeconds": 9.9285514,
+  "capturedFps": 59.32386067921248,
+  "audio": false,
+  "captureBackend": "minecraft-final-framebuffer-pbo",
+  "upscaled": false,
+  "server": [
+    "[20:32:31] [Server thread/INFO]: StudioQA has the following entity data: [{Slot: 0b, id: \"minecraft:emerald\", Count: 3b}, {Slot: 1b, id: \"minecraft:diamond\", Count: 3b}]",
+    "[20:32:31] [Server thread/INFO]: 0, -59, 3 has the following block data: []"
+  ],
+  "sha256": "c7bca08452430bd11a68000d53e46be7c7aab618484298c35a156fbb5f178d6a"
+}

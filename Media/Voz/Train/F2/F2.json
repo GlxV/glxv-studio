@@ -1,0 +1,44 @@
+{
+  "source": "F2.wav",
+  "source_sha256": "11f05cb352300734c76394f47f3c7dc1e22b76c0f4971f6a9704eec686edc5c5",
+  "audio_track": 0,
+  "audio_ms": 7674,
+  "offset_ms": 0,
+  "language_requested": "en",
+  "language": "en",
+  "language_probability": null,
+  "model_dir_name": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "model_sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+  "device": "cpu",
+  "compute_type": "int8_float32",
+  "cpu_threads": 4,
+  "beam_size": 5,
+  "vad": true,
+  "local_files_only": true,
+  "hf_hub_offline": true,
+  "python": "3.13.14",
+  "packages": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.8.3",
+    "av": "19.0.2",
+    "onnxruntime": "1.27.0",
+    "numpy": "2.5.4"
+  },
+  "sha256": {
+    "txt": "6010b062e7d272f00c21e2b6d3353f31bf12f105e9410d1e1ed560cd173b5b3d",
+    "srt": "3e9a2f8e27d03070a331b52f8b712df08ca0260165664e701fd62acf6c041c99",
+    "vtt": "7ea267f3dfeefa6059b37d5a0ba77ad4426d990822bc06cb48484052ab48ef68"
+  },
+  "cues": [
+    {
+      "start_ms": 0,
+      "end_ms": 3100,
+      "text": "I almost missed the last train, and you know the strangest part?"
+    },
+    {
+      "start_ms": 3540,
+      "end_ms": 6560,
+      "text": "If I'd arrived two minutes earlier, I'd never have met Julia."
+    }
+  ]
+}

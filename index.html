@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLXV Studio</title>
+<link rel="icon" href="GLXV-Studio/brand/favicon.ico">
+<style>@font-face{font-family:Title;src:url(GLXV-Studio/brand/title.woff2)}body{margin:0;min-height:100svh;display:grid;place-content:center;text-align:center;background:#101015;color:#fbf8ef;font:18px system-ui}h1{font:54px Title,sans-serif;margin:12px}img{width:72px}a{color:#c3a5ff;padding:10px}small{display:block;margin:24px auto;max-width:48ch;padding:0 22px;color:#d0ccd9;font-size:13px}</style></head>
+<body><main><img src="GLXV-Studio/brand/cat-white.svg" alt=""><h1>GLXV STUDIO</h1>
+<a href="GLXV%20Studio.html" lang="pt-BR" data-choice="pt-br">Português</a><a href="GLXV%20Studio.en.html" data-choice="en">English</a>
+<small lang="pt-BR">A seleção automática usa o país estimado pelo country.is.</small>
+<small>Automatic language selection uses a country estimate from country.is.</small>
+</main><script>
+const key='glxv-studio.language.v1',cache=key+'.auto';
+const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const valid=l=>l==='pt-br'||l==='en';
+const controller=new AbortController();
+let manual=false;
+for(const a of document.querySelectorAll('[data-choice]'))a.onclick=()=>{manual=true;controller.abort();write(key,a.dataset.choice)};
+async function language(){
+ const chosen=read(key);
+ if(valid(chosen))return chosen;
+ const fallback=/^pt(-|$)/i.test(navigator.language)?'pt-br':'en';
+ if(!['http:','https:'].includes(location.protocol))return fallback;
+ const [saved,expiry]=(read(cache)||'').split(':');
+ if(valid(saved)&&Number(expiry)>Date.now())return saved;
+ const timer=setTimeout(()=>controller.abort(),1800);
+ try{
+  const r=await fetch('https://api.country.is/',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+  if(!r.ok)return fallback;
+  const country=(await r.json()).country;
+  if(typeof country!=='string'||!/^[A-Z]{2}$/.test(country)||['XX','ZZ'].includes(country))return fallback;
+  const lang=['AO','BR','CV','GQ','GW','MO','MZ','PT','ST','TL'].includes(country)?'pt-br':'en';
+  write(cache,lang+':'+(Date.now()+86400000));
+  return lang;
+ }catch{return fallback}finally{clearTimeout(timer)}
+}
+language().then(l=>{
+ if(manual)return;
+ const url=new URL(document.querySelector('[data-choice="'+l+'"]').href);
+ url.search=location.search;url.hash=location.hash;location.replace(url)
+})
+</script></body></html>
