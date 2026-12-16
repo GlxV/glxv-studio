@@ -11,6 +11,10 @@ Confira término, código de saída, contagens, omissões e artefatos. Para uma 
 
 Se a prova falhar ou faltar, investigue o que for possível e restrinja o relato ao resultado observado. Por exemplo, “O pacote compilou. A inicialização na GPU alvo ainda não foi testada.”
 
-Separe suporte individual de interoperabilidade. Estabeleça uma linha de base por ambiente. Só teste a combinação cruzada quando fizer parte do contrato e registre os dois lados. Dois testes isolados aprovados deixam a interação em aberto.
+Escolha só os controles que podem mudar a conclusão. Ao propor a próxima prova, explicite a comparação e o resultado observável, mesmo em respostas curtas.
+
+- Para cada ambiente declarado, valide separadamente a versão final sob carga real e registre a linha de base. Para atribuir um efeito, alterne apenas o fator investigado (recurso desligado e ligado ou versão de referência e candidata), repetindo a mesma carga e janela em condições equivalentes.
+- Se desempenho estiver em questão, meça no alvo e reporte variação entre repetições. Para renderização, registre FPS médio, 1% low e a série de frametimes. Para serviços, escolha métricas da carga, como vazão, latência de cauda e erros.
+- Suporte individual não comprova interoperabilidade. Só se o contrato exigir operação conjunta, provoque eventos reais entre versões identificadas e confira efeito e sincronização nas duas pontas. Inverta os papéis relevantes, como anfitrião e participante, quando ambos os sentidos forem suportados.
 
 Para relatórios ambíguos, consulte [evidências, filtros e falsas aprovações](references/evidencias.md).
