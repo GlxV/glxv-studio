@@ -18,6 +18,8 @@ Remova `--smoke-only` para medir a carga sintética e coletar perfis. Os resulta
 
 ## Aurora
 
+O exemplo Aurora usa Remotion 4.0.551 e HyperFrames Producer 0.10.79. As versões dos pacotes npm são independentes das versões dos plugins opcionais do Codex.
+
 [Remotion](../examples/motion/remotion/) usa uma composição React. [HyperFrames](../examples/motion/hyperframes/) usa um evento de busca no navegador. Cada adaptador renderiza a mesma [cena procedural](../examples/motion/common/scene.mjs) em sua própria linha do tempo. O FFmpeg codifica os quadros com uma [trilha original sintetizada](../examples/motion/common/sound.mjs).
 
 Os arquivos de dependências foram testados com Node 26.4, npm 12, Windows x64, Chrome Headless Shell 158 com WebGL 2 e FFmpeg 8.1. O exemplo Remotion fixa o esbuild para Windows x64. Revise as dependências antes de usar outro sistema. Aponte `GLXV_CHROME` para o executável do Chrome Headless Shell. Preserve a pasta common junto dos projetos e o arquivo examples/locale.txt. Execute cada bloco separadamente a partir da raiz.
