@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import html
 import json
+import math
 from pathlib import Path
 import re
 
@@ -69,6 +70,8 @@ def check(media, folder, reference):
         errors = []
         for i, (cue, ref) in enumerate(zip(cues, expected), 1):
             require(cue["text"] == ref["text"], (f"Texto diferente do roteiro no bloco {i}." if _PT else f"Script text differs at cue {i}."))
+            require(all(math.isfinite(ref[k]) for k in ('start', 'end')) and
+                    0 <= ref['start'] < ref['end'], 'Invalid reference interval')
             errors.append({k + "_ms": round(cue[k + "_ms"] - 1000 * ref[k], 3) for k in ("start", "end")})
         result.update(exact_reference=True, words=sum(len(c["text"].split()) for c in cues),
                       delta_caption_minus_clip=errors,

@@ -1,5 +1,7 @@
 """Duas correntes | Draw two ornamental carp from centerlines, washes and ink."""
 import argparse
+import os
+import tempfile
 from functools import lru_cache
 from math import cos, sin, pi
 from pathlib import Path
@@ -442,6 +444,14 @@ def draw(seed):
     return b
 
 
+def publish(staged, target):
+    """Publish only closed files. Never replace another render's output."""
+    if os.name == "nt":
+        os.rename(staged, target)
+    else:
+        os.link(staged, target)
+
+
 def main():
     p = argparse.ArgumentParser(description=("Duas Correntes | Desenhe duas carpas ornamentais com linhas, aguadas e tinta." if _PT else __doc__))
     p.add_argument("--out",type=Path,required=True)
@@ -460,16 +470,21 @@ def main():
     a.out.mkdir(exist_ok=True,parents=True)
     base = a.out.resolve()/"Duas-correntes"
     for ext in ([".svg",".png"] if a.still_only else [".svg",".png",".mp4"]):
-        if base.with_suffix(ext).exists():
+        if os.path.lexists(base.with_suffix(ext)):
             raise FileExistsError("Use a new folder for Duas-correntes")
     b = draw(a.seed)
-    b.svg(base.with_suffix(".svg"))
-    if not paper(b.still(a.width),a.seed).save(str(base.with_suffix(".png"))):
-        raise OSError("PNG write failed")
-    print("MARKS",sum(len(layer.marks) for layer in b.layers))
-    if not a.still_only:
-        n = b.movie(base.with_suffix(".mp4"),a.video_width,a.fps,encoder)
-        print("REPLAY_OK",n,"frames",n/a.fps,"seconds")
+    with tempfile.TemporaryDirectory(dir=base.parent) as tmp:
+        stage = Path(tmp) / base.name
+        b.svg(stage.with_suffix(".svg"))
+        if not paper(b.still(a.width),a.seed).save(str(stage.with_suffix(".png"))):
+            raise OSError("PNG write failed")
+        for ext in (".svg", ".png"):
+            publish(stage.with_suffix(ext), base.with_suffix(ext))
+        print("MARKS",sum(len(layer.marks) for layer in b.layers))
+        if not a.still_only:
+            n = b.movie(stage.with_suffix(".mp4"),a.video_width,a.fps,encoder)
+            publish(stage.with_suffix(".mp4"), base.with_suffix(".mp4"))
+            print("REPLAY_OK",n,"frames",n/a.fps,"seconds")
 
 
 if __name__ == "__main__":

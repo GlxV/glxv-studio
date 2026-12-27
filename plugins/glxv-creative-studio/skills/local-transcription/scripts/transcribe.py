@@ -69,6 +69,22 @@ def reject_resource(*_args):
 
 
 def decode(source, track):
+    import av
+    previous = av.logging.get_level()
+    try:
+        av.logging.set_level(av.logging.WARNING)
+        with av.logging.Capture() as records:
+            result = _decode(source, track)
+        if any(level <= av.logging.ERROR or message.lower().startswith(
+                ('packet corrupt', 'filesize and duration do not match'))
+                for level, _, message in records):
+            raise ValueError("Decodificação incompleta." if _PT else "Audio decode incomplete.")
+        return result
+    finally:
+        av.logging.set_level(previous)
+
+
+def _decode(source, track):
     """Decode only the selected stream. Pass samples, not a path, to Whisper."""
     import av
     import numpy as np
@@ -143,6 +159,8 @@ def captions(segments, duration, offset):
     last = 0
     for segment in segments:
         for start, end, text in split_segment(segment):
+            if start > duration / 1000 + 0.0005 or end < 0 or end < start:
+                raise ValueError("Intervalo fora do áudio." if _PT else "Segment outside audio timeline.")
             left = max(last, int(round(start * 1000)))
             right = min(duration, int(round(end * 1000)))
             if right <= left:
@@ -200,6 +218,11 @@ def run(args):
         if path.exists() or path.is_symlink():
             raise FileExistsError((f"Destino ocupado: {path}. Use outra pasta." if _PT else f"Destination in use: {path}. Choose another folder."))
     model_path = model_dir(args.model_dir)
+    inputs = [source, model_path / "model.bin", model_path / "config.json",
+              model_path / "tokenizer.json"]
+    inputs.extend(model_path / name for name in ("vocabulary.txt", "vocabulary.json")
+                  if (model_path / name).is_file())
+    before = [sha256(item) for item in inputs]
     audio, offset = decode(source, args.audio_track)
     from importlib.metadata import version
     from faster_whisper import WhisperModel
@@ -223,10 +246,10 @@ def run(args):
         "vtt": render(cues, True),
     }
     report = {
-        "source": source.name, "source_sha256": sha256(source), "audio_track": args.audio_track,
+        "source": source.name, "source_sha256": before[0], "audio_track": args.audio_track,
         "audio_ms": duration, "offset_ms": offset, "language_requested": args.language,
         "language": info.language, "language_probability": None if language else float(info.language_probability),
-        "model_dir_name": model_path.name, "model_sha256": sha256(model_path / "model.bin"),
+        "model_dir_name": model_path.name, "model_sha256": before[1],
         "device": "cpu", "compute_type": model.model.compute_type, "cpu_threads": 4,
         "beam_size": 5, "vad": True, "local_files_only": True, "hf_hub_offline": True,
         "python": sys.version.split()[0],
@@ -235,6 +258,8 @@ def run(args):
         "cues": cues,
     }
     outputs["json"] = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    if before != [sha256(item) for item in inputs]:
+        raise ValueError("Entrada alterada." if _PT else "Input changed during transcription.")
     save(paths, outputs)
     print((f"{info.language} | {duration} ms | {len(cues)} blocos | {paths['json']}" if _PT else f"{info.language} | {duration} ms | {len(cues)} cues | {paths['json']}"))
 

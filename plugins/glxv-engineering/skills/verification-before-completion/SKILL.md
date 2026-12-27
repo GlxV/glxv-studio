@@ -5,6 +5,8 @@ description: Check the evidence before claiming something was fixed, passed test
 
 # What the evidence supports
 
+When only compilation passed, report “Build passed. The in-game fix is unverified.” To confirm a fix, reproduce the original failure on the old build and run the same scenario on the new build in the target runtime. A skipped test supplies no evidence.
+
 Link each promise to the observation that proves it. Verify the correct version and environment. Run the relevant check on the final state. Reuse only traceable evidence that remains valid for the same files, dependencies, inputs, and conditions.
 
 Check completion, exit code, counts, omissions, and artifacts. For a fix, repeat the original scenario. For delegated work, inspect the diff and validate the integrated result. When the promise involves a UI, runtime behavior, or performance, observe the corresponding system.

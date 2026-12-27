@@ -17,7 +17,10 @@ def inspect(path, expected):
             raw = entry.read(1_048_577)
         if len(raw) > 1_048_576:
             raise ValueError("oversized manifest")
-        main = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n\n", 1)[0]
+        normalized = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        main, separator, _ = normalized.partition(b"\n\n")
+        if main and not separator and not main.endswith(b"\n"):
+            raise ValueError("Unterminated main manifest attribute")
         fields = {}
         for line in main.replace(b"\n ", b"").decode("utf-8").splitlines():
             name, sep, value = line.partition(": ")

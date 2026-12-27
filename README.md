@@ -42,7 +42,7 @@ Two independent adapters rendered the same seven-second composition at 1920 × 1
 
 ## Installation
 
-With repository access and a Codex CLI supporting `codex plugin --help`, download [English](https://github.com/GlxV/glxv-studio/releases/download/v1.1.0/glxv-studio-1.1.0-en.zip) or [Brazilian Portuguese](https://github.com/GlxV/glxv-studio/releases/download/v1.1.0/glxv-studio-1.1.0-pt-br.zip). Extract one archive into a short, permanent folder. Run these commands there, next to `.agents/`. Keep only the **plugin add** lines you want.
+With repository access and a Codex CLI supporting `codex plugin --help`, download [English](https://github.com/GlxV/glxv-studio/releases/download/v1.1.1/glxv-studio-1.1.1-en.zip) or [Brazilian Portuguese](https://github.com/GlxV/glxv-studio/releases/download/v1.1.1/glxv-studio-1.1.1-pt-br.zip). Extract one archive into a short, permanent folder. Run these commands there, next to `.agents/`. Keep only the **plugin add** lines you want.
 
 ```sh
 codex plugin marketplace add .

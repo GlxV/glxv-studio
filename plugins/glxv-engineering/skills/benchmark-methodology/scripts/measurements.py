@@ -61,7 +61,7 @@ def summarize(stream, frames=None):
                 raise ValueError(f"warmup after measurements in {name}")
             skipped += 1
         else:
-            values.append(elapsed / size)
+            values.append(positive(elapsed / size))
     if not runs or not all(runs.values()):
         raise ValueError("need measured samples in every run")
     if frames:

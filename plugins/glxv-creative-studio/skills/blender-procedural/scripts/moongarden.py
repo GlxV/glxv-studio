@@ -1,5 +1,7 @@
 """Original moon garden study. Run only in a disposable background Blender session."""
 import argparse
+import os
+import tempfile
 import math
 import random
 import sys
@@ -32,7 +34,7 @@ out = args.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
 base = out / "Tsukimi"
 for ext in (["png"] if args.preview else ["png", "blend", "glb"]):
-    if base.with_suffix("." + ext).exists():
+    if os.path.lexists(base.with_suffix("." + ext)):
         raise FileExistsError("Choose another directory for Tsukimi")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -535,25 +537,37 @@ tree.links.new(layers.outputs['Image'],glow.inputs['Image'])
 tree.links.new(glow.outputs['Image'],composite.inputs['Image'])
 layers.location.x,composite.location.x = -340,340
 
-if not args.preview:
-    for ob in sc.objects:
-        ob.select_set(ob in objects)
-    bpy.context.view_layer.objects.active = objects[0]
-    result = bpy.ops.export_scene.gltf(filepath=str(base.with_suffix('.glb')),export_format='GLB',
-        export_apply=True,export_animations=False,export_cameras=False,export_lights=False,
-        use_selection=True,export_materials='EXPORT')
-    if result != {'FINISHED'}:
-        raise RuntimeError(result)
-    for ob in objects:
-        ob.select_set(False)
-    for screen in bpy.data.screens:
-        for area in screen.areas:
-            if area.type == 'VIEW_3D':
-                area.spaces.active.region_3d.view_perspective = 'CAMERA'
-                area.spaces.active.shading.color_type = 'MATERIAL'
-                area.spaces.active.overlay.show_overlays = False
-    bpy.ops.wm.save_as_mainfile(filepath=str(base.with_suffix('.blend')),compress=True)
-sc.render.filepath=str(base.with_suffix('.png'))
-if bpy.ops.render.render(write_still=True) != {'FINISHED'}:
-    raise RuntimeError("Render failed")
+def publish(staged, target):
+    """Publish only closed files. Never replace another render's output."""
+    if os.name == "nt":
+        os.rename(staged, target)
+    else:
+        os.link(staged, target)
+
+
+with tempfile.TemporaryDirectory(dir=out) as tmp:
+    stage = Path(tmp) / base.name
+    if not args.preview:
+        for ob in sc.objects:
+            ob.select_set(ob in objects)
+        bpy.context.view_layer.objects.active = objects[0]
+        result = bpy.ops.export_scene.gltf(filepath=str(stage.with_suffix('.glb')),export_format='GLB',
+            export_apply=True,export_animations=False,export_cameras=False,export_lights=False,
+            use_selection=True,export_materials='EXPORT')
+        if result != {'FINISHED'}:
+            raise RuntimeError(result)
+        for ob in objects:
+            ob.select_set(False)
+        for screen in bpy.data.screens:
+            for area in screen.areas:
+                if area.type == 'VIEW_3D':
+                    area.spaces.active.region_3d.view_perspective = 'CAMERA'
+                    area.spaces.active.shading.color_type = 'MATERIAL'
+                    area.spaces.active.overlay.show_overlays = False
+        bpy.ops.wm.save_as_mainfile(filepath=str(stage.with_suffix('.blend')),compress=True)
+    sc.render.filepath=str(stage.with_suffix('.png'))
+    if bpy.ops.render.render(write_still=True) != {'FINISHED'}:
+        raise RuntimeError("Render failed")
+    for ext in ([".png"] if args.preview else [".glb", ".blend", ".png"]):
+        publish(stage.with_suffix(ext), base.with_suffix(ext))
 print("OK", base, args.width, args.samples)

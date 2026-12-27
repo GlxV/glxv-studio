@@ -1,5 +1,7 @@
 # Skill catalog
 
+Version 1.1.1 · 33 skills.
+
 ## GLXV Engineering
 
 | Workflow | Skills |

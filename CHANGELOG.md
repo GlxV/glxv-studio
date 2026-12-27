@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1](https://github.com/GlxV/glxv-studio/releases/tag/v1.1.1)
+
+- Improved truncated media detection, caption integrity and replay timing reports. Protected concurrent renders and retained frames. Clarified procedural art constraints.
+- Hardened checkpoint and workspace handling, Java manifest checks and benchmark calculations. Clarified runtime evidence, client selection and private inputs.
+- Added media and isolation regressions. Validation now detects obsolete cached files and ignores worktree metadata.
+
 ## [1.1.0](https://github.com/GlxV/glxv-studio/releases/tag/v1.1.0)
 
 - Choose English or Brazilian Portuguese for the same two plugins and 33 skills. The user's language guides the reply.

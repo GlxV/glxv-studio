@@ -124,6 +124,9 @@ def main():
     package.add_argument("base")
     package.add_argument("head")
     args = parser.parse_args()
+    # Inspect the supplied entries before resolve() follows links or junctions.
+    require_regular(args.scratch, directory=True)
+    require_regular(args.plan)
     root = args.scratch.resolve(strict=True)
     plan = args.plan.resolve(strict=True)
     require_regular(root, directory=True)
