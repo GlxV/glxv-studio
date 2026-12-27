@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "scripts": { "render": "node render.mjs" },
-  "dependencies": { "@hyperframes/producer": "0.10.43" }
+  "dependencies": { "@hyperframes/producer": "0.10.79" }
 }

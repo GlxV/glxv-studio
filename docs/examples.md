@@ -18,6 +18,8 @@ Remove `--smoke-only` for the synthetic benchmark and profiling stages. Results 
 
 ## Aurora
 
+The Aurora example pins Remotion 4.0.551 and HyperFrames Producer 0.10.79. Their npm versions are independent of the optional Codex plugins.
+
 [Remotion](../examples/motion/remotion/) uses a React composition. [HyperFrames](../examples/motion/hyperframes/) uses a browser seek event. Each adapter renders the same [procedural scene](../examples/motion/common/scene.mjs) on its own timeline. FFmpeg encodes the frames with an [original synthesized soundtrack](../examples/motion/common/sound.mjs).
 
 The example locks were exercised with Node 26.4, npm 12, Windows x64, Chrome Headless Shell 158 with WebGL 2, and FFmpeg 8.1. The Remotion example explicitly pins the Windows x64 esbuild package. For other systems, review the platform dependencies before attempting to run it. Set `GLXV_CHROME` to an existing Chrome Headless Shell executable. Keep the common directory next to the two projects and retain examples/locale.txt. Run either block independently from the repository root.
