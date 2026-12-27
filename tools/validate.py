@@ -53,6 +53,8 @@ def files(root):
             p = folder / name
             check(not p.is_symlink() and not (hasattr(p, "is_junction") and p.is_junction()), p)
         for name in sorted(names):
+            if folder == root and name == ".git":
+                continue
             if name not in {".DS_Store", "Thumbs.db"} and not name.endswith(".pyc"):
                 yield folder / name
 
@@ -177,6 +179,10 @@ def inspect(root, selected=None, installed=None, locale=None):
         if selected and key != selected:
             continue
         if installed:
+            cache = installed / key / version
+            expected = {p.relative_to(plugin) for p in files(plugin)}
+            actual = {p.relative_to(cache) for p in files(cache)}
+            check(actual == expected, f"cache drift {key}: {sorted(actual ^ expected)[:10]}")
             for path in files(plugin):
                 dest = installed / key / version / path.relative_to(plugin)
                 check(digest(dest) == digest(path), f"cache drift {dest}")

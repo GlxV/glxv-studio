@@ -42,7 +42,7 @@ Dois adaptadores renderizaram sete segundos em 1920 × 1080 a 30 fps. Os 210 qua
 
 ## Instalação
 
-Com acesso ao repositório e uma CLI do Codex com `codex plugin --help`, baixe a versão em [português brasileiro](https://github.com/GlxV/glxv-studio/releases/download/v1.1.0/glxv-studio-1.1.0-pt-br.zip) ou [inglês](https://github.com/GlxV/glxv-studio/releases/download/v1.1.0/glxv-studio-1.1.0-en.zip). Extraia um ZIP em uma pasta permanente de caminho curto. Execute os comandos nela, ao lado de `.agents/`. Use apenas as linhas **plugin add** dos plugins desejados.
+Com acesso ao repositório e uma CLI do Codex com `codex plugin --help`, baixe a versão em [português brasileiro](https://github.com/GlxV/glxv-studio/releases/download/v1.1.1/glxv-studio-1.1.1-pt-br.zip) ou [inglês](https://github.com/GlxV/glxv-studio/releases/download/v1.1.1/glxv-studio-1.1.1-en.zip). Extraia um ZIP em uma pasta permanente de caminho curto. Execute os comandos nela, ao lado de `.agents/`. Use apenas as linhas **plugin add** dos plugins desejados.
 
 ```sh
 codex plugin marketplace add .

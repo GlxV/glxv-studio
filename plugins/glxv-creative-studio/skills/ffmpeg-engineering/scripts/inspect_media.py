@@ -1,4 +1,5 @@
 """Probe local streams, test full A/V decode and optionally measure video presentation cadence."""
+import re
 import argparse,collections,json,math,subprocess,sys
 from pathlib import Path
 
@@ -13,7 +14,11 @@ def inspect(file,pts=False):
     streams=[{k:s[k] for k in keys if k in s} for s in info['streams']]
     if not any(s['codec_type'] in ['audio','video'] for s in streams): raise ValueError('no audio or video')
     result={'streams':streams,'format':{k:info['format'].get(k) for k in ['format_name','duration','start_time','size','bit_rate']}}
-    subprocess.run(['ffmpeg','-nostdin','-v','error','-xerror','-err_detect','explode','-i',src,'-map','0:v?','-map','0:a?','-f','null','-'],check=True)
+    decode = subprocess.run(['ffmpeg','-nostdin','-v','level+warning','-xerror','-err_detect','explode','-i',src,'-map','0:v?','-map','0:a?','-f','null','-'],stderr=subprocess.PIPE)
+    problem = re.search(rb'(?m)^(?:\[[^]]+ @ [^]]+\]\s*)?(?:\[(?:error|fatal|panic)\]|\[warning\]\s+(?:filesize and duration do not match|Packet corrupt)).*', decode.stderr)
+    if problem or decode.returncode:
+        detail = problem[0] if problem else decode.stderr
+        raise ValueError(detail[:1024].decode('utf8','replace') or 'FFmpeg decode failed')
     result['decode']='ok'
     if pts and any(s['codec_type']=='video' and not s.get('disposition',{}).get('attached_pic') for s in streams):
         with subprocess.Popen(probe+['-select_streams','V:0','-show_entries','frame=best_effort_timestamp_time','-of','default=noprint_wrappers=1:nokey=1',src],stdout=subprocess.PIPE,text=True) as p:

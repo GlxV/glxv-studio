@@ -5,6 +5,8 @@ description: Confira a evidência antes de afirmar que algo foi corrigido, passo
 
 # O que a evidência permite afirmar
 
+Se apenas a compilação passou, responda “A compilação passou. A correção no jogo ainda não foi verificada.” Para confirmar a correção, reproduza a falha original na versão anterior e repita o cenário na nova versão dentro do jogo ou aplicativo. Um teste ignorado não comprova o resultado.
+
 Ligue cada promessa à observação que a comprova. Verifique a versão e o ambiente corretos. Execute a checagem relevante no estado final. Reaproveite somente evidência rastreável que continue válida para os mesmos arquivos, dependências, entradas e condições.
 
 Confira término, código de saída, contagens, omissões e artefatos. Para uma correção, repita o cenário original. Para trabalho delegado, inspecione o diff e valide o conjunto integrado. Quando a promessa envolve interface, execução ou desempenho, observe o sistema correspondente.

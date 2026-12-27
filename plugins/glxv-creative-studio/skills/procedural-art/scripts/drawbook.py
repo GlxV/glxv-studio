@@ -184,14 +184,14 @@ class Book:
                         marks[i].paint(painter,(limit-done)/marks[i].cost)
                     yield frame
                 else:
-                    yield image
+                    yield QImage(image)
             assert i==len(marks)
             if layer.trace and checkpoint is not None:
                 with self.pen(checkpoint) as ink:
                     for mark in marks:
                         mark.paint(ink)
         for _ in range(round(1.75*fps)):
-            yield image
+            yield QImage(image)
 
     def movie(self,path,width,fps,binary):
         h = round(width*self.h/self.w)

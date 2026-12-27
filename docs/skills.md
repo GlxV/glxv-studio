@@ -1,5 +1,7 @@
 # Catálogo de skills
 
+Versão 1.1.1 · 33 skills.
+
 ## GLXV Engineering
 
 | Fluxo | Skills |

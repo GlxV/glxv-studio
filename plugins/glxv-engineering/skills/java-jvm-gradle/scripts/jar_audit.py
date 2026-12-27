@@ -18,7 +18,10 @@ def multi_release(jar):
         return False
     if len(data) > 1_048_576:
         raise ValueError("oversized manifest")
-    main = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n\n", 1)[0]
+    normalized = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    main, separator, _ = normalized.partition(b"\n\n")
+    if main and not separator and not main.endswith(b"\n"):
+        raise ValueError("Unterminated main manifest attribute")
     return b"multi-release: true" in main.replace(b"\n ", b"").lower().splitlines()
 
 

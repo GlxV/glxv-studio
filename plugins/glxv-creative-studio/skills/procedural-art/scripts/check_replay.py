@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import json
+import math
 import shutil
 import subprocess
 
@@ -24,6 +25,14 @@ def check(movie, seed, ffmpeg, ffprobe, tolerance):
     num,den = map(int,s["avg_frame_rate"].split("/"))
     if not (160 <= w <= 3840 and h*4 == w*5 and den == 1 and 4<=num<=120):
         raise ValueError("Expected a 4:5 picture with integer FPS")
+    probe = [ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries",
+             "frame=best_effort_timestamp_time", "-of", "json", str(movie)]
+    frames = json.loads(subprocess.check_output(probe))["frames"]
+    times = [float(f.get("best_effort_timestamp_time", "nan")) for f in frames]
+    tick, scale = map(int, s["time_base"].split("/"))
+    regular = len(times) > 1 and all(b > a and abs(b-a-1/num) <= tick/scale + 1e-6
+                                     for a,b in zip(times,times[1:]))
+    print("cadence=" + ("regular" if regular else "irregular_or_missing"))
     args = [ffmpeg,"-v","error","-xerror","-i",str(movie),"-an","-vf",
             "scale=in_color_matrix=bt709:in_range=tv:out_range=full,format=bgra",
             "-fps_mode","passthrough","-f","rawvideo","pipe:1"]
@@ -65,6 +74,8 @@ if __name__ == "__main__":
     parser.add_argument("--tolerance",type=float,default=5.,
                         help=("Erro médio absoluto por canal permitido em cada quadro amostrado" if _PT else "Allowed mean absolute channel error on any sampled frame"))
     a = parser.parse_args()
+    if not math.isfinite(a.tolerance) or a.tolerance < 0:
+        parser.error("Tolerância inválida" if _PT else "Expected a finite nonnegative tolerance")
     for binary in (a.ffmpeg,a.ffprobe):
         if not shutil.which(binary):
             parser.error(("Ausente " if _PT else "Missing ") + binary)

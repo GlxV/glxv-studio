@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## [1.1.1](https://github.com/GlxV/glxv-studio/releases/tag/v1.1.1)
+
+- Melhoramos a detecção de mídia truncada, a integridade das legendas e a análise de cadência. Protegemos gravações concorrentes e quadros armazenados. Esclarecemos as restrições de arte procedural.
+- Reforçamos a proteção de checkpoints e pastas de trabalho, as verificações de manifestos Java e o cálculo de benchmarks. Esclarecemos como validar a execução, selecionar clientes e proteger dados privados.
+- Adicionamos regressões de mídia e isolamento. A validação agora detecta arquivos obsoletos no cache e ignora metadados de worktrees.
+
 ## [1.1.0](https://github.com/GlxV/glxv-studio/releases/tag/v1.1.0)
 
 - Escolha inglês ou português brasileiro para os mesmos dois plugins e 33 skills. O idioma do usuário orienta a resposta.
